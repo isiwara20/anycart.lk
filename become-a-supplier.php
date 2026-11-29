@@ -1,9 +1,9 @@
 <?php
 /**
- * Become a Supplier - Cinnamon Lanka Export Marketplace
+ * Become a Supplier - AnyCart Export Marketplace
  * Explains multi-vendor export opportunities, 1% commission, requirements, and links to registration.
  */
-$pageTitle = 'Become a Supplier - Export with Cinnamon Lanka';
+$pageTitle = 'Become a Supplier - Export with AnyCart';
 require_once __DIR__ . '/config/app.php';
 require_once __DIR__ . '/views/partials/header.php';
 require_once __DIR__ . '/views/partials/category-nav.php';
@@ -21,8 +21,8 @@ if (function_exists('is_feature_become_supplier_enabled') && !is_feature_become_
                 We are currently not accepting new vendor applications while we review our current harvest intake and fulfillment capacities. Please check back later or contact our supplier relations team.
             </p>
             <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-                <a href="<?php echo BASE_URL; ?>shop.php" style="display:inline-flex; align-items:center; gap:8px; padding:12px 24px; background:#B37812; color:#fff; border-radius:10px; font-weight:600; font-size:13.5px; text-decoration:none; box-shadow:0 3px 10px rgba(179,120,18,0.25);">
-                    <i class="fas fa-store"></i> Shop Cinnamon Lanka
+                <a href="<?php echo BASE_URL; ?>shop.php" style="display:inline-flex; align-items:center; gap:8px; padding:12px 24px; background:#F1592A; color:#fff; border-radius:10px; font-weight:600; font-size:13.5px; text-decoration:none; box-shadow:0 3px 10px rgba(241,89,42,0.25);">
+                    <i class="fas fa-store"></i> Shop AnyCart
                 </a>
                 <a href="<?php echo BASE_URL; ?>contact.php" style="display:inline-flex; align-items:center; gap:8px; padding:12px 24px; background:#fff; color:#1E1510; border:1.5px solid #EADBCE; border-radius:10px; font-weight:600; font-size:13.5px; text-decoration:none;">
                     <i class="fas fa-envelope"></i> Contact Us
@@ -39,7 +39,7 @@ if (function_exists('is_feature_become_supplier_enabled') && !is_feature_become_
 <style>
 /* ===== BECOME A SUPPLIER PAGE STYLES ===== */
 .supplier-landing-hero {
-    background: linear-gradient(135deg, #1E1510 0%, #2A1D16 50%, #992E00 100%);
+    background: linear-gradient(135deg, #1E1510 0%, #2A1D16 50%, #B8380F 100%);
     color: #fff;
     padding: 60px 20px;
     text-align: center;
@@ -55,7 +55,7 @@ if (function_exists('is_feature_become_supplier_enabled') && !is_feature_become_
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 2px;
-    color: var(--cl-gold, #B37812);
+    color: var(--cl-gold, #F1592A);
     font-weight: 700;
 }
 
@@ -82,14 +82,14 @@ if (function_exists('is_feature_become_supplier_enabled') && !is_feature_become_
 }
 
 .btn-supplier-hero-apply {
-    background: #B37812 !important;
+    background: #F1592A !important;
     color: #fff !important;
     padding: 14px 32px;
     border-radius: 30px;
     font-weight: 700;
     text-decoration: none;
     font-size: 15px;
-    box-shadow: 0 8px 20px rgba(179,120,18,0.3);
+    box-shadow: 0 8px 20px rgba(241,89,42,0.3);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -98,9 +98,9 @@ if (function_exists('is_feature_become_supplier_enabled') && !is_feature_become_
 }
 
 .btn-supplier-hero-apply:hover {
-    background: #96600A !important;
+    background: #D4471B !important;
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(179,120,18,0.4);
+    box-shadow: 0 10px 24px rgba(241,89,42,0.4);
 }
 
 .btn-supplier-hero-login {
@@ -163,7 +163,7 @@ if (function_exists('is_feature_become_supplier_enabled') && !is_feature_become_
     box-shadow: 0 2px 10px rgba(0,0,0,0.04);
 }
 
-.supplier-benefit-gold { border-top: 4px solid var(--cl-gold, #B37812); }
+.supplier-benefit-gold { border-top: 4px solid var(--cl-gold, #F1592A); }
 .supplier-benefit-emerald { border-top: 4px solid #10b981; }
 .supplier-benefit-blue { border-top: 4px solid #3b82f6; }
 .supplier-benefit-purple { border-top: 4px solid #8b5cf6; }
@@ -179,7 +179,7 @@ if (function_exists('is_feature_become_supplier_enabled') && !is_feature_become_
     margin-bottom: 18px;
 }
 
-.icon-gold { background: #fef3c7; color: var(--cl-gold, #B37812); }
+.icon-gold { background: #fef3c7; color: var(--cl-gold, #F1592A); }
 .icon-emerald { background: #ecfdf5; color: #10b981; }
 .icon-blue { background: #eff6ff; color: #3b82f6; }
 .icon-purple { background: #f5f3ff; color: #8b5cf6; }
@@ -239,7 +239,7 @@ if (function_exists('is_feature_become_supplier_enabled') && !is_feature_become_
     margin: 0 auto 12px;
 }
 
-.badge-gold { background: var(--cl-gold, #B37812); }
+.badge-gold { background: var(--cl-gold, #F1592A); }
 .badge-emerald { background: #10b981; }
 
 .supplier-step-title {
@@ -266,7 +266,7 @@ if (function_exists('is_feature_become_supplier_enabled') && !is_feature_become_
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background: #B37812 !important;
+    background: #F1592A !important;
     color: #fff !important;
     padding: 14px 32px;
     border-radius: 30px;
@@ -274,16 +274,16 @@ if (function_exists('is_feature_become_supplier_enabled') && !is_feature_become_
     text-decoration: none;
     font-size: 15px;
     white-space: nowrap; /* Keep on 1 single row */
-    box-shadow: 0 6px 18px rgba(179,120,18,0.35);
+    box-shadow: 0 6px 18px rgba(241,89,42,0.35);
     transition: all 0.25s ease;
     max-width: 100%;
     box-sizing: border-box;
 }
 
 .btn-supplier-apply-now:hover {
-    background: #96600A !important;
+    background: #D4471B !important;
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(179,120,18,0.45);
+    box-shadow: 0 8px 24px rgba(241,89,42,0.45);
 }
 
 /* ===== RESPONSIVE & LARGER FONTS FOR SMALLER SCREENS ===== */
@@ -440,7 +440,7 @@ if (function_exists('is_feature_become_supplier_enabled') && !is_feature_become_
             Take Your Ceylon Products to the Global Stage
         </h1>
         <p class="supplier-hero-desc">
-            Join Cinnamon Lanka's multi-vendor export marketplace. Connect directly with international retail customers and commercial wholesale buyers in the USA, UK, Europe, Middle East, and Australia.
+            Join AnyCart's multi-vendor export marketplace. Connect directly with international retail customers and commercial wholesale buyers in the USA, UK, Europe, Middle East, and Australia.
         </p>
         <div class="supplier-hero-actions">
             <a href="<?php echo BASE_URL; ?>supplier/register.php" class="btn-supplier-hero-apply">
@@ -454,9 +454,9 @@ if (function_exists('is_feature_become_supplier_enabled') && !is_feature_become_
 </div>
 
 <div class="container supplier-landing-container">
-    <!-- WHY SELL ON CINNAMON LANKA -->
+    <!-- WHY SELL ON ANYCART -->
     <div class="supplier-section-header">
-        <h2 class="supplier-section-title">Why Sell on Cinnamon Lanka?</h2>
+        <h2 class="supplier-section-title">Why Sell on AnyCart?</h2>
         <p class="supplier-section-subtitle">
             A purpose-built international marketplace designed to eliminate export barriers for local entrepreneurs.
         </p>

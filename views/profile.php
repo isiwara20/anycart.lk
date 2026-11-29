@@ -1,5 +1,5 @@
 <?php
-$pageTitle = "My Profile - Cinnamon Lanka";
+$pageTitle = "My Profile - AnyCart";
 require_once __DIR__ . '/../config/app.php';
 
 // Redirect if not logged in - BEFORE any output

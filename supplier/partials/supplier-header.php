@@ -69,7 +69,7 @@ if (!empty($_SESSION['success'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo htmlspecialchars($pageTitle ?? 'Supplier Portal'); ?> - Cinnamon Lanka Export Marketplace</title>
+    <title><?php echo htmlspecialchars($pageTitle ?? 'Supplier Portal'); ?> - AnyCart Export Marketplace</title>
     <!-- Favicon -->
     <?php if (!empty($supplierLogo) && file_exists(__DIR__ . '/../../' . $supplierLogo)): ?>
         <link rel="icon" href="<?php echo BASE_URL . $supplierLogo; ?>" type="image/png">
@@ -108,9 +108,9 @@ if (!empty($_SESSION['success'])) {
     </script>
     <style>
         :root {
-            --cl-gold: #B37812;
-            --cl-gold-hover: #96600A;
-            --cl-deep: #992E00;
+            --cl-gold: #F1592A;
+            --cl-gold-hover: #D4471B;
+            --cl-deep: #B8380F;
             --cl-dark: #1E1510;
             --cl-green: #4B832B;
             --supplier-topbar-h: 68px;
@@ -180,8 +180,8 @@ if (!empty($_SESSION['success'])) {
         .cl-popup-toast.warning { border-left: 5px solid #f59e0b; }
         .cl-popup-toast.warning .cl-popup-icon-box { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
         .cl-popup-toast.warning .cl-popup-badge { background: #fef3c7; color: #92400e; }
-        .cl-popup-toast.info { border-left: 5px solid var(--cl-gold, #B37812); }
-        .cl-popup-toast.info .cl-popup-icon-box { background: #fef7ed; color: var(--cl-gold, #B37812); border: 1px solid #fed7aa; }
+        .cl-popup-toast.info { border-left: 5px solid var(--cl-gold, #F1592A); }
+        .cl-popup-toast.info .cl-popup-icon-box { background: #fef7ed; color: var(--cl-gold, #F1592A); border: 1px solid #fed7aa; }
         .cl-popup-toast.info .cl-popup-badge { background: #ffedd5; color: #9a3412; }
 
         .cl-popup-body { flex: 1; min-width: 0; }
@@ -197,7 +197,7 @@ if (!empty($_SESSION['success'])) {
         .cl-popup-toast.success .cl-popup-progress-fill { background: #10b981; }
         .cl-popup-toast.error .cl-popup-progress-fill { background: #ef4444; }
         .cl-popup-toast.warning .cl-popup-progress-fill { background: #f59e0b; }
-        .cl-popup-toast.info .cl-popup-progress-fill { background: var(--cl-gold, #B37812); }
+        .cl-popup-toast.info .cl-popup-progress-fill { background: var(--cl-gold, #F1592A); }
 
         /* Status Filter Bar */
         .supplier-filter-bar {
@@ -229,10 +229,10 @@ if (!empty($_SESSION['success'])) {
             color: #1e293b;
         }
         .table-filter-btn.active {
-            background: var(--cl-gold, #B37812) !important;
-            border-color: var(--cl-gold, #B37812) !important;
+            background: var(--cl-gold, #F1592A) !important;
+            border-color: var(--cl-gold, #F1592A) !important;
             color: #ffffff !important;
-            box-shadow: 0 2px 8px rgba(179, 120, 18, 0.25);
+            box-shadow: 0 2px 8px rgba(241, 89, 42, 0.25);
         }
 
         /* DataTables Modern & Gold Theming */
@@ -276,8 +276,8 @@ if (!empty($_SESSION['success'])) {
             min-width: 220px;
         }
         .dataTables_wrapper .dataTables_filter input:focus {
-            border-color: var(--cl-gold, #B37812);
-            box-shadow: 0 0 0 3px rgba(179, 120, 18, 0.15);
+            border-color: var(--cl-gold, #F1592A);
+            box-shadow: 0 0 0 3px rgba(241, 89, 42, 0.15);
         }
         .dataTables_wrapper .dataTables_info {
             padding-top: 14px;
@@ -304,15 +304,15 @@ if (!empty($_SESSION['success'])) {
         .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
             background: #f8fafc !important;
             border-color: #cbd5e1 !important;
-            color: var(--cl-gold, #B37812) !important;
+            color: var(--cl-gold, #F1592A) !important;
         }
         .dataTables_wrapper .dataTables_paginate .paginate_button.current,
         .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
-            background: var(--cl-gold, #B37812) !important;
-            border-color: var(--cl-gold, #B37812) !important;
+            background: var(--cl-gold, #F1592A) !important;
+            border-color: var(--cl-gold, #F1592A) !important;
             color: #ffffff !important;
             font-weight: 600 !important;
-            box-shadow: 0 2px 6px rgba(179, 120, 18, 0.25);
+            box-shadow: 0 2px 6px rgba(241, 89, 42, 0.25);
         }
         .dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
         .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover {
@@ -373,7 +373,7 @@ if (!empty($_SESSION['success'])) {
         /* Sidebar Styling */
         .supplier-sidebar {
             width: 260px;
-            background: linear-gradient(180deg, #1E1510 0%, #2A1D16 60%, #992E00 100%) !important;
+            background: linear-gradient(180deg, #1E1510 0%, #2A1D16 60%, #B8380F 100%) !important;
             position: fixed;
             top: 0;
             left: 0;
@@ -459,8 +459,8 @@ if (!empty($_SESSION['success'])) {
         }
         .menu-toggle:hover {
             background: #f1f5f9;
-            border-color: var(--cl-gold, #B37812);
-            color: var(--cl-gold, #B37812);
+            border-color: var(--cl-gold, #F1592A);
+            color: var(--cl-gold, #F1592A);
             transform: scale(1.05);
         }
 
@@ -484,8 +484,8 @@ if (!empty($_SESSION['success'])) {
         }
         .topbar-icon-btn:hover {
             background: #f1f5f9;
-            border-color: var(--cl-gold, #B37812);
-            color: var(--cl-gold, #B37812);
+            border-color: var(--cl-gold, #F1592A);
+            color: var(--cl-gold, #F1592A);
             transform: scale(1.05);
         }
 
@@ -511,8 +511,8 @@ if (!empty($_SESSION['success'])) {
         .supplier-profile-trigger:hover,
         .supplier-profile-trigger[aria-expanded="true"] {
             background: #ffffff;
-            border-color: var(--cl-gold, #B37812);
-            box-shadow: 0 4px 14px rgba(179, 120, 18, 0.15);
+            border-color: var(--cl-gold, #F1592A);
+            box-shadow: 0 4px 14px rgba(241, 89, 42, 0.15);
         }
         .supplier-avatar {
             width: 36px;
@@ -553,7 +553,7 @@ if (!empty($_SESSION['success'])) {
         }
         .supplier-code-sub {
             font-size: 10px;
-            color: var(--cl-gold, #B37812);
+            color: var(--cl-gold, #F1592A);
             font-family: monospace;
             font-weight: 600;
         }
@@ -565,7 +565,7 @@ if (!empty($_SESSION['success'])) {
         }
         .supplier-profile-trigger[aria-expanded="true"] .supplier-caret {
             transform: rotate(180deg);
-            color: var(--cl-gold, #B37812);
+            color: var(--cl-gold, #F1592A);
         }
 
         /* Dropdown Card */
@@ -605,7 +605,7 @@ if (!empty($_SESSION['success'])) {
             min-width: 46px;
             border-radius: 50%;
             overflow: hidden;
-            border: 2px solid var(--cl-gold, #B37812);
+            border: 2px solid var(--cl-gold, #F1592A);
             background: #1E1510;
             display: flex;
             align-items: center;
@@ -693,7 +693,7 @@ if (!empty($_SESSION['success'])) {
             box-shadow: 0 1px 3px rgba(0,0,0,0.25);
         }
         .cl-theme-switch input:checked + .cl-theme-slider {
-            background-color: var(--cl-gold, #B37812);
+            background-color: var(--cl-gold, #F1592A);
         }
         .cl-theme-switch input:checked + .cl-theme-slider:before {
             transform: translateX(20px);
@@ -716,13 +716,13 @@ if (!empty($_SESSION['success'])) {
         .dropdown-item i {
             width: 20px;
             font-size: 14px;
-            color: var(--cl-gold, #B37812);
+            color: var(--cl-gold, #F1592A);
             flex-shrink: 0;
             text-align: center;
         }
         .dropdown-item:hover {
             background: #f8fafc;
-            color: var(--cl-gold, #B37812);
+            color: var(--cl-gold, #F1592A);
         }
         .dropdown-item-title {
             font-weight: 600;
@@ -779,8 +779,8 @@ if (!empty($_SESSION['success'])) {
         html.dark-theme .menu-toggle:hover,
         .dark-theme .menu-toggle:hover {
             background: #283548 !important;
-            border-color: var(--cl-gold, #B37812) !important;
-            color: var(--cl-gold, #B37812) !important;
+            border-color: var(--cl-gold, #F1592A) !important;
+            color: var(--cl-gold, #F1592A) !important;
             transform: scale(1.05);
         }
         body.dark-theme .menu-toggle i,
@@ -791,7 +791,7 @@ if (!empty($_SESSION['success'])) {
         body.dark-theme .menu-toggle:hover i,
         html.dark-theme .menu-toggle:hover i,
         .dark-theme .menu-toggle:hover i {
-            color: var(--cl-gold, #B37812) !important;
+            color: var(--cl-gold, #F1592A) !important;
         }
         body.dark-theme .supplier-topbar-title {
             color: #f9fafb !important;
@@ -812,7 +812,7 @@ if (!empty($_SESSION['success'])) {
         body.dark-theme .supplier-profile-trigger:hover,
         body.dark-theme .supplier-profile-trigger[aria-expanded="true"] {
             background: #283548 !important;
-            border-color: var(--cl-gold, #B37812) !important;
+            border-color: var(--cl-gold, #F1592A) !important;
         }
         body.dark-theme .supplier-name-text {
             color: #f8fafb !important;
@@ -847,7 +847,7 @@ if (!empty($_SESSION['success'])) {
         }
         body.dark-theme .dropdown-item:hover {
             background: #1e293b !important;
-            color: var(--cl-gold, #B37812) !important;
+            color: var(--cl-gold, #F1592A) !important;
         }
         body.dark-theme .dropdown-item-title {
             color: #f1f5f9 !important;
@@ -1100,8 +1100,8 @@ if (!empty($_SESSION['success'])) {
         body.dark-theme input:focus,
         body.dark-theme select:focus,
         body.dark-theme textarea:focus {
-            border-color: var(--cl-gold, #B37812) !important;
-            box-shadow: 0 0 0 3px rgba(179, 120, 18, 0.2) !important;
+            border-color: var(--cl-gold, #F1592A) !important;
+            box-shadow: 0 0 0 3px rgba(241, 89, 42, 0.2) !important;
         }
         body.dark-theme input[readonly] {
             background-color: #0f172a !important;
@@ -1189,8 +1189,8 @@ if (!empty($_SESSION['success'])) {
         }
         html.dark-theme .dataTables_wrapper .dataTables_filter input:focus,
         body.dark-theme .dataTables_wrapper .dataTables_filter input:focus {
-            border-color: var(--cl-gold, #B37812) !important;
-            box-shadow: 0 0 0 3px rgba(179, 120, 18, 0.25) !important;
+            border-color: var(--cl-gold, #F1592A) !important;
+            box-shadow: 0 0 0 3px rgba(241, 89, 42, 0.25) !important;
         }
         html.dark-theme .dataTables_wrapper .dataTables_paginate .paginate_button,
         body.dark-theme .dataTables_wrapper .dataTables_paginate .paginate_button {
@@ -1204,12 +1204,12 @@ if (!empty($_SESSION['success'])) {
         body.dark-theme .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
             background: #243048 !important;
             border-color: #4b5563 !important;
-            color: var(--cl-gold, #B37812) !important;
+            color: var(--cl-gold, #F1592A) !important;
         }
         html.dark-theme .dataTables_wrapper .dataTables_paginate .paginate_button.current,
         body.dark-theme .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
-            background: var(--cl-gold, #B37812) !important;
-            border-color: var(--cl-gold, #B37812) !important;
+            background: var(--cl-gold, #F1592A) !important;
+            border-color: var(--cl-gold, #F1592A) !important;
             color: #ffffff !important;
             font-weight: 700 !important;
         }
@@ -1347,8 +1347,8 @@ if (!empty($_SESSION['success'])) {
         }
         html.dark-theme .table-filter-btn.active,
         body.dark-theme .table-filter-btn.active {
-            background: var(--cl-gold, #B37812) !important;
-            border-color: var(--cl-gold, #B37812) !important;
+            background: var(--cl-gold, #F1592A) !important;
+            border-color: var(--cl-gold, #F1592A) !important;
             color: #ffffff !important;
         }
 
@@ -1378,7 +1378,7 @@ if (!empty($_SESSION['success'])) {
         }
         body.dark-theme .admin-footer a,
         html.dark-theme .admin-footer a {
-            color: var(--cl-gold, #B37812) !important;
+            color: var(--cl-gold, #F1592A) !important;
         }
         body.dark-theme .admin-footer a:hover,
         html.dark-theme .admin-footer a:hover {
@@ -1525,7 +1525,7 @@ if (!empty($_SESSION['success'])) {
             height: 40px;
             border-radius: 10px;
             background: #fef3c7;
-            color: var(--cl-gold, #B37812);
+            color: var(--cl-gold, #F1592A);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1805,7 +1805,7 @@ if (!empty($_SESSION['success'])) {
         }
         body.dark-theme .admin-footer a,
         html.dark-theme .admin-footer a {
-            color: var(--cl-gold, #B37812) !important;
+            color: var(--cl-gold, #F1592A) !important;
         }
         body.dark-theme .admin-footer a:hover,
         html.dark-theme .admin-footer a:hover {
@@ -1952,7 +1952,7 @@ if (!empty($_SESSION['success'])) {
             height: 40px;
             border-radius: 10px;
             background: #fef3c7;
-            color: var(--cl-gold, #B37812);
+            color: var(--cl-gold, #F1592A);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -2111,7 +2111,7 @@ if (!empty($_SESSION['success'])) {
             width: 44px;
             height: 44px;
             border-radius: 11px;
-            background: linear-gradient(135deg, var(--cl-gold, #B37812) 0%, #992E00 100%);
+            background: linear-gradient(135deg, var(--cl-gold, #F1592A) 0%, #B8380F 100%);
             align-items: center;
             justify-content: center;
             box-shadow: 0 4px 10px rgba(0,0,0,0.35);
@@ -2123,7 +2123,7 @@ if (!empty($_SESSION['success'])) {
         }
         .supplier-logo-mini:hover {
             transform: scale(1.05);
-            box-shadow: 0 6px 14px rgba(179, 120, 18, 0.45);
+            box-shadow: 0 6px 14px rgba(241, 89, 42, 0.45);
         }
         .supplier-logo-mini img {
             width: 28px;
@@ -2153,7 +2153,7 @@ if (!empty($_SESSION['success'])) {
             min-width: 36px;
             border-radius: 50%;
             overflow: hidden;
-            border: 2px solid var(--cl-gold, #B37812);
+            border: 2px solid var(--cl-gold, #F1592A);
             flex-shrink: 0;
             background: #1E1510;
             display: flex;
@@ -3031,9 +3031,9 @@ $isSidebarCollapsed = (!empty($_COOKIE['supplier_sidebar_collapsed']) && $_COOKI
         <aside class="sidebar supplier-sidebar" id="sidebar">
             <div class="sidebar-header supplier-sidebar-header">
                 <div class="supplier-brand-wrap">
-                    <a href="<?php echo BASE_URL; ?>supplier/index.php" class="sidebar-brand" title="Cinnamon Lanka">
-                        <img src="<?php echo BASE_URL; ?>assets/images/logobottom.png" alt="Cinnamon Lanka" class="sidebar-logo-full supplier-logo-full">
-                        <div class="sidebar-logo-mini supplier-logo-mini" title="Cinnamon Lanka">
+                    <a href="<?php echo BASE_URL; ?>supplier/index.php" class="sidebar-brand" title="AnyCart">
+                        <img src="<?php echo BASE_URL; ?>assets/images/logobottom.png" alt="AnyCart" class="sidebar-logo-full supplier-logo-full">
+                        <div class="sidebar-logo-mini supplier-logo-mini" title="AnyCart">
                             <img src="<?php echo BASE_URL; ?>assets/images/favicon.png" alt="CL" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                             <span>CL</span>
                         </div>
@@ -3221,7 +3221,7 @@ $isSidebarCollapsed = (!empty($_COOKIE['supplier_sidebar_collapsed']) && $_COOKI
                                     <i class="fas fa-store"></i>
                                     <div>
                                         <div class="dropdown-item-title">Visit Public Marketplace</div>
-                                        <div class="dropdown-item-desc">Browse Cinnamon Lanka storefront</div>
+                                        <div class="dropdown-item-desc">Browse AnyCart storefront</div>
                                     </div>
                                 </a>
                             </div>
@@ -3269,7 +3269,7 @@ $isSidebarCollapsed = (!empty($_COOKIE['supplier_sidebar_collapsed']) && $_COOKI
                             <?php if ($supplierStatus === 'pending_review' || $supplierStatus === 'under_review'): ?>
                                 Our Export Compliance team is currently reviewing your business registration and identity documents. You may list products, but they will go live once verification is complete.
                             <?php elseif ($supplierStatus === 'suspended'): ?>
-                                Your supplier account is temporarily suspended. Please review open complaints or contact support at support@cinnamonlanka.com.
+                                Your supplier account is temporarily suspended. Please review open complaints or contact support at support@anycart.lk.
                             <?php endif; ?>
                         </div>
                         <a href="<?php echo BASE_URL; ?>supplier/profile.php" class="btn-gold" style="font-size:12px; padding:6px 12px;">Review Documents</a>

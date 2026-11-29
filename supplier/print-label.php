@@ -283,7 +283,7 @@ function supplier_shipping_barcode_svg(string $value): string
             display: block;
             margin: 16px auto 0;
             padding: 10px 28px;
-            background: #B37812;
+            background: #F1592A;
             color: #fff;
             border: none;
             border-radius: 6px;

@@ -1,16 +1,16 @@
-# Cinnamon Lanka E-Commerce
+# AnyCart - anycart.lk
 
-Premium Ceylon Cinnamon Store
+At your doorstep
 
-**Company:** Cinnamon Lanka (Pvt) Ltd  
-**Owner:** Udaya Isantha  
-**Domain:** cinnamonlanka.com  
-**Email:** info@cinnamonlanka.com  
-**Hotline / WhatsApp:** +94777776492  
-**Office Address:** No. 197/1, Pollawwa, Batapola, Sri Lanka  
+**Brand:** AnyCart  
+**Owner:** G Jonathan Dilukshan  
+**Domain:** anycart.lk  
+**Email:** info@anycart.lk  
+**Hotline / WhatsApp:** 0779642146  
+**Address:** No:35, Jana udana Gammanaya, Viharahena RD, Deniyaya, Sri Lanka  
 
 ## Admin Login
-- **Email:** info@cinnamonlanka.com  
+- **Email:** info@anycart.lk  
 - **Password:** Admin@123  
 
 ## Tech Stack
@@ -20,10 +20,10 @@ Premium Ceylon Cinnamon Store
 - PHPMailer
 
 ## Features
-- Ceylon Cinnamon & Spices product catalog with categories
+- Multi-category e-commerce catalog
 - Shopping cart & responsive checkout
 - Order tracking system
 - Customer accounts & profile management
 - Admin dashboard with full site settings & report generation
 - WhatsApp direct order integration
-- Newsletter subscription & review system
+- Supplier portal & wholesale RFQ system

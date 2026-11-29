@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../config/app.php';
-$policyPageTitle = 'Privacy Policy - Cinnamon Lanka';
+$policyPageTitle = 'Privacy Policy - ' . (function_exists('store_display_name') ? store_display_name() : 'AnyCart');
 $policyHeroBadge = 'Your Privacy';
 $policyHeroTitle = 'Privacy Policy';
 $policyHeroLead = 'How ' . store_display_name() . ' collects, uses, and protects your personal information.';

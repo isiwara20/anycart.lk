@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../config/app.php';
-$policyPageTitle = 'FAQ - Cinnamon Lanka';
+$policyPageTitle = 'FAQ - ' . (function_exists('store_display_name') ? store_display_name() : 'AnyCart');
 $policyHeroBadge = 'Help Center';
 $policyHeroTitle = 'Frequently Asked Questions';
 $policyHeroLead = 'Quick answers about shopping, orders, delivery, payments, and support at ' . store_display_name() . '.';
@@ -22,15 +22,15 @@ $address = store_address();
 <div class="etr-policy-faq-list">
     <details class="etr-policy-faq-item" open>
         <summary>What is <?php echo htmlspecialchars($storeName); ?>?</summary>
-        <p><?php echo htmlspecialchars($storeName); ?> is Sri Lanka's dedicated export portal specializing in 100% Pure True Ceylon Cinnamon (<em>Cinnamomum Verum</em>), organic spices, steam-distilled essential oils, and heritage Ceylon teas. We deliver directly from our Batapola plantations to international buyers and households worldwide.</p>
+        <p><?php echo htmlspecialchars($storeName); ?> is your trusted online shopping store, bringing quality products right at your doorstep across Sri Lanka with fast, dependable delivery and excellent service.</p>
     </details>
     <details class="etr-policy-faq-item">
-        <summary>How is True Ceylon Cinnamon different from Cassia?</summary>
-        <p>True Ceylon Cinnamon (<em>Cinnamomum Verum</em>) is native exclusively to Sri Lanka. Unlike common Cassia (from China/Indonesia), Ceylon cinnamon has paper-thin golden-brown layers, a sweet delicate aroma, and critically, <strong>ultra-low coumarin (&lt;0.004%)</strong>, making it safe for daily wellness and gourmet consumption without risking liver toxicity.</p>
+        <summary>What categories of products does <?php echo htmlspecialchars($storeName); ?> offer?</summary>
+        <p><?php echo htmlspecialchars($storeName); ?> brings a wide selection of quality groceries, authentic Ceylon spices, teas, household essentials, lifestyle goods, and daily essentials right to your doorstep.</p>
     </details>
     <details class="etr-policy-faq-item">
-        <summary>Are your products certified for export?</summary>
-        <p>Yes. All export orders are accompanied by official Sri Lankan Department of Agriculture <strong>Phytosanitary Certificates</strong> and Certificate of Origin, complying with US FDA, EU, and international food safety regulations.</p>
+        <summary>Do you deliver islandwide across Sri Lanka?</summary>
+        <p>Yes! We deliver across all 25 districts in Sri Lanka with reliable courier partners. Fast shipping and tracked door-to-door delivery are standard for every order.</p>
     </details>
 </div>
 

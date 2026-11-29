@@ -59,13 +59,13 @@ $unsettled = $settlementDAL->getUnsettledSummary($selectedSupplierId);
     <link rel="apple-touch-icon" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Supplier Settlements & Payouts - Admin | Cinnamon Lanka</title>
+    <title>Supplier Settlements & Payouts - Admin | AnyCart</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        :root { --cl-gold: #B37812; --cl-dark: #1E1510; }
+        :root { --cl-gold: #F1592A; --cl-dark: #1E1510; }
         .cl-badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; display: inline-block; }
         .badge-paid { background: #dcfce7; color: #15803d; }
         .badge-pending { background: #fef3c7; color: #b45309; }
@@ -132,7 +132,7 @@ $unsettled = $settlementDAL->getUnsettledSummary($selectedSupplierId);
 
                     <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:0 1px 3px rgba(0,0,0,0.06);">
                         <p style="font-size:12px; color:#64748b; text-transform:uppercase; font-weight:600;">Marketplace Fee (1%)</p>
-                        <h3 style="font-size:22px; font-weight:700; color:var(--admin-btn-color, #B37812); margin-top:4px;">
+                        <h3 style="font-size:22px; font-weight:700; color:var(--admin-btn-color, #F1592A); margin-top:4px;">
                             -LKR <?php echo number_format($unsettled['marketplace_commission'] ?? 0, 2); ?>
                         </h3>
                         <span style="font-size:11.5px; color:#64748b;">Lowest rate guarantee</span>
@@ -209,13 +209,13 @@ $unsettled = $settlementDAL->getUnsettledSummary($selectedSupplierId);
                                             </td>
                                             <td style="padding:14px 18px;">
                                                 <div style="font-weight:600; color:#1E1510;"><?php echo htmlspecialchars($st['business_name'] ?: $st['full_name']); ?></div>
-                                                <span style="font-size:11px; color:var(--admin-btn-color, #B37812); font-family:monospace;"><?php echo htmlspecialchars($st['supplier_code']); ?></span>
+                                                <span style="font-size:11px; color:var(--admin-btn-color, #F1592A); font-family:monospace;"><?php echo htmlspecialchars($st['supplier_code']); ?></span>
                                             </td>
                                             <td style="padding:14px 18px; font-size:12.5px;">
                                                 <?php echo date('M d, Y', strtotime($st['period_start'])); ?> — <?php echo date('M d, Y', strtotime($st['period_end'])); ?>
                                             </td>
                                             <td style="padding:14px 18px;">LKR <?php echo number_format($st['gross_sales_amount'] ?? $st['gross_amount'] ?? 0, 2); ?></td>
-                                            <td style="padding:14px 18px; color:var(--admin-btn-color, #B37812);">-LKR <?php echo number_format($st['marketplace_commission_amount'] ?? $st['marketplace_commission'] ?? 0, 2); ?></td>
+                                            <td style="padding:14px 18px; color:var(--admin-btn-color, #F1592A);">-LKR <?php echo number_format($st['marketplace_commission_amount'] ?? $st['marketplace_commission'] ?? 0, 2); ?></td>
                                             <td style="padding:14px 18px;">
                                                 <strong style="color:#059669; font-size:14px;">LKR <?php echo number_format($st['net_payable_amount'] ?? $st['net_payable'] ?? 0, 2); ?></strong>
                                             </td>
@@ -232,7 +232,7 @@ $unsettled = $settlementDAL->getUnsettledSummary($selectedSupplierId);
                                                     </button>
                                                 <?php else: ?>
                                                     <?php if (!empty($st['payment_receipt_path'])): ?>
-                                                        <a href="<?php echo BASE_URL . $st['payment_receipt_path']; ?>" target="_blank" style="color:var(--admin-btn-color, #B37812); font-size:12.5px; text-decoration:none; font-weight:600;">
+                                                        <a href="<?php echo BASE_URL . $st['payment_receipt_path']; ?>" target="_blank" style="color:var(--admin-btn-color, #F1592A); font-size:12.5px; text-decoration:none; font-weight:600;">
                                                             <i class="fas fa-file-pdf"></i> Bank Slip
                                                         </a>
                                                     <?php else: ?>
@@ -335,7 +335,7 @@ $unsettled = $settlementDAL->getUnsettledSummary($selectedSupplierId);
 
                 <div style="display:flex; justify-content:flex-end; gap:10px;">
                     <button type="button" onclick="document.getElementById('adjustmentModal').style.display='none'" style="padding:10px 16px; border:1px solid #cbd5e1; background:#fff; border-radius:6px; cursor:pointer;">Cancel</button>
-                    <button type="submit" style="background:var(--admin-btn-color, #B37812); color:#fff; border:none; padding:10px 20px; border-radius:6px; font-weight:600; cursor:pointer;">Record Adjustment</button>
+                    <button type="submit" style="background:var(--admin-btn-color, #F1592A); color:#fff; border:none; padding:10px 20px; border-radius:6px; font-weight:600; cursor:pointer;">Record Adjustment</button>
                 </div>
             </form>
         </div>

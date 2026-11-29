@@ -43,7 +43,7 @@ if (empty($token)) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Set New Supplier Password - Cinnamon Lanka Export Marketplace</title>
+    <title>Set New Supplier Password - AnyCart Export Marketplace</title>
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="64x64" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
     <link rel="shortcut icon" href="<?php echo BASE_URL; ?>assets/images/favicon.png" type="image/png">
@@ -53,12 +53,12 @@ if (empty($token)) {
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --cl-gold: #B37812;
-            --cl-gold-hover: #96600A;
+            --cl-gold: #F1592A;
+            --cl-gold-hover: #D4471B;
             --cl-dark: #1E1510;
         }
         body {
-            background: linear-gradient(135deg, #1E1510 0%, #2D1E16 50%, #992E00 100%);
+            background: linear-gradient(135deg, #1E1510 0%, #2D1E16 50%, #B8380F 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -140,7 +140,7 @@ if (empty($token)) {
         .form-input:focus {
             outline: none;
             border-color: var(--cl-gold);
-            box-shadow: 0 0 0 3px rgba(179,120,18,0.15);
+            box-shadow: 0 0 0 3px rgba(241,89,42,0.15);
         }
         .pwd-input-group {
             position: relative;
@@ -235,7 +235,7 @@ if (empty($token)) {
         <div class="reset-header">
             <div class="reset-logo-wrap">
                 <a href="<?php echo BASE_URL; ?>">
-                    <img src="<?php echo BASE_URL; ?>assets/images/logo.png" alt="Cinnamon Lanka">
+                    <img src="<?php echo BASE_URL; ?>assets/images/logo.png" alt="AnyCart">
                 </a>
             </div>
             <h2>Set New Supplier Password</h2>

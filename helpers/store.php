@@ -1,6 +1,6 @@
 <?php
 /**
- * Cinnamon Lanka — dynamic store settings from database with config fallbacks.
+ * AnyCart — dynamic store settings from database with config fallbacks.
  */
 
 require_once __DIR__ . '/../dal/SiteSettingsDAL.php';
@@ -31,7 +31,7 @@ function store_setting(string $key, string $default = ''): string
 
 function store_display_name(): string
 {
-    return store_setting('store_name', defined('SITE_NAME') ? SITE_NAME : 'Cinnamon Lanka');
+    return store_setting('store_name', defined('SITE_NAME') ? SITE_NAME : 'AnyCart');
 }
 
 function store_tagline(): string
@@ -370,4 +370,22 @@ function is_feature_become_supplier_enabled(): bool
 function is_feature_supplier_portal_enabled(): bool
 {
     return store_setting('feature_supplier_portal_enabled', '1') === '1';
+}
+
+/**
+ * Social Login Toggles (Google & Facebook OAuth)
+ */
+function is_google_login_enabled(): bool
+{
+    return store_setting('google_login_enabled', '0') === '1';
+}
+
+function is_facebook_login_enabled(): bool
+{
+    return store_setting('facebook_login_enabled', '0') === '1';
+}
+
+function is_social_login_enabled(): bool
+{
+    return is_google_login_enabled() || is_facebook_login_enabled();
 }

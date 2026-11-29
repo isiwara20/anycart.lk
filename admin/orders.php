@@ -109,7 +109,7 @@ $deliveredOrders = $statusCounts['delivered'] ?? 0;
     <link rel="apple-touch-icon" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Orders - Admin | Cinnamon Lanka</title>
+    <title>Orders - Admin | AnyCart</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -221,7 +221,7 @@ $deliveredOrders = $statusCounts['delivered'] ?? 0;
                 <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:16px 20px; margin-bottom:20px; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
                         <span style="font-size:12px; font-weight:700; color:#0d1137; text-transform:uppercase; letter-spacing:0.5px;">
-                            <i class="fas fa-filter" style="color:#B37812; margin-right:4px;"></i> Filter by SRS 8.5 Order Status (12 Canonical Statuses)
+                            <i class="fas fa-filter" style="color:#F1592A; margin-right:4px;"></i> Filter by SRS 8.5 Order Status (12 Canonical Statuses)
                         </span>
                         <?php if ($statusFilter !== ''): ?>
                         <a href="orders.php" style="font-size:12px; color:#ef4444; font-weight:600; text-decoration:none;">

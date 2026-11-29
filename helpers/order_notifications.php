@@ -52,7 +52,7 @@ function lumak_order_statuses(): array {
         ],
         'shipped' => [
             'label' => 'Shipped',
-            'color' => '#B37812',
+            'color' => '#F1592A',
             'badge_bg' => '#fefce8',
             'badge_color' => '#ca8a04',
             'headline' => 'Your Order Has Been Shipped',
@@ -74,7 +74,7 @@ function lumak_order_statuses(): array {
             'badge_bg' => '#f0fdf4',
             'badge_color' => '#16a34a',
             'headline' => 'Order Successfully Delivered',
-            'message' => 'Your order has been delivered! We hope you love your Ceylon cinnamon products. Thank you for shopping with us!',
+            'message' => 'Your order has been delivered! We hope you love your products. Thank you for shopping with AnyCart!',
             'sms_label' => 'delivered'
         ],
         'completed' => [
@@ -83,7 +83,7 @@ function lumak_order_statuses(): array {
             'badge_bg' => '#ecfdf5',
             'badge_color' => '#059669',
             'headline' => 'Order Completed',
-            'message' => 'Your order is officially marked as completed. Thank you for being a valued customer of Cinnamon Lanka!',
+            'message' => 'Your order is officially marked as completed. Thank you for being a valued customer of AnyCart!',
             'sms_label' => 'completed'
         ],
         'cancelled' => [
@@ -137,7 +137,7 @@ function lumak_get_order_status_info(string $status): array {
     $label = ucwords(str_replace('_', ' ', $key));
     return [
         'label' => $label,
-        'color' => '#B37812',
+        'color' => '#F1592A',
         'badge_bg' => '#f8fafc',
         'badge_color' => '#475569',
         'headline' => 'Order Status: ' . $label,

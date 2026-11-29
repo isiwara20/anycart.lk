@@ -48,6 +48,12 @@ class OAuthController {
      * Handle Google OAuth callback
      */
     public function handleGoogleCallback($code) {
+        if (!ezymart_google_oauth_enabled()) {
+            $_SESSION['login_error'] = 'Google Login is currently disabled.';
+            header('Location: ' . BASE_URL . 'login.php');
+            exit;
+        }
+
         // Handle user cancellation or denial
         if (isset($_GET['error'])) {
             $error = $_GET['error'];
@@ -137,6 +143,12 @@ class OAuthController {
      * Handle Facebook OAuth callback
      */
     public function handleFacebookCallback($code) {
+        if (!ezymart_facebook_oauth_enabled()) {
+            $_SESSION['login_error'] = 'Facebook Login is currently disabled.';
+            header('Location: ' . BASE_URL . 'login.php');
+            exit;
+        }
+
         // Handle user cancellation or denial
         if (isset($_GET['error'])) {
             $error = $_GET['error_description'] ?? $_GET['error'] ?? 'Cancelled';
@@ -179,7 +191,7 @@ class OAuthController {
         $email = $userInfo['email'] ?? '';
         if (empty($email) && !empty($userInfo['id'])) {
             // Facebook accounts registered with mobile numbers may not have an email returned
-            $email = $userInfo['id'] . '@facebook.cinnamonlanka.com';
+            $email = $userInfo['id'] . '@facebook.anycart.lk';
         }
 
         if (empty($email)) {
@@ -228,7 +240,7 @@ class OAuthController {
         curl_setopt($ch, CURLOPT_TIMEOUT, 15);
         curl_setopt($ch, CURLOPT_HTTPHEADER, [
             'Accept: application/json',
-            'User-Agent: CinnamonLanka-OAuth/1.0'
+            'User-Agent: AnyCart-OAuth/1.0'
         ]);
         $response = curl_exec($ch);
         curl_close($ch);
@@ -244,7 +256,7 @@ class OAuthController {
         curl_setopt($ch, CURLOPT_HTTPHEADER, [
             'Authorization: Bearer ' . $accessToken,
             'Accept: application/json',
-            'User-Agent: CinnamonLanka-OAuth/1.0'
+            'User-Agent: AnyCart-OAuth/1.0'
         ]);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);

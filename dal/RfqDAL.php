@@ -1,6 +1,6 @@
 <?php
 /**
- * Cinnamon Lanka Multi-Vendor Marketplace — B2B Wholesale & RFQ DAL
+ * AnyCart Multi-Vendor Marketplace — B2B Wholesale & RFQ DAL
  * Implements SRS Section 19 (B2B Wholesale Marketplace & RFQ)
  */
 require_once __DIR__ . '/../config/database.php';

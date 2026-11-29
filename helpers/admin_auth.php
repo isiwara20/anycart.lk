@@ -303,7 +303,7 @@ function admin_require_permission(string $permission): void
  */
 function admin_send_2fa_email(string $email, string $name, string $code): bool
 {
-    $subject = "Admin 2FA Security Code: {$code} - Cinnamon Lanka";
+    $subject = "Admin 2FA Security Code: {$code} - AnyCart";
     $safeName = htmlspecialchars($name ?: 'Administrator');
     $safeCode = htmlspecialchars($code);
 
@@ -320,26 +320,26 @@ function admin_send_2fa_email(string $email, string $name, string $code): bool
                 <table width="560" cellpadding="0" cellspacing="0" style="background:#ffffff; border-radius:12px; border:1px solid #e5e7eb; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,0.06);">
                     <tr>
                         <td style="background:#0d1137; padding:24px 32px; text-align:center;">
-                            <h1 style="color:#ffffff; margin:0; font-size:20px; font-weight:700; letter-spacing:0.5px;">Cinnamon Lanka Admin Security</h1>
+                            <h1 style="color:#ffffff; margin:0; font-size:20px; font-weight:700; letter-spacing:0.5px;">AnyCart Admin Security</h1>
                         </td>
                     </tr>
                     <tr>
                         <td style="padding:32px;">
                             <p style="font-size:15px; margin:0 0 16px 0; color:#111827;">Hello <strong>' . $safeName . '</strong>,</p>
                             <p style="font-size:14px; line-height:1.6; margin:0 0 24px 0; color:#4b5563;">
-                                A login attempt to the Cinnamon Lanka Administrator Portal requires two-factor verification.
+                                A login attempt to the AnyCart Administrator Portal requires two-factor verification.
                                 Use the verification code below to complete your sign-in:
                             </p>
-                            <div style="background:#f8fafc; border:2px dashed #B37812; border-radius:10px; padding:20px; text-align:center; margin-bottom:24px;">
+                            <div style="background:#f8fafc; border:2px dashed #F1592A; border-radius:10px; padding:20px; text-align:center; margin-bottom:24px;">
                                 <span style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#6b7280; display:block; margin-bottom:8px;">Your Verification Code</span>
-                                <span style="font-size:32px; font-weight:800; letter-spacing:6px; color:#B37812; font-family:Courier New, monospace;">' . $safeCode . '</span>
+                                <span style="font-size:32px; font-weight:800; letter-spacing:6px; color:#F1592A; font-family:Courier New, monospace;">' . $safeCode . '</span>
                             </div>
                             <p style="font-size:12px; color:#6b7280; line-height:1.5; margin:0 0 16px 0;">
                                 This security code is valid for <strong>10 minutes</strong>. If you did not initiate this login request, please change your administrator password immediately.
                             </p>
                             <hr style="border:none; border-top:1px solid #f3f4f6; margin:24px 0;">
                             <p style="font-size:11px; color:#9ca3af; margin:0; text-align:center;">
-                                Cinnamon Lanka (Pvt) Ltd. | High Security Multi-Vendor Export Marketplace
+                                AnyCart | High Security Multi-Vendor Export Marketplace
                             </p>
                         </td>
                     </tr>
@@ -365,6 +365,6 @@ function admin_send_2fa_email(string $email, string $name, string $code): bool
     // Secondary fallback: native mail()
     $headers  = "MIME-Version: 1.0\r\n";
     $headers .= "Content-type: text/html; charset=UTF-8\r\n";
-    $headers .= "From: Cinnamon Lanka Security <info@cinnamonlanka.com>\r\n";
+    $headers .= "From: AnyCart Security <info@anycart.lk>\r\n";
     return @mail($email, $subject, $html, $headers);
 }

@@ -86,7 +86,7 @@ try {
     ]);
     exit;
 } catch (Throwable $e) {
-    error_log('Cinnamon Lanka contact form error: ' . $e->getMessage());
+    error_log('AnyCart contact form error: ' . $e->getMessage());
     http_response_code(500);
     echo json_encode(['success' => false, 'message' => 'We could not send your message right now. Please try again or call us directly.']);
     exit;

@@ -1,6 +1,6 @@
 <?php
 /**
- * Cinnamon Lanka Multi-Vendor Marketplace — Supplier DAL
+ * AnyCart Multi-Vendor Marketplace — Supplier DAL
  */
 require_once __DIR__ . '/../config/database.php';
 

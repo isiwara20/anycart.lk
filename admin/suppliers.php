@@ -80,20 +80,20 @@ $suppliers = $supplierDAL->getAll($statusFilter);
     <link rel="apple-touch-icon" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suppliers Management - Admin | Cinnamon Lanka</title>
+    <title>Suppliers Management - Admin | AnyCart</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        :root { --cl-gold: #B37812; --cl-dark: #1E1510; }
+        :root { --cl-gold: #F1592A; --cl-dark: #1E1510; }
         .cl-badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; display: inline-block; }
         .badge-verified { background: #dcfce7; color: #15803d; }
         .badge-pending { background: #fef3c7; color: #b45309; }
         .badge-review { background: #e0f2fe; color: #0369a1; }
         .badge-suspended { background: #fee2e2; color: #b91c1c; }
         .filter-btn { padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 13px; font-weight: 500; color: #64748b; background: #fff; border: 1px solid #e2e8f0; transition: all 0.2s; }
-        .filter-btn.active { background: var(--admin-btn-color, #B37812); color: #fff; border-color: var(--admin-btn-color, #B37812); }
+        .filter-btn.active { background: var(--admin-btn-color, #F1592A); color: #fff; border-color: var(--admin-btn-color, #F1592A); }
         .supplier-row { cursor: pointer; transition: background 0.15s ease; }
         .supplier-row:hover { background-color: #f8fafc !important; }
 
@@ -132,7 +132,7 @@ $suppliers = $supplierDAL->getAll($statusFilter);
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
         .sup-modal-header {
-            background: linear-gradient(135deg, #1E1510 0%, #2A1D16 55%, #992E00 100%);
+            background: linear-gradient(135deg, #1E1510 0%, #2A1D16 55%, #B8380F 100%);
             padding: 22px 28px;
             color: #ffffff;
             display: flex;
@@ -243,7 +243,7 @@ $suppliers = $supplierDAL->getAll($statusFilter);
             font-size: 12.5px;
             font-weight: 600;
             text-decoration: none;
-            background: var(--admin-btn-color, #B37812);
+            background: var(--admin-btn-color, #F1592A);
             color: #ffffff;
             border: none;
             cursor: pointer;
@@ -328,7 +328,7 @@ $suppliers = $supplierDAL->getAll($statusFilter);
                                         ?>
                                         <tr class="supplier-row" onclick="handleSupplierRowClick(event, <?php echo $jsonSupplier; ?>)" style="border-bottom:1px solid #f1f5f9;">
                                             <td style="padding:14px 18px;">
-                                                <strong style="color:var(--admin-btn-color, #B37812); font-family:monospace;"><?php echo htmlspecialchars($s['supplier_code']); ?></strong>
+                                                <strong style="color:var(--admin-btn-color, #F1592A); font-family:monospace;"><?php echo htmlspecialchars($s['supplier_code']); ?></strong>
                                                 <div style="font-size:11px; color:#64748b;"><?php echo ucfirst($s['type'] ?? 'business'); ?></div>
                                             </td>
                                             <td style="padding:14px 18px;">
@@ -338,12 +338,12 @@ $suppliers = $supplierDAL->getAll($statusFilter);
                                             <td style="padding:14px 18px;">
                                                 <div><?php echo htmlspecialchars($s['email']); ?></div>
                                                 <div style="font-size:12px; color:#64748b;"><?php echo htmlspecialchars($s['phone']); ?></div>
-                                                <span style="font-size:11px; color:var(--admin-btn-color, #B37812);"><i class="fas fa-map-marker-alt"></i> <?php echo htmlspecialchars($s['district'] ?? 'Sri Lanka'); ?></span>
+                                                <span style="font-size:11px; color:var(--admin-btn-color, #F1592A);"><i class="fas fa-map-marker-alt"></i> <?php echo htmlspecialchars($s['district'] ?? 'Sri Lanka'); ?></span>
                                             </td>
                                             <td style="padding:14px 18px;">
                                                 <div style="display:flex; flex-direction:column; gap:4px; font-size:11.5px;">
                                                     <?php if (!empty($nicDoc)): ?>
-                                                        <a href="<?php echo BASE_URL . $nicDoc; ?>" target="_blank" onclick="event.stopPropagation();" style="color:var(--admin-btn-color, #B37812); text-decoration:none; font-weight:500;">
+                                                        <a href="<?php echo BASE_URL . $nicDoc; ?>" target="_blank" onclick="event.stopPropagation();" style="color:var(--admin-btn-color, #F1592A); text-decoration:none; font-weight:500;">
                                                             <i class="fas fa-id-card"></i> NIC/Passport
                                                         </a>
                                                     <?php else: ?>
@@ -365,7 +365,7 @@ $suppliers = $supplierDAL->getAll($statusFilter);
                                                 <span style="font-size:11px; color:#94a3b8;"><?php echo htmlspecialchars($s['bank_account_holder'] ?? ''); ?></span>
                                             </td>
                                             <td style="padding:14px 18px;">
-                                                <strong style="color:var(--admin-btn-color, #B37812);"><?php echo number_format($s['custom_commission_rate'] ?? $s['commission_rate'] ?? 1.00, 2); ?>%</strong>
+                                                <strong style="color:var(--admin-btn-color, #F1592A);"><?php echo number_format($s['custom_commission_rate'] ?? $s['commission_rate'] ?? 1.00, 2); ?>%</strong>
                                             </td>
                                             <td style="padding:14px 18px;">
                                                 <?php
@@ -383,7 +383,7 @@ $suppliers = $supplierDAL->getAll($statusFilter);
                                                 </span>
                                             </td>
                                             <td style="padding:14px 18px; text-align:right;">
-                                                <button type="button" onclick="event.stopPropagation(); openSupplierModal(<?php echo $jsonSupplier; ?>)" style="background:var(--admin-btn-color, #B37812); color:#fff; border:none; padding:7px 14px; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                                                <button type="button" onclick="event.stopPropagation(); openSupplierModal(<?php echo $jsonSupplier; ?>)" style="background:var(--admin-btn-color, #F1592A); color:#fff; border:none; padding:7px 14px; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
                                                     <i class="fas fa-eye"></i> View Details
                                                 </button>
                                             </td>
@@ -406,7 +406,7 @@ $suppliers = $supplierDAL->getAll($statusFilter);
                 <div>
                     <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
                         <span id="modalHeaderCode" style="background:rgba(255,255,255,0.2); padding:3px 8px; border-radius:4px; font-family:monospace; font-weight:700; font-size:12px; letter-spacing:0.5px;"></span>
-                        <span id="modalHeaderType" style="background:#B37812; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:600; text-transform:uppercase;"></span>
+                        <span id="modalHeaderType" style="background:#F1592A; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:600; text-transform:uppercase;"></span>
                         <span id="modalHeaderStatusBadge" class="cl-badge"></span>
                     </div>
                     <h3 style="font-size:20px; font-weight:700; color:#ffffff; margin:0;" id="modalSupplierTitle">Supplier Details</h3>
@@ -417,7 +417,7 @@ $suppliers = $supplierDAL->getAll($statusFilter);
             <div class="sup-modal-body">
                 <!-- SECTION 1: BUSINESS & CONTACT INFO -->
                 <div class="sup-section-title">
-                    <i class="fas fa-store" style="color:var(--admin-btn-color, #B37812);"></i> Store &amp; Contact Details
+                    <i class="fas fa-store" style="color:var(--admin-btn-color, #F1592A);"></i> Store &amp; Contact Details
                 </div>
                 <div class="sup-info-grid">
                     <div class="sup-info-cell">
@@ -452,7 +452,7 @@ $suppliers = $supplierDAL->getAll($statusFilter);
 
                 <!-- SECTION 2: LEGAL & REGISTRATION DATA -->
                 <div class="sup-section-title">
-                    <i class="fas fa-id-card" style="color:var(--admin-btn-color, #B37812);"></i> Identification &amp; Business Registration
+                    <i class="fas fa-id-card" style="color:var(--admin-btn-color, #F1592A);"></i> Identification &amp; Business Registration
                 </div>
                 <div class="sup-info-grid">
                     <div class="sup-info-cell">
@@ -475,7 +475,7 @@ $suppliers = $supplierDAL->getAll($statusFilter);
 
                 <!-- SECTION 3: PAYOUT BANK DETAILS -->
                 <div class="sup-section-title">
-                    <i class="fas fa-university" style="color:var(--admin-btn-color, #B37812);"></i> Payout Settlement Bank Account
+                    <i class="fas fa-university" style="color:var(--admin-btn-color, #F1592A);"></i> Payout Settlement Bank Account
                 </div>
                 <div class="sup-info-grid">
                     <div class="sup-info-cell">
@@ -492,13 +492,13 @@ $suppliers = $supplierDAL->getAll($statusFilter);
                     </div>
                     <div class="sup-info-cell">
                         <span>Account Number</span>
-                        <strong id="modalBankAccountNumber" style="font-family:monospace; font-size:14px; color:#B37812;">-</strong>
+                        <strong id="modalBankAccountNumber" style="font-family:monospace; font-size:14px; color:#F1592A;">-</strong>
                     </div>
                 </div>
 
                 <!-- SECTION 4: UPLOADED VERIFICATION DOCUMENTS (MANDATORY REQUIREMENT) -->
                 <div class="sup-section-title">
-                    <i class="fas fa-file-invoice" style="color:var(--admin-btn-color, #B37812);"></i> Uploaded Verification Documents
+                    <i class="fas fa-file-invoice" style="color:var(--admin-btn-color, #F1592A);"></i> Uploaded Verification Documents
                 </div>
                 <div class="sup-doc-grid">
                     <!-- DOC 1: NIC / PASSPORT DOCUMENT -->
@@ -556,7 +556,7 @@ $suppliers = $supplierDAL->getAll($statusFilter);
 
                 <!-- SECTION 5: VERIFICATION & COMMISSION DECISION FORM -->
                 <div class="sup-section-title">
-                    <i class="fas fa-clipboard-check" style="color:var(--admin-btn-color, #B37812);"></i> Admin Verification &amp; Settings Decision
+                    <i class="fas fa-clipboard-check" style="color:var(--admin-btn-color, #F1592A);"></i> Admin Verification &amp; Settings Decision
                 </div>
 
                 <form method="POST" action="suppliers.php" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:20px;">
@@ -605,7 +605,7 @@ $suppliers = $supplierDAL->getAll($statusFilter);
 
                     <div style="display:flex; justify-content:flex-end; gap:12px;">
                         <button type="button" onclick="closeSupplierModal()" style="padding:10px 18px; border:1px solid #cbd5e1; background:#fff; border-radius:8px; cursor:pointer; font-weight:500; font-size:13px; color:#475569;">Close</button>
-                        <button type="submit" style="background:var(--admin-btn-color, #B37812); color:#fff; border:none; padding:10px 24px; border-radius:8px; font-weight:600; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                        <button type="submit" style="background:var(--admin-btn-color, #F1592A); color:#fff; border:none; padding:10px 24px; border-radius:8px; font-weight:600; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
                             <i class="fas fa-save"></i> Save Verification Decision
                         </button>
                     </div>

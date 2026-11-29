@@ -33,13 +33,13 @@
         .payment-detail-label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
         .payment-detail-value { font-size: 14px; font-weight: 600; color: #0d1137; }
         .payment-total-label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; margin-top: 10px; }
-        .payment-total-value { font-size: 26px; font-weight: 800; color: #B37812; }
+        .payment-total-value { font-size: 26px; font-weight: 800; color: #F1592A; }
         .gateway-badge { display:inline-block; margin-top:10px; padding:6px 12px; background:#eff6ff; color:#2563eb; border-radius:20px; font-size:11px; font-weight:600; }
         .payment-back { grid-column: 1 / -1; text-align: center; margin-top: 10px; }
         .payment-back a { color: #666; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
         .summary-line { display:flex; justify-content:space-between; font-size:13px; padding:6px 0; color:#555; }
         .summary-line.surcharge { color:#b45309; }
-        .change-gateway { display:inline-block; margin-top:12px; font-size:12px; color:#B37812; text-decoration:none; }
+        .change-gateway { display:inline-block; margin-top:12px; font-size:12px; color:#F1592A; text-decoration:none; }
         .card-form-wrap #card_container { min-height: 360px; }
         @media (max-width: 768px) { .payment-container { grid-template-columns: 1fr; margin: 20px auto; } }
     </style>

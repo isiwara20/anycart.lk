@@ -29,7 +29,7 @@ $supplier = $supplierDAL->getById($supplierId);
         <!-- PROFILE PICTURE / STORE LOGO SECTION -->
         <div class="supplier-avatar-upload-card" style="display:flex; align-items:center; gap:24px; padding:20px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; margin-bottom:28px; flex-wrap:wrap;">
             <div style="position:relative; width:96px; height:96px; flex-shrink:0;">
-                <div id="avatarPreviewContainer" style="width:96px; height:96px; border-radius:50%; overflow:hidden; border:3px solid var(--cl-gold, #B37812); box-shadow:0 4px 12px rgba(179,120,18,0.25); background:#1E1510; display:flex; align-items:center; justify-content:center;">
+                <div id="avatarPreviewContainer" style="width:96px; height:96px; border-radius:50%; overflow:hidden; border:3px solid var(--cl-gold, #F1592A); box-shadow:0 4px 12px rgba(241,89,42,0.25); background:#1E1510; display:flex; align-items:center; justify-content:center;">
                     <?php 
                     $hasLogo = (!empty($supplier['logo']) && file_exists(__DIR__ . '/../' . $supplier['logo']));
                     ?>
@@ -38,7 +38,7 @@ $supplier = $supplierDAL->getById($supplierId);
                         <?php echo strtoupper(substr($supplier['business_name'] ?? $supplier['full_name'] ?? 'S', 0, 1)); ?>
                     </div>
                 </div>
-                <label for="logoInput" style="position:absolute; bottom:0; right:0; width:32px; height:32px; border-radius:50%; background:var(--cl-gold, #B37812); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.25); border:2px solid #fff;" title="Upload new photo">
+                <label for="logoInput" style="position:absolute; bottom:0; right:0; width:32px; height:32px; border-radius:50%; background:var(--cl-gold, #F1592A); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.25); border:2px solid #fff;" title="Upload new photo">
                     <i class="fas fa-camera" style="font-size:13px;"></i>
                 </label>
             </div>
@@ -161,7 +161,7 @@ $supplier = $supplierDAL->getById($supplierId);
                             <i class="fas fa-file-pdf" style="font-size:16px; color:#ef4444;"></i> View Uploaded BR Certificate
                         </a>
                     <?php else: ?>
-                        <a href="#" onclick="showDocumentOverlay('Individual Exemption Notice', '', 'info', 'Individual / Agricultural Grower Account: Business Registration (BR) certificate is not required for individual cinnamon farmers and cottage producers.'); return false;" style="color:#0284c7; font-size:13px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                        <a href="#" onclick="showDocumentOverlay('Individual Exemption Notice', '', 'info', 'Individual / Artisan Account: Business Registration (BR) certificate is not required for individual sellers and cottage producers.'); return false;" style="color:#0284c7; font-size:13px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
                             <i class="fas fa-info-circle"></i> Individual (Not applicable)
                         </a>
                     <?php endif; ?>

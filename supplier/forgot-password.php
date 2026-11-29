@@ -18,7 +18,7 @@ unset($_SESSION['fp_error'], $_SESSION['fp_success'], $_SESSION['fp_email']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Supplier Password Assistance - Cinnamon Lanka Export Marketplace</title>
+    <title>Supplier Password Assistance - AnyCart Export Marketplace</title>
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="64x64" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
     <link rel="shortcut icon" href="<?php echo BASE_URL; ?>assets/images/favicon.png" type="image/png">
@@ -28,12 +28,12 @@ unset($_SESSION['fp_error'], $_SESSION['fp_success'], $_SESSION['fp_email']);
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --cl-gold: #B37812;
-            --cl-gold-hover: #96600A;
+            --cl-gold: #F1592A;
+            --cl-gold-hover: #D4471B;
             --cl-dark: #1E1510;
         }
         body {
-            background: linear-gradient(135deg, #1E1510 0%, #2D1E16 50%, #992E00 100%);
+            background: linear-gradient(135deg, #1E1510 0%, #2D1E16 50%, #B8380F 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -115,7 +115,7 @@ unset($_SESSION['fp_error'], $_SESSION['fp_success'], $_SESSION['fp_email']);
         .form-input:focus {
             outline: none;
             border-color: var(--cl-gold);
-            box-shadow: 0 0 0 3px rgba(179,120,18,0.15);
+            box-shadow: 0 0 0 3px rgba(241,89,42,0.15);
         }
         .btn-submit {
             width: 100%;
@@ -199,7 +199,7 @@ unset($_SESSION['fp_error'], $_SESSION['fp_success'], $_SESSION['fp_email']);
         <div class="fp-header">
             <div class="fp-logo-wrap">
                 <a href="<?php echo BASE_URL; ?>">
-                    <img src="<?php echo BASE_URL; ?>assets/images/logo.png" alt="Cinnamon Lanka">
+                    <img src="<?php echo BASE_URL; ?>assets/images/logo.png" alt="AnyCart">
                 </a>
             </div>
             <h2>Supplier Password Assistance</h2>
@@ -236,7 +236,7 @@ unset($_SESSION['fp_error'], $_SESSION['fp_success'], $_SESSION['fp_email']);
 
             <div class="form-group">
                 <label class="form-label" for="supplierEmail">Email Address or Supplier Code</label>
-                <input type="text" id="supplierEmail" name="email" class="form-input" placeholder="e.g. supplier@cinnamonlanka.com or SL-SUP-1001" value="<?php echo htmlspecialchars($fpEmail); ?>" required autofocus>
+                <input type="text" id="supplierEmail" name="email" class="form-input" placeholder="e.g. supplier@anycart.lk or SL-SUP-1001" value="<?php echo htmlspecialchars($fpEmail); ?>" required autofocus>
             </div>
 
             <button type="submit" class="btn-submit">

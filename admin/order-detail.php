@@ -83,7 +83,7 @@ if ($from === 'whatsapp' || $order['payment_method'] === 'whatsapp') {
         .order-detail-grid { display: grid; grid-template-columns: 1fr 360px; gap: 24px; }
         .order-card { background: #fff; border: 1px solid #eee; border-radius: 14px; padding: 24px; margin-bottom: 20px; }
         .order-card h3 { font-size: 14px; font-weight: 600; color: #0d1137; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; gap: 8px; }
-        .order-card h3 i { color: #B37812; font-size: 14px; }
+        .order-card h3 i { color: #F1592A; font-size: 14px; }
         .order-info-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px; border-bottom: 1px solid #f8f8f8; }
         .order-info-row:last-child { border-bottom: none; }
         .order-info-row span { color: #666; }
@@ -98,8 +98,8 @@ if ($from === 'whatsapp' || $order['payment_method'] === 'whatsapp') {
         .status-badge.shipped { background: #f0fdf4; color: #16a34a; }
         .status-badge.delivered { background: #ecfdf5; color: #059669; }
         .status-badge.cancelled { background: #fef2f2; color: #ef4444; }
-        .btn-invoice { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; background:linear-gradient(135deg,#96600A,#B37812); color:#fff; border:none; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif; text-decoration:none; }
-        .btn-invoice.secondary { background:#FAF6EE; color:#96600A; }
+        .btn-invoice { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; background:linear-gradient(135deg,#D4471B,#F1592A); color:#fff; border:none; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif; text-decoration:none; }
+        .btn-invoice.secondary { background:#FFF6F2; color:#D4471B; }
         .btn-invoice:hover { opacity:.92; }
         .status-badge.paid { background: #ecfdf5; color: #16a34a; }
         .status-badge.failed { background: #fef2f2; color: #ef4444; }

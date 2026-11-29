@@ -12,7 +12,7 @@ require_once __DIR__ . '/email.php';
 if (!function_exists('ezymart_rfq_admin_email')) {
     function ezymart_rfq_admin_email(): string
     {
-        return defined('STORE_EMAIL') && !empty(STORE_EMAIL) ? STORE_EMAIL : 'info@cinnamonlanka.com';
+        return defined('STORE_EMAIL') && !empty(STORE_EMAIL) ? STORE_EMAIL : 'info@anycart.lk';
     }
 }
 
@@ -42,7 +42,7 @@ if (!function_exists('ezymart_rfq_customer_confirmation_template')) {
     {
         $buyerName = htmlspecialchars($rfq['buyer_name'] ?? $rfq['full_name'] ?? 'Valued Partner');
         $rfqNum = htmlspecialchars($rfq['rfq_number'] ?? 'RFQ-' . ($rfq['id'] ?? ''));
-        $product = htmlspecialchars($rfq['product_name'] ?? $rfq['product_interest'] ?? $rfq['catalog_product_name'] ?? 'Pure Ceylon Cinnamon');
+        $product = htmlspecialchars($rfq['product_name'] ?? $rfq['product_interest'] ?? $rfq['catalog_product_name'] ?? 'Wholesale Product');
         $qty = htmlspecialchars($rfq['target_quantity'] ?? $rfq['estimated_quantity'] ?? 'Bulk Commercial');
         $country = htmlspecialchars($rfq['country'] ?? 'International');
         $port = !empty($rfq['destination_port']) ? htmlspecialchars($rfq['destination_port']) : 'Standard CIF/FOB Delivery';
@@ -53,7 +53,7 @@ if (!function_exists('ezymart_rfq_customer_confirmation_template')) {
             ['Estimated Volume', $qty],
             ['Destination / Delivery', $port],
             ['Country of Destination', $country],
-            ['Current Status', ezymart_rfq_format_status('submitted'), '#B37812'],
+            ['Current Status', ezymart_rfq_format_status('submitted'), '#F1592A'],
         ];
 
         if (!empty($rfq['target_price'])) {
@@ -61,20 +61,20 @@ if (!function_exists('ezymart_rfq_customer_confirmation_template')) {
             $rows[] = ['Target Price', $currency . ' ' . number_format((float)$rfq['target_price'], 2)];
         }
 
-        $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#96600A;text-align:center;">Wholesale RFQ Received</h2>'
+        $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#D4471B;text-align:center;">Wholesale RFQ Received</h2>'
             . '<p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#555;text-align:center;">Hi <strong>' . $buyerName . '</strong>, thank you for choosing '
             . htmlspecialchars(lumak_email_brand_name()) . '. Your B2B wholesale quotation request has been officially received by our international trade desk.</p>'
             . '<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:20px 0;">'
             . '<tr><td align="center">'
-            . '<div style="display:inline-block;padding:18px 28px;background:linear-gradient(135deg,#FDFBF8,#fff);border:2px dashed #B37812;border-radius:14px;text-align:center;">'
+            . '<div style="display:inline-block;padding:18px 28px;background:linear-gradient(135deg,#FFFCFA,#fff);border:2px dashed #F1592A;border-radius:14px;text-align:center;">'
             . '<p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.08em;">Your Wholesale RFQ Number</p>'
-            . '<p style="margin:0;font-size:26px;font-weight:800;color:#96600A;letter-spacing:0.06em;">' . $rfqNum . '</p>'
+            . '<p style="margin:0;font-size:26px;font-weight:800;color:#D4471B;letter-spacing:0.06em;">' . $rfqNum . '</p>'
             . '</div></td></tr></table>'
             . lumak_email_info_box($rows);
 
         if (!empty($rfq['specifications'])) {
-            $content .= '<p style="margin:20px 0 8px;font-size:12px;font-weight:700;color:#96600A;text-transform:uppercase;letter-spacing:0.04em;">Your Specifications & Requirements</p>'
-                . '<div style="padding:14px 18px;background:#FDFBF8;border:1px solid #FFE7D9;border-radius:10px;font-size:13.5px;line-height:1.7;color:#333;white-space:pre-wrap;">'
+            $content .= '<p style="margin:20px 0 8px;font-size:12px;font-weight:700;color:#D4471B;text-transform:uppercase;letter-spacing:0.04em;">Your Specifications & Requirements</p>'
+                . '<div style="padding:14px 18px;background:#FFFCFA;border:1px solid #FFE7D9;border-radius:10px;font-size:13.5px;line-height:1.7;color:#333;white-space:pre-wrap;">'
                 . nl2br(htmlspecialchars($rfq['specifications'])) . '</div>';
         }
 
@@ -99,7 +99,7 @@ if (!function_exists('ezymart_rfq_admin_new_inquiry_template')) {
         $email = htmlspecialchars($rfq['email'] ?? '');
         $phone = !empty($rfq['phone']) ? htmlspecialchars($rfq['phone']) : 'Not Provided';
         $country = htmlspecialchars($rfq['country'] ?? 'Global');
-        $product = htmlspecialchars($rfq['product_name'] ?? $rfq['product_interest'] ?? $rfq['catalog_product_name'] ?? 'Ceylon Cinnamon Product');
+        $product = htmlspecialchars($rfq['product_name'] ?? $rfq['product_interest'] ?? $rfq['catalog_product_name'] ?? 'Wholesale Product');
         $qty = htmlspecialchars($rfq['target_quantity'] ?? $rfq['estimated_quantity'] ?? 'Bulk');
         $port = !empty($rfq['destination_port']) ? htmlspecialchars($rfq['destination_port']) : 'Standard CIF/FOB';
 
@@ -120,14 +120,14 @@ if (!function_exists('ezymart_rfq_admin_new_inquiry_template')) {
             $rows[] = ['Buyer Target Price', $currency . ' ' . number_format((float)$rfq['target_price'], 2)];
         }
 
-        $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#96600A;">New B2B Wholesale RFQ</h2>'
+        $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#D4471B;">New B2B Wholesale RFQ</h2>'
             . '<p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#555;">An international buyer submitted a new wholesale quote inquiry on '
             . htmlspecialchars(lumak_email_brand_name()) . '.</p>'
             . lumak_email_info_box($rows);
 
         if (!empty($rfq['specifications'])) {
-            $content .= '<p style="margin:18px 0 8px;font-size:12px;font-weight:700;color:#96600A;text-transform:uppercase;letter-spacing:0.04em;">Buyer Specifications & Notes</p>'
-                . '<div style="padding:16px 18px;background:#FDFBF8;border:1px solid #FFE7D9;border-radius:12px;font-size:14px;line-height:1.75;color:#333;white-space:pre-wrap;">'
+            $content .= '<p style="margin:18px 0 8px;font-size:12px;font-weight:700;color:#D4471B;text-transform:uppercase;letter-spacing:0.04em;">Buyer Specifications & Notes</p>'
+                . '<div style="padding:16px 18px;background:#FFFCFA;border:1px solid #FFE7D9;border-radius:12px;font-size:14px;line-height:1.75;color:#333;white-space:pre-wrap;">'
                 . nl2br(htmlspecialchars($rfq['specifications'])) . '</div>';
         }
 
@@ -148,7 +148,7 @@ if (!function_exists('ezymart_rfq_customer_status_template')) {
     {
         $buyerName = htmlspecialchars($rfq['buyer_name'] ?? $rfq['full_name'] ?? 'Valued Buyer');
         $rfqNum = htmlspecialchars($rfq['rfq_number'] ?? 'RFQ-' . ($rfq['id'] ?? ''));
-        $product = htmlspecialchars($rfq['product_name'] ?? $rfq['product_interest'] ?? $rfq['catalog_product_name'] ?? 'Ceylon Cinnamon Product');
+        $product = htmlspecialchars($rfq['product_name'] ?? $rfq['product_interest'] ?? $rfq['catalog_product_name'] ?? 'Wholesale Product');
         $qty = htmlspecialchars($rfq['target_quantity'] ?? $rfq['estimated_quantity'] ?? 'Bulk');
         $statusFormatted = ezymart_rfq_format_status($newStatus);
 
@@ -156,7 +156,7 @@ if (!function_exists('ezymart_rfq_customer_status_template')) {
             'quoted'               => '#059669',
             'accepted', 'ordered'  => '#10b981',
             'rejected', 'declined' => '#ef4444',
-            default                => '#B37812'
+            default                => '#F1592A'
         };
 
         $rows = [
@@ -187,12 +187,12 @@ if (!function_exists('ezymart_rfq_customer_status_template')) {
         $notesHtml = '';
         $effectiveNotes = $adminNotes ?: ($rfq['quoted_notes'] ?? '');
         if (!empty($effectiveNotes)) {
-            $notesHtml = '<p style="margin:20px 0 8px;font-size:12px;font-weight:700;color:#96600A;text-transform:uppercase;letter-spacing:0.04em;">Export Desk & Commercial Terms</p>'
-                . '<div style="padding:14px 18px;background:#FDFBF8;border:1px solid #FFE7D9;border-radius:10px;font-size:13.5px;line-height:1.7;color:#333;white-space:pre-wrap;">'
+            $notesHtml = '<p style="margin:20px 0 8px;font-size:12px;font-weight:700;color:#D4471B;text-transform:uppercase;letter-spacing:0.04em;">Export Desk & Commercial Terms</p>'
+                . '<div style="padding:14px 18px;background:#FFFCFA;border:1px solid #FFE7D9;border-radius:10px;font-size:13.5px;line-height:1.7;color:#333;white-space:pre-wrap;">'
                 . nl2br(htmlspecialchars($effectiveNotes)) . '</div>';
         }
 
-        $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#96600A;text-align:center;">Wholesale RFQ Update</h2>'
+        $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#D4471B;text-align:center;">Wholesale RFQ Update</h2>'
             . '<p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#555;text-align:center;">Hi <strong>' . $buyerName . '</strong>, here is an official update regarding your wholesale inquiry <strong>' . $rfqNum . '</strong> from '
             . htmlspecialchars(lumak_email_brand_name()) . '.</p>'
             . $quoteBox
@@ -228,13 +228,13 @@ if (!function_exists('ezymart_rfq_admin_supplier_quote_template')) {
             ['Estimated Lead Time', $leadTime],
         ];
 
-        $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#96600A;">Supplier Wholesale Quote Submitted</h2>'
+        $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#D4471B;">Supplier Wholesale Quote Submitted</h2>'
             . '<p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#555;">Supplier <strong>' . $supplierName . '</strong> has submitted official wholesale pricing for inquiry <strong>' . $rfqNum . '</strong>.</p>'
             . lumak_email_info_box($rows);
 
         if (!empty($quoteData['supplier_notes'])) {
-            $content .= '<p style="margin:18px 0 8px;font-size:12px;font-weight:700;color:#96600A;text-transform:uppercase;letter-spacing:0.04em;">Supplier Terms & Notes</p>'
-                . '<div style="padding:14px 18px;background:#FDFBF8;border:1px solid #FFE7D9;border-radius:10px;font-size:13.5px;line-height:1.7;color:#333;white-space:pre-wrap;">'
+            $content .= '<p style="margin:18px 0 8px;font-size:12px;font-weight:700;color:#D4471B;text-transform:uppercase;letter-spacing:0.04em;">Supplier Terms & Notes</p>'
+                . '<div style="padding:14px 18px;background:#FFFCFA;border:1px solid #FFE7D9;border-radius:10px;font-size:13.5px;line-height:1.7;color:#333;white-space:pre-wrap;">'
                 . nl2br(htmlspecialchars($quoteData['supplier_notes'])) . '</div>';
         }
 

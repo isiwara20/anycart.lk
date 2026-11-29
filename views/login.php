@@ -1,5 +1,5 @@
 <?php
-$pageTitle = "Login - Cinnamon Lanka";
+$pageTitle = "Login - AnyCart";
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../helpers/sms.php';
 
@@ -22,7 +22,7 @@ unset($_SESSION['login_error'], $_SESSION['login_email']);
             <!-- Left: Login Form -->
             <div class="login-form-container">
                 <h1>Welcome Back!</h1>
-                <p class="login-subtitle">Login to your Cinnamon Lanka account</p>
+                <p class="login-subtitle">Login to your AnyCart account</p>
 
                 <?php if ($loginError): ?>
                     <div class="alert alert-error login-inline-alert login-flash-alert" id="loginFlashAlert" role="alert">
@@ -149,9 +149,15 @@ unset($_SESSION['login_error'], $_SESSION['login_email']);
                 <?php endif; ?>
                 </div>
 
+                <?php
+                $showGoogle = function_exists('is_google_login_enabled') ? is_google_login_enabled() : (function_exists('store_setting') && store_setting('google_login_enabled', '0') === '1');
+                $showFacebook = function_exists('is_facebook_login_enabled') ? is_facebook_login_enabled() : (function_exists('store_setting') && store_setting('facebook_login_enabled', '0') === '1');
+                ?>
+                <?php if ($showGoogle || $showFacebook): ?>
                 <div class="login-social-block">
                     <div class="login-divider"><span>Or continue with</span></div>
-                    <div class="login-social-buttons">
+                    <div class="login-social-buttons" style="<?php echo (!$showGoogle || !$showFacebook) ? 'grid-template-columns: 1fr;' : ''; ?>">
+                        <?php if ($showGoogle): ?>
                         <a href="<?php echo BASE_URL; ?>controllers/OAuthController.php?provider=google" class="login-social-btn login-social-btn--google" data-turbo="false" title="Sign in with Google">
                             <svg class="login-social-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
                                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -161,14 +167,18 @@ unset($_SESSION['login_error'], $_SESSION['login_email']);
                             </svg>
                             <span>Google</span>
                         </a>
+                        <?php endif; ?>
+                        <?php if ($showFacebook): ?>
                         <a href="<?php echo BASE_URL; ?>controllers/OAuthController.php?provider=facebook" class="login-social-btn login-social-btn--facebook" data-turbo="false" title="Sign in with Facebook">
                             <svg class="login-social-svg" width="20" height="20" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
                                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                             </svg>
                             <span>Facebook</span>
                         </a>
+                        <?php endif; ?>
                     </div>
                 </div>
+                <?php endif; ?>
 
                 <p class="register-link">
                     Don't have an account? <a href="<?php echo BASE_URL; ?>register.php">Register Now</a>

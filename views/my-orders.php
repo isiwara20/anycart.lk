@@ -1,5 +1,5 @@
 <?php
-$pageTitle = "My Orders - Cinnamon Lanka";
+$pageTitle = "My Orders - AnyCart";
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../dal/OrderDAL.php';
 
@@ -66,7 +66,7 @@ if (isset($_GET['id'])) {
                             <i class="fas fa-box"></i> My Orders
                         </a>
                         <a href="<?php echo BASE_URL; ?>my-complaints.php" class="profile-nav-item">
-                            <i class="fas fa-shield-alt" style="color:#B37812;"></i> Dispute & Complaints
+                            <i class="fas fa-shield-alt" style="color:#F1592A;"></i> Dispute & Complaints
                         </a>
                         <a href="<?php echo BASE_URL; ?>wishlist.php" class="profile-nav-item">
                             <i class="far fa-heart"></i> Wishlist

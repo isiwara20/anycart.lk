@@ -1,6 +1,6 @@
 <?php
 /**
- * Cinnamon Lanka — back-in-stock notification helpers.
+ * AnyCart — back-in-stock notification helpers.
  */
 
 require_once __DIR__ . '/email.php';
@@ -17,7 +17,7 @@ function lumak_email_restock_template(string $productName, string $productUrl, ?
             . 'Option: <strong>' . htmlspecialchars($variationLabel) . '</strong></p>';
     }
 
-    $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#96600A;text-align:center;">Back in Stock!</h2>'
+    $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#D4471B;text-align:center;">Back in Stock!</h2>'
         . '<p style="margin:0 0 14px;font-size:14px;line-height:1.7;color:#555;">Good news — an item on your restock alert list is available again.</p>'
         . lumak_email_info_box([
             ['Product', $productName],
@@ -41,7 +41,7 @@ function ezymart_restock_product_url(array $product): string
 function ezymart_restock_sms_message(string $productName, string $productUrl, ?string $variationLabel = null): string
 {
     $settings = ezymart_sms_settings();
-    $store = $settings['store_name'] !== '' ? $settings['store_name'] : 'Cinnamon Lanka';
+    $store = $settings['store_name'] !== '' ? $settings['store_name'] : 'AnyCart';
 
     $item = $productName;
     if ($variationLabel) {
@@ -103,7 +103,7 @@ function ezymart_send_restock_notifications(int $productId, ?string $variationKe
                     try {
                         ezymart_sms_send($normalized, $smsMessage, 'restock_alert');
                     } catch (Throwable $e) {
-                        error_log('Cinnamon Lanka restock SMS error: ' . $e->getMessage());
+                        error_log('AnyCart restock SMS error: ' . $e->getMessage());
                     }
                 }
             }
@@ -115,7 +115,7 @@ function ezymart_send_restock_notifications(int $productId, ?string $variationKe
 
         $notifyDAL->markNotified($notifiedIds);
     } catch (Throwable $e) {
-        error_log('Cinnamon Lanka restock notify error: ' . $e->getMessage());
+        error_log('AnyCart restock notify error: ' . $e->getMessage());
     }
 }
 

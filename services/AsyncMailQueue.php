@@ -107,7 +107,7 @@ class AsyncMailQueue {
             require_once dirname(__DIR__) . '/helpers/async_jobs.php';
             ezymart_async_run_job($job);
         } catch (\Throwable $e) {
-            error_log('Cinnamon Lanka async job error: ' . $e->getMessage());
+            error_log('AnyCart async job error: ' . $e->getMessage());
         }
     }
 

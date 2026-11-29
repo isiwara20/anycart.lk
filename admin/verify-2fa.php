@@ -68,7 +68,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $newCode = str_pad((string)random_int(100000, 999999), 6, '0', STR_PAD_LEFT);
         $adminDAL->setTwoFactorCode($adminId, $newCode, 10);
         admin_send_2fa_email($adminEmail, $adminName, $newCode);
-        $_SESSION['admin_2fa_dev_code'] = $newCode;
         $message = 'A new 6-digit security code has been dispatched to your email.';
     }
 }
@@ -85,7 +84,7 @@ if (count($emailParts) === 2) {
     $maskedEmail = 'your email';
 }
 
-$devCode = $_SESSION['admin_2fa_dev_code'] ?? null;
+unset($_SESSION['admin_2fa_dev_code']);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -131,13 +130,13 @@ $devCode = $_SESSION['admin_2fa_dev_code'] ?? null;
         .twofa-header .shield-icon {
             width: 64px;
             height: 64px;
-            background: rgba(179, 120, 18, 0.15);
-            border: 2px solid #B37812;
+            background: rgba(241, 89, 42, 0.15);
+            border: 2px solid #F1592A;
             border-radius: 50%;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: #B37812;
+            color: #F1592A;
             font-size: 26px;
             margin-bottom: 14px;
         }
@@ -201,13 +200,13 @@ $devCode = $_SESSION['admin_2fa_dev_code'] ?? null;
             color: #0d1137;
         }
         .otp-input:focus {
-            border-color: #B37812;
-            box-shadow: 0 0 0 4px rgba(179, 120, 18, 0.15);
+            border-color: #F1592A;
+            box-shadow: 0 0 0 4px rgba(241, 89, 42, 0.15);
         }
         .btn-verify {
             width: 100%;
             padding: 14px;
-            background: #B37812;
+            background: #F1592A;
             color: #ffffff;
             border: none;
             border-radius: 12px;
@@ -222,7 +221,7 @@ $devCode = $_SESSION['admin_2fa_dev_code'] ?? null;
             gap: 8px;
         }
         .btn-verify:hover {
-            background: #96600A;
+            background: #D4471B;
         }
         .btn-verify:active {
             transform: scale(0.99);
@@ -239,7 +238,7 @@ $devCode = $_SESSION['admin_2fa_dev_code'] ?? null;
         .btn-resend {
             background: none;
             border: none;
-            color: #B37812;
+            color: #F1592A;
             font-weight: 600;
             cursor: pointer;
             font-family: 'Poppins', sans-serif;
@@ -325,12 +324,6 @@ $devCode = $_SESSION['admin_2fa_dev_code'] ?? null;
                     <i class="fas fa-lock-open"></i> Verify &amp; Continue
                 </button>
             </form>
-
-            <?php if ($devCode): ?>
-            <div class="dev-badge">
-                <i class="fas fa-terminal"></i> <strong>Dev Mode (Localhost):</strong> Verification Code: <strong><?php echo htmlspecialchars($devCode); ?></strong>
-            </div>
-            <?php endif; ?>
 
             <div class="twofa-footer">
                 <form method="POST" style="margin:0;">

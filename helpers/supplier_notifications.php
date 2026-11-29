@@ -12,7 +12,7 @@ require_once __DIR__ . '/email.php';
 if (!function_exists('ezymart_supplier_admin_email')) {
     function ezymart_supplier_admin_email(): string
     {
-        return defined('STORE_EMAIL') && !empty(STORE_EMAIL) ? STORE_EMAIL : 'info@cinnamonlanka.com';
+        return defined('STORE_EMAIL') && !empty(STORE_EMAIL) ? STORE_EMAIL : 'info@anycart.lk';
     }
 }
 
@@ -39,14 +39,14 @@ if (!function_exists('ezymart_supplier_welcome_template')) {
             ['Account Status', 'Pending Verification', '#f59e0b'],
         ];
 
-        $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#96600A;text-align:center;">Welcome to Cinnamon Lanka</h2>'
+        $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#D4471B;text-align:center;">Welcome to AnyCart</h2>'
             . '<p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#555;text-align:center;">Dear <strong>' . $name . '</strong>, thank you for registering as an export supplier on the '
             . htmlspecialchars(lumak_email_brand_name()) . ' platform. Your producer application has been created successfully.</p>'
             . '<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:20px 0;">'
             . '<tr><td align="center">'
-            . '<div style="display:inline-block;padding:18px 28px;background:linear-gradient(135deg,#FDFBF8,#fff);border:2px dashed #B37812;border-radius:14px;text-align:center;">'
+            . '<div style="display:inline-block;padding:18px 28px;background:linear-gradient(135deg,#FFFCFA,#fff);border:2px dashed #F1592A;border-radius:14px;text-align:center;">'
             . '<p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.08em;">Your Assigned Supplier Code</p>'
-            . '<p style="margin:0;font-size:26px;font-weight:800;color:#96600A;letter-spacing:0.06em;">' . $code . '</p>'
+            . '<p style="margin:0;font-size:26px;font-weight:800;color:#D4471B;letter-spacing:0.06em;">' . $code . '</p>'
             . '</div></td></tr></table>'
             . lumak_email_info_box($rows)
             . '<div style="margin:24px 0 16px; padding:18px 20px; background:#fefce8; border:1px solid #fef08a; border-radius:12px; font-size:13.5px; line-height:1.7; color:#854d0e;">'
@@ -85,7 +85,7 @@ if (!function_exists('ezymart_supplier_admin_alert_template')) {
             ['Verification Status', 'Pending Review', '#d97706'],
         ];
 
-        $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#96600A;">New Supplier Application Received</h2>'
+        $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#D4471B;">New Supplier Application Received</h2>'
             . '<p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#555;">A new Sri Lankan producer / vendor has completed supplier registration on '
             . htmlspecialchars(lumak_email_brand_name()) . ' and is awaiting compliance verification.</p>'
             . lumak_email_info_box($rows)
@@ -128,8 +128,8 @@ if (!function_exists('ezymart_supplier_approval_template')) {
             . lumak_email_info_box($rows);
 
         if (!empty($adminNotes)) {
-            $content .= '<p style="margin:20px 0 8px;font-size:12px;font-weight:700;color:#96600A;text-transform:uppercase;letter-spacing:0.04em;">Notes from Onboarding Desk</p>'
-                . '<div style="padding:14px 18px;background:#FDFBF8;border:1px solid #FFE7D9;border-radius:10px;font-size:13.5px;line-height:1.7;color:#333;white-space:pre-wrap;">'
+            $content .= '<p style="margin:20px 0 8px;font-size:12px;font-weight:700;color:#D4471B;text-transform:uppercase;letter-spacing:0.04em;">Notes from Onboarding Desk</p>'
+                . '<div style="padding:14px 18px;background:#FFFCFA;border:1px solid #FFE7D9;border-radius:10px;font-size:13.5px;line-height:1.7;color:#333;white-space:pre-wrap;">'
                 . nl2br(htmlspecialchars($adminNotes)) . '</div>';
         }
 
@@ -138,7 +138,7 @@ if (!function_exists('ezymart_supplier_approval_template')) {
             . '<ul style="margin:8px 0 0 18px; padding:0;">'
             . '<li>Access the <strong>Supplier Portal</strong> to view B2B Wholesale RFQs and commercial container inquiries.</li>'
             . '<li>Submit competitive proforma quotes for verified international buyers.</li>'
-            . '<li>Manage your products, Ceylon cinnamon grade certifications, and dispatch lead times.</li>'
+            . '<li>Manage your products, inventory, and dispatch lead times.</li>'
             . '<li>Track your sales, commissions, and bank payouts.</li>'
             . '</ul>'
             . '</div>'
@@ -170,7 +170,7 @@ if (!function_exists('ezymart_supplier_status_changed_template')) {
         $badgeColor = match (strtolower(trim($newStatus))) {
             'suspended', 'rejected' => '#ef4444',
             'under_review'          => '#0284c7',
-            default                 => '#B37812'
+            default                 => '#F1592A'
         };
 
         $rows = [
@@ -180,13 +180,13 @@ if (!function_exists('ezymart_supplier_status_changed_template')) {
             ['Updated Status', $statusLabel, $badgeColor],
         ];
 
-        $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#96600A;text-align:center;">Supplier Account Status Update</h2>'
-            . '<p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#555;text-align:center;">Dear <strong>' . $name . '</strong>, your Cinnamon Lanka supplier account status has been updated by the administration team.</p>'
+        $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#D4471B;text-align:center;">Supplier Account Status Update</h2>'
+            . '<p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#555;text-align:center;">Dear <strong>' . $name . '</strong>, your AnyCart supplier account status has been updated by the administration team.</p>'
             . lumak_email_info_box($rows);
 
         if (!empty($adminNotes)) {
-            $content .= '<p style="margin:20px 0 8px;font-size:12px;font-weight:700;color:#96600A;text-transform:uppercase;letter-spacing:0.04em;">Administrative Remarks</p>'
-                . '<div style="padding:14px 18px;background:#FDFBF8;border:1px solid #FFE7D9;border-radius:10px;font-size:13.5px;line-height:1.7;color:#333;white-space:pre-wrap;">'
+            $content .= '<p style="margin:20px 0 8px;font-size:12px;font-weight:700;color:#D4471B;text-transform:uppercase;letter-spacing:0.04em;">Administrative Remarks</p>'
+                . '<div style="padding:14px 18px;background:#FFFCFA;border:1px solid #FFE7D9;border-radius:10px;font-size:13.5px;line-height:1.7;color:#333;white-space:pre-wrap;">'
                 . nl2br(htmlspecialchars($adminNotes)) . '</div>';
         }
 
@@ -211,7 +211,7 @@ if (!function_exists('ezymart_supplier_notify_registration')) {
         }
 
         $code = $supplier['supplier_code'] ?? ('SL-SUP-' . ($supplier['id'] ?? ''));
-        $subject = "[{$code}] Welcome to Cinnamon Lanka - Supplier Account Created";
+        $subject = "[{$code}] Welcome to AnyCart - Supplier Account Created";
         $name = $supplier['full_name'] ?? $supplier['contact_person_name'] ?? 'Supplier';
 
         return lumak_send_html_mail(

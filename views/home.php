@@ -1,7 +1,7 @@
 <?php
 $isHomePage = true;
-$pageTitle = "Cinnamon Lanka - Your Trusted Online Shopping Destination";
 require_once __DIR__ . '/../config/app.php';
+$pageTitle = store_display_name() . " - " . store_tagline();
 require_once __DIR__ . '/../dal/ProductDAL.php';
 require_once __DIR__ . '/../dal/CategoryDAL.php';
 require_once __DIR__ . '/../dal/BannerDAL.php';
@@ -100,11 +100,11 @@ try {
 ?>
 
 <style>
-/* ===== HOME PAGE - Cinnamon Lanka ORANGE THEME ===== */
-:root { --blue-dark: #96600A; --blue-primary: #B37812; --blue-mid: #96600A; --blue-light: #F8F3EA; --blue-accent: #D4AF37; --light-bg: #FDFBF8; --white: #ffffff; --text-dark: #1a1a2e; --text-gray: #666; --orange: #B37812; }
+/* ===== HOME PAGE - AnyCart ORANGE THEME ===== */
+:root { --blue-dark: #D4471B; --blue-primary: #F1592A; --blue-mid: #D4471B; --blue-light: #FFF2EB; --blue-accent: #FF7A45; --light-bg: #FFFCFA; --white: #ffffff; --text-dark: #1a1a2e; --text-gray: #666; --orange: #F1592A; }
 
 /* Banner Section */
-.home-banner { position: relative; overflow: visible; background: linear-gradient(135deg, #FDFBF8 0%, #F8F3EA 50%, #FAF6EE 100%); width: 100%; padding-bottom: clamp(90px, 11vw, 120px); }
+.home-banner { position: relative; overflow: visible; background: linear-gradient(135deg, #FFFCFA 0%, #FFF2EB 50%, #FFF6F2 100%); width: 100%; padding-bottom: clamp(90px, 11vw, 120px); }
 .banner-viewport { width: 100%; overflow: hidden; position: relative; }
 .banner-slider { display: flex; align-items: flex-start; width: 100%; transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1); will-change: transform; }
 .banner-slide { flex: 0 0 100%; flex-shrink: 0; position: relative; width: 100%; display: block; line-height: normal; background: #160F0A; overflow: hidden; }
@@ -173,7 +173,7 @@ try {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    background: rgba(179, 120, 18, 0.92);
+    background: rgba(241, 89, 42, 0.92);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     color: #FFFDF9;
@@ -212,20 +212,20 @@ try {
     gap: 9px;
     padding: 10px 24px;
     border-radius: 999px;
-    background: linear-gradient(135deg, #D4AF37 0%, #B37812 50%, #8C5B09 100%);
+    background: linear-gradient(135deg, #FF7A45 0%, #F1592A 50%, #8C5B09 100%);
     color: #ffffff !important;
     font-size: clamp(12px, 1.1vw, 13.5px);
     font-weight: 700;
     text-decoration: none !important;
-    box-shadow: 0 6px 20px rgba(179,120,18,0.45);
+    box-shadow: 0 6px 20px rgba(241,89,42,0.45);
     transition: all 0.25s ease;
     border: 1px solid rgba(255,255,255,0.3);
     cursor: pointer;
 }
 .banner-slide-caption .banner-cta-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 26px rgba(179,120,18,0.65);
-    background: linear-gradient(135deg, #E2C267 0%, #C2871F 50%, #96600A 100%);
+    box-shadow: 0 8px 26px rgba(241,89,42,0.65);
+    background: linear-gradient(135deg, #E2C267 0%, #C2871F 50%, #D4471B 100%);
 }
 
 @media (max-width: 992px) {
@@ -316,7 +316,7 @@ try {
 }
 
 .banner-dots { position: absolute; bottom: clamp(118px, 13vw, 142px); left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; }
-.banner-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(179,120,18,0.2); cursor: pointer; transition: all 0.3s; }
+.banner-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(241,89,42,0.2); cursor: pointer; transition: all 0.3s; }
 .banner-dot.active { background: var(--blue-primary); width: 28px; border-radius: 5px; }
 .banner-arrows { position: absolute; top: 50%; width: 100%; display: flex; justify-content: space-between; padding: 0 16px; transform: translateY(-50%); z-index: 5; pointer-events: none; }
 .banner-arrow { width: 40px; height: 40px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; color: var(--blue-primary); pointer-events: all; transition: all 0.2s; box-shadow: 0 3px 12px rgba(0,0,0,0.1); }
@@ -371,10 +371,10 @@ try {
     transform: translateY(-2px);
 }
 .category-icon-item:hover .category-icon-circle i {
-    color: #96600A;
+    color: #D4471B;
 }
 .category-icon-item:hover .category-icon-label {
-    color: #B37812;
+    color: #F1592A;
 }
 .category-icon-circle {
     display: flex;
@@ -385,7 +385,7 @@ try {
 }
 .category-icon-circle i {
     font-size: clamp(22px, 2.4vw, 30px);
-    color: #B37812;
+    color: #F1592A;
     line-height: 1;
     transition: color 0.25s;
 }
@@ -485,7 +485,7 @@ try {
 }
 
 /* Brands Strip */
-.brands-strip { padding: 50px 0 30px; background: #FDFBF8; }
+.brands-strip { padding: 50px 0 30px; background: #FFFCFA; }
 .brands-card { background: #fff; border: 1px solid #eee; border-radius: 14px; padding: 24px 30px; box-shadow: 0 2px 12px rgba(0,0,0,0.03); }
 .brands-strip-title { font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; }
 .brands-strip-title a { font-size: 12px; color: var(--blue-primary); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 4px; }
@@ -493,7 +493,7 @@ try {
 .brands-all-img { width: 100%; max-width: 100%; height: auto; object-fit: contain; }
 
 /* Categories Strip */
-.home-categories { padding: 40px 0; background: #FDFBF8; }
+.home-categories { padding: 40px 0; background: #FFFCFA; }
 .home-section-title { font-size: 1.2rem; font-weight: 700; color: var(--text-dark); margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; }
 .home-section-title .section-title-label { display: flex; align-items: center; gap: 12px; }
 .home-section-icon {
@@ -508,8 +508,8 @@ try {
     box-shadow: 0 4px 14px rgba(0, 82, 212, 0.12);
 }
 .home-section-icon.collections {
-    background: linear-gradient(135deg, #F8F3EA 0%, #C5D9F5 100%);
-    color: #B37812;
+    background: linear-gradient(135deg, #FFF2EB 0%, #C5D9F5 100%);
+    color: #F1592A;
 }
 .home-section-icon.popular {
     background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
@@ -532,11 +532,11 @@ try {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(145deg, #F8F3EA 0%, #FDFBF8 55%, #fff 100%);
+    background: linear-gradient(145deg, #FFF2EB 0%, #FFFCFA 55%, #fff 100%);
 }
 .category-card-icon i {
     font-size: clamp(44px, 8vw, 58px);
-    color: #B37812;
+    color: #F1592A;
     opacity: 0.9;
     filter: drop-shadow(0 6px 16px rgba(0, 82, 212, 0.15));
 }
@@ -553,7 +553,7 @@ try {
 .home-products { padding: 45px 0; background: #fff; }
 
 /* Mega Deals */
-.home-mega-deals { padding: 45px 0; background: linear-gradient(135deg, #FDFBF8 0%, #fff 50%, #F8F3EA 100%); }
+.home-mega-deals { padding: 45px 0; background: linear-gradient(135deg, #FFFCFA 0%, #fff 50%, #FFF2EB 100%); }
 .mega-deals-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
 .mega-deals-header .mega-title { display: flex; align-items: center; gap: 10px; }
 .mega-deals-header .mega-title h2 { font-size: 1.2rem; font-weight: 700; color: #1a1a2e; }
@@ -596,7 +596,7 @@ try {
 }
 .skincare-split-content {
     padding: 20px 30px;
-    background: linear-gradient(160deg, #1E1510 0%, #96600A 40%, #B37812 100%);
+    background: linear-gradient(160deg, #1E1510 0%, #D4471B 40%, #F1592A 100%);
     color: #fff;
     display: flex;
     flex-direction: column;
@@ -711,7 +711,7 @@ try {
 }
 .skincare-split-btn--fill {
     background: #fff;
-    color: #96600A;
+    color: #D4471B;
 }
 .skincare-split-btn--fill:hover {
     transform: translateY(-2px);
@@ -784,9 +784,9 @@ try {
 .skincare-split-trust a:hover,
 .skincare-trust-item:hover {
     background: #ffffff;
-    border-color: #B37812;
+    border-color: #F1592A;
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(179, 120, 18, 0.12);
+    box-shadow: 0 6px 18px rgba(241, 89, 42, 0.12);
 }
 .skincare-trust-icon {
     width: 38px;
@@ -794,7 +794,7 @@ try {
     border-radius: 10px;
     background: #FFF8EE;
     border: 1px solid #F5E6D0;
-    color: #B37812;
+    color: #F1592A;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -804,7 +804,7 @@ try {
 }
 .skincare-split-trust a:hover .skincare-trust-icon,
 .skincare-trust-item:hover .skincare-trust-icon {
-    background: #B37812;
+    background: #F1592A;
     color: #ffffff;
     transform: scale(1.08);
 }
@@ -902,7 +902,7 @@ try {
         height: 26px;
         border-radius: 50%;
         background: #FFF8EE;
-        color: #B37812;
+        color: #F1592A;
         font-size: 11px;
         flex-shrink: 0;
         margin-left: 8px;
@@ -1024,14 +1024,14 @@ try {
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #B37812;
+    color: #F1592A;
     margin-bottom: 8px;
 }
 .home-about-tag::before {
     content: '';
     width: 28px;
     height: 2px;
-    background: linear-gradient(90deg, #B37812, #D4AF37);
+    background: linear-gradient(90deg, #F1592A, #FF7A45);
     border-radius: 2px;
 }
 .home-about-panel h2 {
@@ -1044,7 +1044,7 @@ try {
 }
 .home-about-panel h2 em {
     font-style: normal;
-    color: #B37812;
+    color: #F1592A;
 }
 .home-about-lead {
     font-size: 13.5px;
@@ -1072,22 +1072,22 @@ try {
     gap: 10px;
     padding: 8px 12px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #F8FAFF 0%, #FAF6EE 100%);
-    border: 1px solid #F8F3EA;
+    background: linear-gradient(135deg, #F8FAFF 0%, #FFF6F2 100%);
+    border: 1px solid #FFF2EB;
     min-width: 0;
 }
 .home-about-fact i {
     width: 32px;
     height: 32px;
     border-radius: 10px;
-    background: #B37812;
+    background: #F1592A;
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 13px;
     flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(179, 120, 18, 0.2);
+    box-shadow: 0 4px 12px rgba(241, 89, 42, 0.2);
 }
 .home-about-fact div {
     min-width: 0;
@@ -1129,24 +1129,24 @@ try {
     white-space: nowrap;
 }
 .home-about-cta .btn-main {
-    background: #B37812;
+    background: #F1592A;
     color: #fff;
-    box-shadow: 0 6px 18px rgba(179, 120, 18, 0.28);
+    box-shadow: 0 6px 18px rgba(241, 89, 42, 0.28);
 }
 .home-about-cta .btn-main:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(179, 120, 18, 0.35);
+    box-shadow: 0 10px 24px rgba(241, 89, 42, 0.35);
     color: #fff;
     background: #8C5B09;
 }
 .home-about-cta .btn-ghost {
     background: transparent;
-    color: #B37812;
+    color: #F1592A;
     border: 1.5px solid #EFE0CA;
 }
 .home-about-cta .btn-ghost:hover {
-    background: #FAF6EE;
-    border-color: #B37812;
+    background: #FFF6F2;
+    border-color: #F1592A;
 }
 .home-about-photo {
     position: relative;
@@ -1200,7 +1200,7 @@ try {
     margin-top: 18px;
     background: #fff;
     border-radius: 16px;
-    border: 1px solid #F8F3EA;
+    border: 1px solid #FFF2EB;
     overflow: hidden;
     box-shadow: 0 12px 32px rgba(0, 65, 168, 0.06);
 }
@@ -1214,7 +1214,7 @@ try {
 }
 .home-about-strip-item:last-child { border-right: none; }
 .home-about-strip-item i {
-    color: #B37812;
+    color: #F1592A;
     font-size: 18px;
     flex-shrink: 0;
 }
@@ -1453,15 +1453,15 @@ try {
             $bannerTitle = trim($banner['title'] ?? '');
             $bannerSubtitle = trim($banner['subtitle'] ?? '');
             $bannerButton = trim($banner['button_text'] ?? '') ?: 'Explore Now';
-            $bannerBadge = $isVid ? 'Watch Ceylon Artisan Craft' : 'Pure Ceylon Cinnamon';
+            $bannerBadge = $isVid ? 'Quality Shopping' : 'At Your Doorstep';
 
             if (empty($bannerTitle)) {
-                $bannerTitle = $isVid ? 'Authentic Ceylon Cinnamon Direct from Origin' : '100% Pure Ceylon Cinnamon & Spices';
+                $bannerTitle = $isVid ? 'AnyCart — Everything at Your Doorstep' : 'Quality Shopping Delivered Right to Your Doorstep';
             }
             if (empty($bannerSubtitle)) {
                 $bannerSubtitle = $isVid 
-                    ? 'Handcrafted quills, pure essential oils, and sustainably grown organic spices from certified Sri Lankan producers.' 
-                    : 'Ethically sourced and laboratory verified Ceylon spices delivered directly to your doorstep worldwide.';
+                    ? 'Explore our wide selection of top quality items with swift doorstep delivery.' 
+                    : 'Discover premium selections, great prices, and fast islandwide delivery delivered directly to your doorstep.';
             }
         ?>
         <div class="banner-slide" data-media-type="<?php echo $isVid ? 'video' : 'image'; ?>">
@@ -1531,9 +1531,9 @@ try {
     <div class="lumak-hero-fallback">
         <div class="container lumak-hero-grid">
             <div class="lumak-hero-text">
-                <span class="lumak-hero-badge"><i class="fas fa-shopping-bag"></i> <?php echo STORE_TAGLINE; ?></span>
-                <h1>Welcome to <span class="lumak-gradient">Cinnamon Lanka</span></h1>
-                <p>Pure, authentic Ceylon Cinnamon and handcrafted spice products directly from <?php echo STORE_OWNER; ?>.</p>
+                <span class="lumak-hero-badge"><i class="fas fa-shopping-bag"></i> <?php echo htmlspecialchars(store_tagline()); ?></span>
+                <h1>Welcome to <span class="lumak-gradient"><?php echo htmlspecialchars(store_display_name()); ?></span></h1>
+                <p>Your trusted online shopping destination — quality products delivered right at your doorstep.</p>
                 <div class="lumak-hero-btns">
                     <a href="<?php echo BASE_URL; ?>shop.php" class="lumak-btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
                     <a href="<?php echo BASE_URL; ?>shop.php" class="lumak-btn-outline">Explore Collections <i class="fas fa-arrow-right"></i></a>
@@ -1541,7 +1541,7 @@ try {
             </div>
             <div class="lumak-hero-image">
                 <?php echo render_asset_image('assets/images/pic02.png', [
-                    'alt' => 'Cinnamon Lanka Online Shopping',
+                    'alt' => htmlspecialchars(store_display_name()) . ' Online Shopping',
                     'fetchpriority' => 'high',
                     'loading' => 'eager',
                     'decoding' => 'sync',
@@ -1551,19 +1551,19 @@ try {
         </div>
     </div>
     <style>
-    .lumak-hero-fallback { padding: 50px 0 110px; min-height: 380px; background: linear-gradient(135deg, #FDFBF8 0%, #F8F3EA 60%, #FAF6EE 100%); position: relative; overflow: hidden; }
-    .lumak-hero-fallback::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 20% 30%, rgba(179,120,18,0.08) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(61,127,232,0.1) 0%, transparent 40%); pointer-events: none; }
+    .lumak-hero-fallback { padding: 50px 0 110px; min-height: 380px; background: linear-gradient(135deg, #FFFCFA 0%, #FFF2EB 60%, #FFF6F2 100%); position: relative; overflow: hidden; }
+    .lumak-hero-fallback::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 20% 30%, rgba(241,89,42,0.08) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(61,127,232,0.1) 0%, transparent 40%); pointer-events: none; }
     .lumak-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; position: relative; z-index: 1; }
-    .lumak-hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(179,120,18,0.1); color: #B37812; font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 20px; margin-bottom: 16px; }
+    .lumak-hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(241,89,42,0.1); color: #F1592A; font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 20px; margin-bottom: 16px; }
     .lumak-hero-text h1 { font-size: 2.2rem; font-weight: 800; color: #1a1a2e; line-height: 1.2; margin-bottom: 14px; }
-    .lumak-gradient { background: linear-gradient(135deg, #B37812, #D4AF37); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .lumak-gradient { background: linear-gradient(135deg, #F1592A, #FF7A45); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
     .lumak-hero-text p { font-size: 15px; color: #555; margin-bottom: 24px; line-height: 1.7; }
     .lumak-hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-    .lumak-btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; background: linear-gradient(135deg, #B37812, #96600A); color: #fff; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.3s; }
-    .lumak-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(179,120,18,0.35); }
-    .lumak-btn-outline { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; background: #fff; color: #B37812; border: 2px solid #B37812; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.3s; }
-    .lumak-btn-outline:hover { background: #FAF6EE; }
-    .lumak-hero-image img { width: 100%; max-height: 360px; object-fit: contain; filter: drop-shadow(0 20px 40px rgba(179,120,18,0.2)); }
+    .lumak-btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; background: linear-gradient(135deg, #F1592A, #D4471B); color: #fff; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.3s; }
+    .lumak-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(241,89,42,0.35); }
+    .lumak-btn-outline { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; background: #fff; color: #F1592A; border: 2px solid #F1592A; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.3s; }
+    .lumak-btn-outline:hover { background: #FFF6F2; }
+    .lumak-hero-image img { width: 100%; max-height: 360px; object-fit: contain; filter: drop-shadow(0 20px 40px rgba(241,89,42,0.2)); }
     @media (max-width: 768px) { .lumak-hero-grid { grid-template-columns: 1fr; text-align: center; } .lumak-hero-btns { justify-content: center; } .lumak-hero-text h1 { font-size: 1.6rem; } }
     </style>
     <?php endif; ?>
@@ -1753,7 +1753,7 @@ foreach ($categoryIconBarConfig as $cfg) {
     <div class="container">
         <div class="home-section-title anim-reveal">
             <span class="section-title-label">
-                <span class="home-section-icon popular" aria-hidden="true"><i class="fas fa-fire"></i></span>
+                <span class="home-section-icon collections" aria-hidden="true"><i class="fas fa-layer-group"></i></span>
                 Popular Picks
             </span>
             <a href="<?php echo BASE_URL; ?>shop.php?view=all-products">View All Products <i class="fas fa-arrow-right"></i></a>
@@ -1778,18 +1778,18 @@ foreach ($categoryIconBarConfig as $cfg) {
     <div class="container">
         <div class="skincare-split-wrap">
             <div class="skincare-split-content anim-reveal-left">
-                <span class="skincare-split-tag">Direct from Southern Sri Lanka</span>
-                <h2>100% Pure Ceylon Cinnamon<br>&amp; Artisan Spices</h2>
-                <p class="skincare-split-lead">Handcrafted Alba &amp; C5 quills, organic ground cinnamon, steam-distilled essential oils, and single-estate Ceylon tea — exported directly to connoisseurs and wholesale buyers worldwide.</p>
+                <span class="skincare-split-tag">Fast &amp; Reliable Delivery</span>
+                <h2>Quality Products<br>&amp; Doorstep Delivery</h2>
+                <p class="skincare-split-lead">Browse our selection of quality essentials and trending items delivered quickly and safely across Sri Lanka right to your doorstep.</p>
                 <ul class="skincare-split-list">
-                    <li><i class="fas fa-check"></i> True Ceylon (Cinnamomum Verum)</li>
-                    <li><i class="fas fa-check"></i> Worldwide Express Air Delivery</li>
-                    <li><i class="fas fa-check"></i> Ultra-Low Coumarin (&lt;0.004%)</li>
-                    <li><i class="fas fa-check"></i> Export Phytosanitary Certified</li>
+                    <li><i class="fas fa-check"></i> 100% Genuine Quality Products</li>
+                    <li><i class="fas fa-check"></i> Fast Islandwide Doorstep Delivery</li>
+                    <li><i class="fas fa-check"></i> Safe &amp; Flexible Payment Options</li>
+                    <li><i class="fas fa-check"></i> Dedicated Customer Support</li>
                 </ul>
                 <div class="skincare-split-btns">
                     <a href="<?php echo BASE_URL; ?>shop.php" class="skincare-split-btn skincare-split-btn--fill">
-                        <i class="fas fa-shopping-bag"></i> Shop Export Catalog
+                        <i class="fas fa-shopping-bag"></i> Shop Now
                     </a>
                     <?php if (function_exists('is_feature_rfq_enabled') ? is_feature_rfq_enabled() : true): ?>
                     <a href="<?php echo BASE_URL; ?>rfq.php" class="skincare-split-btn skincare-split-btn--line">
@@ -1800,7 +1800,7 @@ foreach ($categoryIconBarConfig as $cfg) {
             </div>
             <div class="skincare-split-media anim-reveal-right">
                 <?php echo render_asset_image('assets/images/M01.png', [
-                    'alt' => 'Pure Ceylon Cinnamon and Sri Lankan Spices',
+                    'alt' => htmlspecialchars(store_display_name()) . ' Shopping',
                     'width' => 800,
                     'height' => 1000,
                     'loading' => 'lazy',
@@ -1809,19 +1809,19 @@ foreach ($categoryIconBarConfig as $cfg) {
             </div>
         </div>
         <div class="skincare-split-trust anim-reveal anim-stagger">
-            <a href="<?php echo BASE_URL; ?>shop.php?category=ceylon-cinnamon-quills" class="skincare-trust-item">
-                <div class="skincare-trust-icon"><i class="fas fa-leaf"></i></div>
+            <a href="<?php echo BASE_URL; ?>shop.php" class="skincare-trust-item">
+                <div class="skincare-trust-icon"><i class="fas fa-shopping-bag"></i></div>
                 <div class="skincare-trust-body">
-                    <strong>Alba &amp; C5 Quills</strong>
-                    <span>Hand-Rolled Grades</span>
+                    <strong>Curated Selection</strong>
+                    <span>Top Quality Products</span>
                 </div>
                 <div class="skincare-trust-arrow"><i class="fas fa-chevron-right"></i></div>
             </a>
-            <a href="<?php echo BASE_URL; ?>shop.php?category=cinnamon-essential-oils" class="skincare-trust-item">
-                <div class="skincare-trust-icon"><i class="fas fa-flask"></i></div>
+            <a href="<?php echo BASE_URL; ?>shop.php" class="skincare-trust-item">
+                <div class="skincare-trust-icon"><i class="fas fa-truck"></i></div>
                 <div class="skincare-trust-body">
-                    <strong>Bark &amp; Leaf Oils</strong>
-                    <span>Steam Distilled 100% Pure</span>
+                    <strong>Doorstep Delivery</strong>
+                    <span>Fast Islandwide Shipping</span>
                 </div>
                 <div class="skincare-trust-arrow"><i class="fas fa-chevron-right"></i></div>
             </a>
@@ -1836,8 +1836,8 @@ foreach ($categoryIconBarConfig as $cfg) {
             <a href="<?php echo BASE_URL; ?>about.php" class="skincare-trust-item">
                 <div class="skincare-trust-icon"><i class="fas fa-certificate"></i></div>
                 <div class="skincare-trust-body">
-                    <strong>Certified Origin</strong>
-                    <span>Batapola, Sri Lanka</span>
+                    <strong>Trusted Store</strong>
+                    <span>Deniyaya, Sri Lanka</span>
                 </div>
                 <div class="skincare-trust-arrow"><i class="fas fa-chevron-right"></i></div>
             </a>
@@ -1854,7 +1854,7 @@ foreach ($categoryIconBarConfig as $cfg) {
                     <div class="home-about-copy anim-reveal-left">
                         <p class="home-about-tag"><?php echo htmlspecialchars(store_owner_company()); ?></p>
                         <h2>About <em><?php echo htmlspecialchars(store_display_name()); ?></em></h2>
-                        <p class="home-about-lead">Sri Lanka is the birthplace and premier global source of True Ceylon Cinnamon (Cinnamomum Verum). From our heritage plantations in Batapola, we hand-harvest and export genuine Ceylon cinnamon, rare Alba quills, organic powders, and pure essential oils directly to international buyers and households around the globe.</p>
+                        <p class="home-about-lead"><?php echo htmlspecialchars(store_display_name()); ?> makes shopping online easy, accessible, and fast across Sri Lanka. Located at <?php echo htmlspecialchars(store_address()); ?>, we are committed to delivering authentic quality products, incredible everyday value, and swift doorstep service right to your home.</p>
                     </div>
                     <div class="home-about-facts">
                         <div class="home-about-fact">
@@ -1887,14 +1887,14 @@ foreach ($categoryIconBarConfig as $cfg) {
                         </div>
                     </div>
                     <div class="home-about-cta">
-                        <a href="<?php echo BASE_URL; ?>shop.php" class="btn-main"><i class="fas fa-shopping-bag"></i> Browse Export Catalog</a>
-                        <a href="<?php echo BASE_URL; ?>about.php" class="btn-ghost"><i class="fas fa-arrow-right"></i> Our Heritage</a>
+                        <a href="<?php echo BASE_URL; ?>shop.php" class="btn-main"><i class="fas fa-shopping-bag"></i> Browse Products</a>
+                        <a href="<?php echo BASE_URL; ?>about.php" class="btn-ghost"><i class="fas fa-arrow-right"></i> About Us</a>
                     </div>
                 </div>
             </div>
             <div class="home-about-photo anim-reveal-right">
                 <?php echo render_asset_image('assets/images/pic1..png', [
-                    'alt' => 'Cinnamon Lanka Heritage Plantations',
+                    'alt' => htmlspecialchars(store_display_name()),
                     'width' => 720,
                     'height' => 360,
                     'loading' => 'lazy',

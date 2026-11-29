@@ -183,7 +183,7 @@ body.dark-theme .order-stat-card p {
     transition: border-color 0.2s;
 }
 .order-status-select:focus, .payment-status-select:focus {
-    border-color: var(--cl-gold, #B37812);
+    border-color: var(--cl-gold, #F1592A);
 }
 html.dark-theme .order-status-select,
 html.dark-theme .payment-status-select,
@@ -266,7 +266,7 @@ body.dark-theme .btn-print-label:hover {
 
 .order-number-link {
     font-weight: 700;
-    color: var(--cl-gold, #B37812);
+    color: var(--cl-gold, #F1592A);
     text-decoration: none;
     font-size: 13px;
 }

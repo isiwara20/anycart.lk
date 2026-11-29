@@ -46,13 +46,13 @@ $suppliers = $supplierDAL->getAll('verified');
     <link rel="apple-touch-icon" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wholesale RFQs - Admin | Cinnamon Lanka</title>
+    <title>Wholesale RFQs - Admin | AnyCart</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        :root { --cl-gold: #B37812; --cl-dark: #1E1510; }
+        :root { --cl-gold: #F1592A; --cl-dark: #1E1510; }
         .cl-badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; display: inline-block; }
         .badge-accepted { background: #dcfce7; color: #15803d; }
         .badge-quoted { background: #e0f2fe; color: #0369a1; }
@@ -114,7 +114,7 @@ $suppliers = $supplierDAL->getAll('verified');
                                         $buyerName = $rfq['buyer_name'] ?? $rfq['full_name'] ?? 'Buyer Inquiry';
                                         $companyName = !empty($rfq['company_name']) ? $rfq['company_name'] : (!empty($rfq['email']) ? $rfq['email'] : '');
                                         $country = $rfq['country'] ?? 'Global';
-                                        $productInterest = $rfq['product_name'] ?? $rfq['product_interest'] ?? $rfq['catalog_product_name'] ?? 'Ceylon Cinnamon Product';
+                                        $productInterest = $rfq['product_name'] ?? $rfq['product_interest'] ?? $rfq['catalog_product_name'] ?? 'Wholesale Product';
                                         $qty = $rfq['target_quantity'] ?? $rfq['estimated_quantity'] ?? 'Bulk';
                                         $unit = (!empty($rfq['unit']) && !str_contains((string)$qty, (string)$rfq['unit'])) ? ' ' . $rfq['unit'] : '';
                                         $st = strtolower($rfq['status'] ?? 'submitted');
@@ -141,7 +141,7 @@ $suppliers = $supplierDAL->getAll('verified');
                                                 <?php if ($companyName !== ''): ?>
                                                     <div style="font-size:12px; color:#64748b;"><?php echo htmlspecialchars($companyName); ?></div>
                                                 <?php endif; ?>
-                                                <span style="font-size:11px; color:var(--admin-btn-color, #B37812);"><i class="fas fa-globe"></i> <?php echo htmlspecialchars($country); ?></span>
+                                                <span style="font-size:11px; color:var(--admin-btn-color, #F1592A);"><i class="fas fa-globe"></i> <?php echo htmlspecialchars($country); ?></span>
                                             </td>
                                             <td style="padding:14px 18px;">
                                                 <div style="font-weight:600;"><?php echo htmlspecialchars($productInterest); ?></div>
@@ -149,7 +149,7 @@ $suppliers = $supplierDAL->getAll('verified');
                                             </td>
                                             <td style="padding:14px 18px;">
                                                 <?php if (!empty($rfq['supplier_name'])): ?>
-                                                    <div style="font-weight:600; color:var(--admin-btn-color, #B37812);"><?php echo htmlspecialchars($rfq['supplier_name']); ?></div>
+                                                    <div style="font-weight:600; color:var(--admin-btn-color, #F1592A);"><?php echo htmlspecialchars($rfq['supplier_name']); ?></div>
                                                     <span style="font-size:11px; color:#64748b; font-family:monospace;"><?php echo htmlspecialchars($rfq['supplier_code'] ?? ''); ?></span>
                                                 <?php else: ?>
                                                     <span style="color:#94a3b8; font-style:italic;">Unassigned</span>
@@ -169,7 +169,7 @@ $suppliers = $supplierDAL->getAll('verified');
                                                 </span>
                                             </td>
                                             <td style="padding:14px 18px; text-align:right;">
-                                                <button onclick="openRfqModal(<?php echo htmlspecialchars(json_encode($rfq), ENT_QUOTES, 'UTF-8'); ?>)" style="background:var(--admin-btn-color, #B37812); color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:12px; cursor:pointer; font-weight:600;">
+                                                <button onclick="openRfqModal(<?php echo htmlspecialchars(json_encode($rfq), ENT_QUOTES, 'UTF-8'); ?>)" style="background:var(--admin-btn-color, #F1592A); color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:12px; cursor:pointer; font-weight:600;">
                                                     <i class="fas fa-edit"></i> Manage
                                                 </button>
                                             </td>
@@ -238,7 +238,7 @@ $suppliers = $supplierDAL->getAll('verified');
 
                 <div style="display:flex; justify-content:flex-end; gap:10px;">
                     <button type="button" onclick="document.getElementById('rfqModal').style.display='none'" style="padding:10px 16px; border:1px solid #cbd5e1; background:#fff; border-radius:6px; cursor:pointer;">Cancel</button>
-                    <button type="submit" style="background:var(--admin-btn-color, #B37812); color:#fff; border:none; padding:10px 20px; border-radius:6px; font-weight:600; cursor:pointer;">Update RFQ</button>
+                    <button type="submit" style="background:var(--admin-btn-color, #F1592A); color:#fff; border:none; padding:10px 20px; border-radius:6px; font-weight:600; cursor:pointer;">Update RFQ</button>
                 </div>
             </form>
         </div>
@@ -275,7 +275,7 @@ $suppliers = $supplierDAL->getAll('verified');
         document.getElementById('rfqModalTitle').innerText = 'Manage: ' + (rfq.rfq_number || '');
         var buyer = (rfq.buyer_name || rfq.full_name || 'Buyer') + ' (' + (rfq.company_name || rfq.country || 'Global') + ')';
         document.getElementById('rfqModalBuyer').innerText = buyer;
-        document.getElementById('rfqModalProduct').innerText = rfq.product_name || rfq.product_interest || rfq.catalog_product_name || 'Ceylon Cinnamon';
+        document.getElementById('rfqModalProduct').innerText = rfq.product_name || rfq.product_interest || rfq.catalog_product_name || 'Wholesale Product';
         var qty = rfq.target_quantity || rfq.estimated_quantity || 'Bulk';
         var unit = (rfq.unit && !qty.includes(rfq.unit)) ? ' ' + rfq.unit : '';
         document.getElementById('rfqModalVolume').innerText = qty + unit;

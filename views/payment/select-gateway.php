@@ -21,8 +21,8 @@ $gatewayCount = count($availableGateways);
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --brand: #B37812;
-            --brand-dark: #96600A;
+            --brand: #F1592A;
+            --brand-dark: #D4471B;
             --ink: #0d1137;
             --muted: #6b7099;
             --line: #e8ecf4;
@@ -95,11 +95,11 @@ $gatewayCount = count($availableGateways);
         .pay-tile:hover {
             border-color:#b8c9ef;
             transform:translateY(-3px);
-            box-shadow:0 12px 28px rgba(179,120,18,.12);
+            box-shadow:0 12px 28px rgba(241,89,42,.12);
         }
         .pay-tile.selected {
             border-color:var(--brand);
-            box-shadow:0 14px 32px rgba(179,120,18,.18);
+            box-shadow:0 14px 32px rgba(241,89,42,.18);
         }
         .pay-tile input { display:none; }
 
@@ -256,7 +256,7 @@ $gatewayCount = count($availableGateways);
                     $payTotal = ezymart_payment_total_with_surcharge($baseAmount, $gid);
                     $isBnpl = ($brand['type'] ?? '') === 'bnpl';
                     $cards = $brand['cards'] ?? ['visa', 'mastercard'];
-                    $accent = $brand['accent'] ?? '#B37812';
+                    $accent = $brand['accent'] ?? '#F1592A';
                     $logoBg = $brand['logo_bg'] ?? '#111827';
                 ?>
                 <label class="pay-tile" data-gateway="<?php echo htmlspecialchars($gid); ?>">

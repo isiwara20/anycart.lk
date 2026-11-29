@@ -164,9 +164,9 @@ function formatChatTime($timestamp) {
             border-color: #cbd5e1;
         }
         .chat-kpi-card.active {
-            border-color: var(--admin-btn-color, #B37812);
+            border-color: var(--admin-btn-color, #F1592A);
             background: #fdfaf6;
-            box-shadow: 0 4px 14px rgba(179, 120, 18, 0.12);
+            box-shadow: 0 4px 14px rgba(241, 89, 42, 0.12);
         }
         .kpi-icon {
             width: 44px;
@@ -242,8 +242,8 @@ function formatChatTime($timestamp) {
             transition: border-color 0.2s, box-shadow 0.2s;
         }
         .chat-search-input:focus {
-            border-color: var(--admin-btn-color, #B37812);
-            box-shadow: 0 0 0 3px rgba(179, 120, 18, 0.1);
+            border-color: var(--admin-btn-color, #F1592A);
+            box-shadow: 0 0 0 3px rgba(241, 89, 42, 0.1);
         }
         .chat-filter-pills {
             display: flex;
@@ -265,7 +265,7 @@ function formatChatTime($timestamp) {
         }
         .chat-filter-pill:hover { background: #e2e8f0; color: #0f172a; }
         .chat-filter-pill.active {
-            background: var(--admin-btn-color, #B37812);
+            background: var(--admin-btn-color, #F1592A);
             color: #ffffff;
         }
 
@@ -295,14 +295,14 @@ function formatChatTime($timestamp) {
         }
         .chat-item.active {
             background: #fdfaf6;
-            border-left: 3px solid var(--admin-btn-color, #B37812);
+            border-left: 3px solid var(--admin-btn-color, #F1592A);
         }
         .chat-item-avatar {
             width: 42px;
             height: 42px;
             border-radius: 50%;
             background: linear-gradient(135deg, #e2e8f0, #f1f5f9);
-            color: var(--admin-btn-color, #B37812);
+            color: var(--admin-btn-color, #F1592A);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -429,7 +429,7 @@ function formatChatTime($timestamp) {
             width: 42px;
             height: 42px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--admin-btn-color, #B37812), #8c5c0a);
+            background: linear-gradient(135deg, var(--admin-btn-color, #F1592A), #8c5c0a);
             color: #ffffff;
             display: flex;
             align-items: center;
@@ -574,7 +574,7 @@ function formatChatTime($timestamp) {
             color: #334155;
         }
         .msg-row.from-admin .msg-avatar {
-            background: linear-gradient(135deg, var(--admin-btn-color, #B37812), #8c5c0a);
+            background: linear-gradient(135deg, var(--admin-btn-color, #F1592A), #8c5c0a);
             color: #ffffff;
         }
         .msg-row.from-bot .msg-avatar {
@@ -594,7 +594,7 @@ function formatChatTime($timestamp) {
         }
         .msg-row.from-admin .msg-sender-name {
             text-align: right;
-            color: var(--admin-btn-color, #B37812);
+            color: var(--admin-btn-color, #F1592A);
         }
         .msg-bubble {
             padding: 12px 16px;
@@ -611,7 +611,7 @@ function formatChatTime($timestamp) {
             border-top-left-radius: 4px;
         }
         .msg-row.from-admin .msg-bubble {
-            background: linear-gradient(135deg, var(--admin-btn-color, #B37812), #96600A);
+            background: linear-gradient(135deg, var(--admin-btn-color, #F1592A), #D4471B);
             color: #ffffff;
             border-top-right-radius: 4px;
         }
@@ -684,12 +684,12 @@ function formatChatTime($timestamp) {
         }
         .chat-input-bar input:focus {
             background: #ffffff;
-            border-color: var(--admin-btn-color, #B37812);
-            box-shadow: 0 0 0 3px rgba(179, 120, 18, 0.12);
+            border-color: var(--admin-btn-color, #F1592A);
+            box-shadow: 0 0 0 3px rgba(241, 89, 42, 0.12);
         }
         .btn-chat-send {
             padding: 12px 22px;
-            background: linear-gradient(135deg, var(--admin-btn-color, #B37812), #96600A);
+            background: linear-gradient(135deg, var(--admin-btn-color, #F1592A), #D4471B);
             color: #ffffff;
             border: none;
             border-radius: 12px;
@@ -701,12 +701,12 @@ function formatChatTime($timestamp) {
             align-items: center;
             gap: 8px;
             transition: all 0.2s;
-            box-shadow: 0 3px 10px rgba(179, 120, 18, 0.25);
+            box-shadow: 0 3px 10px rgba(241, 89, 42, 0.25);
             flex-shrink: 0;
         }
         .btn-chat-send:hover {
             transform: translateY(-1px);
-            box-shadow: 0 5px 15px rgba(179, 120, 18, 0.35);
+            box-shadow: 0 5px 15px rgba(241, 89, 42, 0.35);
         }
         .btn-chat-send:active {
             transform: translateY(1px);
@@ -808,7 +808,7 @@ function formatChatTime($timestamp) {
         }
         body.dark-theme .chat-kpi-card.active {
             background: #282420;
-            border-color: var(--admin-btn-color, #B37812);
+            border-color: var(--admin-btn-color, #F1592A);
         }
         body.dark-theme .kpi-value { color: #f8fafc; }
         body.dark-theme .kpi-label { color: #94a3b8; }
@@ -836,7 +836,7 @@ function formatChatTime($timestamp) {
             color: #f8fafc;
         }
         body.dark-theme .chat-search-input:focus {
-            border-color: var(--admin-btn-color, #B37812);
+            border-color: var(--admin-btn-color, #F1592A);
         }
         body.dark-theme .chat-filter-pill {
             background: #23293f;
@@ -847,7 +847,7 @@ function formatChatTime($timestamp) {
             color: #f8fafc;
         }
         body.dark-theme .chat-filter-pill.active {
-            background: var(--admin-btn-color, #B37812);
+            background: var(--admin-btn-color, #F1592A);
             color: #ffffff;
         }
         body.dark-theme .chat-item {
@@ -858,7 +858,7 @@ function formatChatTime($timestamp) {
         }
         body.dark-theme .chat-item.active {
             background: #252b42;
-            border-left-color: var(--admin-btn-color, #B37812);
+            border-left-color: var(--admin-btn-color, #F1592A);
         }
         body.dark-theme .chat-item-avatar {
             background: #242b42;
@@ -926,7 +926,7 @@ function formatChatTime($timestamp) {
         }
         body.dark-theme .chat-input-bar input:focus {
             background: #252b42;
-            border-color: var(--admin-btn-color, #B37812);
+            border-color: var(--admin-btn-color, #F1592A);
         }
         body.dark-theme .chat-empty-icon-wrap { background: #22283e; color: #64748b; }
         body.dark-theme .chat-empty-state h4 { color: #f8fafc; }
@@ -980,7 +980,7 @@ function formatChatTime($timestamp) {
                 <!-- Page Header -->
                 <div class="page-header">
                     <div>
-                        <h1 class="page-title"><i class="fas fa-headset" style="color:var(--admin-btn-color, #B37812); margin-right:8px;"></i> Live Chat Support</h1>
+                        <h1 class="page-title"><i class="fas fa-headset" style="color:var(--admin-btn-color, #F1592A); margin-right:8px;"></i> Live Chat Support</h1>
                         <p class="page-subtitle">Real-time buyer inquiries, live agent escalations, and automated support logs</p>
                     </div>
                     <div style="display:flex; align-items:center; gap:10px;">
@@ -1171,7 +1171,7 @@ function formatChatTime($timestamp) {
                                         <?php 
                                         if ($msg['sender'] === 'admin') echo 'You (Admin)';
                                         elseif ($msg['sender'] === 'user') echo htmlspecialchars($chatUserName);
-                                        else echo 'Cinnamon Bot';
+                                        else echo 'AnyCart Bot';
                                         ?>
                                     </div>
                                     <div class="msg-bubble">
@@ -1189,10 +1189,10 @@ function formatChatTime($timestamp) {
                         <!-- Chat Input Footer -->
                         <div class="chat-main-footer">
                             <div class="chat-canned-replies">
-                                <span class="canned-pill" onclick="insertCanned('Hello! Welcome to Cinnamon Lanka support. How may I assist you today?')">👋 Greeting</span>
+                                <span class="canned-pill" onclick="insertCanned('Hello! Welcome to AnyCart support. How may I assist you today?')">👋 Greeting</span>
                                 <span class="canned-pill" onclick="insertCanned('Let me look up your order details right now.')">📦 Check Order</span>
-                                <span class="canned-pill" onclick="insertCanned('We provide lab-tested True Ceylon Cinnamon with worldwide delivery to over 150 countries.')">🌿 Ceylon Info</span>
-                                <span class="canned-pill" onclick="insertCanned('Thank you for contacting Cinnamon Lanka! Please feel free to reach out anytime.')">🙏 Thank You</span>
+                                <span class="canned-pill" onclick="insertCanned('We deliver quality products directly to your doorstep with tracked islandwide delivery.')">🚚 Delivery Info</span>
+                                <span class="canned-pill" onclick="insertCanned('Thank you for contacting AnyCart! Please feel free to reach out anytime.')">🙏 Thank You</span>
                             </div>
                             <div class="chat-input-bar">
                                 <input type="text" id="adminReplyInput" placeholder="Type your reply here... (Press Enter to send)" onkeypress="if(event.key==='Enter')sendAdminReply()">

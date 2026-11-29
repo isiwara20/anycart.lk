@@ -148,10 +148,10 @@ $banners = $bannerDAL->getAll();
                 <?php endif; ?>
 
                 <!-- Upload Form -->
-                <div style="background:#fff; border:1px solid #FFE7D9; border-radius:14px; padding:28px; margin-bottom:24px; box-shadow:0 4px 16px rgba(179,120,18,0.06);">
+                <div style="background:#fff; border:1px solid #FFE7D9; border-radius:14px; padding:28px; margin-bottom:24px; box-shadow:0 4px 16px rgba(241,89,42,0.06);">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
                         <h3 style="font-size:16px; font-weight:700; color:#1E1510; margin:0;">
-                            <i class="fas fa-plus-circle" style="color:#B37812; margin-right:6px;"></i> Add New Homepage Banner / Video
+                            <i class="fas fa-plus-circle" style="color:#F1592A; margin-right:6px;"></i> Add New Homepage Banner / Video
                         </h3>
                         <span style="font-size:11.5px; color:#888;">Supports Images &amp; Autoplay Videos</span>
                     </div>
@@ -162,12 +162,12 @@ $banners = $bannerDAL->getAll();
                         <!-- Media Type Selection -->
                         <div style="display:flex; gap:18px; margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid #FAF0E4;">
                             <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:600; color:#1E1510;">
-                                <input type="radio" name="media_type" value="image" checked onchange="toggleMediaType('image')" style="accent-color:#B37812;">
-                                <i class="fas fa-image" style="color:#B37812;"></i> Image Banner
+                                <input type="radio" name="media_type" value="image" checked onchange="toggleMediaType('image')" style="accent-color:#F1592A;">
+                                <i class="fas fa-image" style="color:#F1592A;"></i> Image Banner
                             </label>
                             <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:600; color:#1E1510;">
-                                <input type="radio" name="media_type" value="video" onchange="toggleMediaType('video')" style="accent-color:#B37812;">
-                                <i class="fas fa-video" style="color:#B37812;"></i> Autoplay Video Banner
+                                <input type="radio" name="media_type" value="video" onchange="toggleMediaType('video')" style="accent-color:#F1592A;">
+                                <i class="fas fa-video" style="color:#F1592A;"></i> Autoplay Video Banner
                             </label>
                         </div>
 
@@ -184,16 +184,16 @@ $banners = $bannerDAL->getAll();
                             <div class="banner-video-grid">
                                 <div>
                                     <label style="display:block; font-size:12px; font-weight:600; color:#1E1510; margin-bottom:6px;">
-                                        <i class="fas fa-file-video" style="color:#B37812;"></i> Upload Video File (MP4/WEBM/MOV, Max 60MB)
+                                        <i class="fas fa-file-video" style="color:#F1592A;"></i> Upload Video File (MP4/WEBM/MOV, Max 60MB)
                                     </label>
                                     <input type="file" name="banner_video" accept="video/mp4,video/webm,video/ogg,video/quicktime" style="width:100%; padding:9px; border:1.5px solid #e4e8f0; border-radius:10px; font-size:12px; background:#fff;">
                                     <small style="color:#888; font-size:11px; display:block; margin-top:4px;">Direct uploaded video will be hosted locally and looped automatically.</small>
                                 </div>
                                 <div>
                                     <label style="display:block; font-size:12px; font-weight:600; color:#1E1510; margin-bottom:6px;">
-                                        <i class="fas fa-link" style="color:#B37812;"></i> OR Video URL (Direct MP4 / YouTube / Vimeo)
+                                        <i class="fas fa-link" style="color:#F1592A;"></i> OR Video URL (Direct MP4 / YouTube / Vimeo)
                                     </label>
-                                    <input type="text" name="video_url" placeholder="https://example.com/cinnamon-harvest.mp4 or YouTube link" style="width:100%; padding:10px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:12.5px; background:#fff;">
+                                    <input type="text" name="video_url" placeholder="https://example.com/promo-video.mp4 or YouTube link" style="width:100%; padding:10px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:12.5px; background:#fff;">
                                     <small style="color:#888; font-size:11px; display:block; margin-top:4px;">Paste a video link or direct CDN/MP4 URL.</small>
                                 </div>
                             </div>
@@ -209,7 +209,7 @@ $banners = $bannerDAL->getAll();
                         <div class="banner-inputs-grid" style="margin-bottom:12px;">
                             <div>
                                 <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Banner Title / Heading (optional)</label>
-                                <input type="text" name="title" placeholder="e.g. Pure Ceylon Cinnamon Harvest 2026" style="width:100%; padding:10px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px;">
+                                <input type="text" name="title" placeholder="e.g. AnyCart Mega Deals - Up to 50% Off" style="width:100%; padding:10px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px;">
                             </div>
                             <div>
                                 <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Subtitle / Description (optional)</label>
@@ -223,13 +223,13 @@ $banners = $bannerDAL->getAll();
                             </div>
                             <div>
                                 <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Link URL (optional)</label>
-                                <input type="text" name="link" placeholder="e.g. shop.php?category=ceylon-cinnamon-quills" style="width:100%; padding:10px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px;">
+                                <input type="text" name="link" placeholder="e.g. shop.php?category=deals" style="width:100%; padding:10px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px;">
                             </div>
                             <div>
                                 <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Sort Order</label>
                                 <input type="number" name="sort_order" value="0" min="0" style="width:100%; padding:10px 10px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px;">
                             </div>
-                            <button type="submit" style="padding:11px 18px; background:linear-gradient(135deg,#B37812,#8C5B09); color:#fff; border:none; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; font-weight:700; cursor:pointer; height:42px; display:inline-flex; align-items:center; justify-content:center; gap:6px; box-shadow:0 4px 12px rgba(179,120,18,0.25);">
+                            <button type="submit" style="padding:11px 18px; background:linear-gradient(135deg,#F1592A,#8C5B09); color:#fff; border:none; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; font-weight:700; cursor:pointer; height:42px; display:inline-flex; align-items:center; justify-content:center; gap:6px; box-shadow:0 4px 12px rgba(241,89,42,0.25);">
                                 <i class="fas fa-save"></i> Save Banner
                             </button>
                         </div>
@@ -258,10 +258,10 @@ $banners = $bannerDAL->getAll();
                     <?php foreach ($banners as $b): 
                         $isVid = ($b['media_type'] ?? '') === 'video' || !empty($b['video_url']);
                     ?>
-                    <div style="background:#fff; border:1.5px solid #F1E2CE; border-radius:14px; overflow:hidden; box-shadow:0 6px 18px rgba(179,120,18,0.06); display:flex; flex-direction:column;">
+                    <div style="background:#fff; border:1.5px solid #F1E2CE; border-radius:14px; overflow:hidden; box-shadow:0 6px 18px rgba(241,89,42,0.06); display:flex; flex-direction:column;">
                         <div style="position:relative; width:100%; height:160px; background:#1E1510; overflow:hidden;">
                             <?php if ($isVid): ?>
-                                <div style="position:absolute; top:10px; left:10px; z-index:3; background:rgba(179,120,18,0.92); color:#fff; font-size:10px; font-weight:700; padding:4px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:5px; text-transform:uppercase; letter-spacing:0.04em;">
+                                <div style="position:absolute; top:10px; left:10px; z-index:3; background:rgba(241,89,42,0.92); color:#fff; font-size:10px; font-weight:700; padding:4px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:5px; text-transform:uppercase; letter-spacing:0.04em;">
                                     <i class="fas fa-video"></i> Video Banner
                                 </div>
                                 <?php if (!empty($b['video_url']) && (strpos($b['video_url'], '.mp4') !== false || strpos($b['video_url'], '.webm') !== false || strpos($b['video_url'], 'assets/uploads/videos') !== false)): ?>
@@ -289,13 +289,13 @@ $banners = $bannerDAL->getAll();
                                 <?php endif; ?>
                                 <?php if (!empty($b['video_url'])): ?>
                                 <span style="font-size:11px; color:#777; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-bottom:4px;">
-                                    <i class="fas fa-video" style="color:#B37812;"></i> <?php echo htmlspecialchars($b['video_url']); ?>
+                                    <i class="fas fa-video" style="color:#F1592A;"></i> <?php echo htmlspecialchars($b['video_url']); ?>
                                 </span>
                                 <?php endif; ?>
                                 <?php if (!empty($b['link'])): ?>
                                 <span style="font-size:11px; color:#777; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-bottom:6px;">
-                                    <i class="fas fa-link" style="color:#B37812;"></i> <?php echo htmlspecialchars($b['link']); ?> 
-                                    <span style="color:#B37812; font-weight:600;">(<?php echo htmlspecialchars($b['button_text'] ?: 'Explore Now'); ?>)</span>
+                                    <i class="fas fa-link" style="color:#F1592A;"></i> <?php echo htmlspecialchars($b['link']); ?> 
+                                    <span style="color:#F1592A; font-weight:600;">(<?php echo htmlspecialchars($b['button_text'] ?: 'Explore Now'); ?>)</span>
                                 </span>
                                 <?php endif; ?>
                                 <div style="display:flex; align-items:center; gap:10px; margin-top:6px;">
@@ -310,7 +310,7 @@ $banners = $bannerDAL->getAll();
                                     <input type="hidden" name="action" value="toggle">
                                     <input type="hidden" name="id" value="<?php echo $b['id']; ?>">
                                     <input type="hidden" name="status" value="<?php echo $b['status']; ?>">
-                                    <button type="submit" style="padding:6px 12px; background:#FAF6EE; border:1px solid #EFE0CA; color:#8C5B09; border-radius:6px; cursor:pointer; font-size:11.5px; font-weight:600;" title="Toggle visibility">
+                                    <button type="submit" style="padding:6px 12px; background:#FFF6F2; border:1px solid #EFE0CA; color:#8C5B09; border-radius:6px; cursor:pointer; font-size:11.5px; font-weight:600;" title="Toggle visibility">
                                         <i class="fas fa-<?php echo $b['status'] === 'active' ? 'eye-slash' : 'eye'; ?>"></i> <?php echo $b['status'] === 'active' ? 'Deactivate' : 'Activate'; ?>
                                     </button>
                                 </form>
@@ -327,7 +327,7 @@ $banners = $bannerDAL->getAll();
                     <?php endforeach; ?>
                     <?php if (empty($banners)): ?>
                     <div style="padding:40px; text-align:center; color:#999; font-size:13px; grid-column:1/-1; background:#fff; border-radius:12px; border:1.5px dashed #FFE7D9;">
-                        <i class="fas fa-images" style="font-size:36px; display:block; margin-bottom:10px; color:#B37812; opacity:0.5;"></i>
+                        <i class="fas fa-images" style="font-size:36px; display:block; margin-bottom:10px; color:#F1592A; opacity:0.5;"></i>
                         No banners or videos added yet. Upload your first image or video banner above!
                     </div>
                     <?php endif; ?>

@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
     <link rel="apple-touch-icon" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Subscribers - Admin | Cinnamon Lanka</title>
+    <title>Subscribers - Admin | AnyCart</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -164,7 +164,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
 
                 <div id="newsletterForm">
                     <h3 style="font-size:15px; font-weight:700; color:#0d1137; margin-bottom:16px; display:flex; align-items:center; gap:8px;">
-                        <i class="fas fa-envelope" style="color:#B37812;"></i> Compose Newsletter
+                        <i class="fas fa-envelope" style="color:#F1592A;"></i> Compose Newsletter
                     </h3>
                     <div style="margin-bottom:14px;">
                         <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Subject</label>

@@ -155,7 +155,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
     <link rel="apple-touch-icon" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reports & Analytics - Admin | Cinnamon Lanka</title>
+    <title>Reports & Analytics - Admin | AnyCart</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -199,9 +199,9 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
             transition: all 0.2s;
         }
         .form-control-cl:focus {
-            border-color: #B37812;
+            border-color: #F1592A;
             background: #ffffff;
-            box-shadow: 0 0 0 3px rgba(179, 120, 18, 0.12);
+            box-shadow: 0 0 0 3px rgba(241, 89, 42, 0.12);
         }
         .filter-presets {
             display: flex;
@@ -223,9 +223,9 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
             transition: all 0.15s;
         }
         .preset-btn:hover {
-            background: #B37812;
+            background: #F1592A;
             color: #ffffff;
-            border-color: #B37812;
+            border-color: #F1592A;
         }
         .filter-actions {
             display: flex;
@@ -234,7 +234,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
             flex-wrap: wrap;
         }
         .btn-generate {
-            background: #B37812;
+            background: #F1592A;
             color: #ffffff;
             border: none;
             padding: 10px 20px;
@@ -340,7 +340,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
             font-size: 20px;
             flex-shrink: 0;
         }
-        .summary-card.gold .icon-box { background: #fef7ed; color: #B37812; }
+        .summary-card.gold .icon-box { background: #fef7ed; color: #F1592A; }
         .summary-card.green .icon-box { background: #ecfdf5; color: #059669; }
         .summary-card.blue .icon-box { background: #eff6ff; color: #2563eb; }
         .summary-card.purple .icon-box { background: #faf5ff; color: #7c3aed; }
@@ -479,9 +479,9 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
             color: #f8fafc !important;
         }
         body.dark-theme .form-control-cl:focus {
-            border-color: var(--admin-btn-color, #B37812) !important;
+            border-color: var(--admin-btn-color, #F1592A) !important;
             background: #252b44 !important;
-            box-shadow: 0 0 0 3px rgba(179, 120, 18, 0.25) !important;
+            box-shadow: 0 0 0 3px rgba(241, 89, 42, 0.25) !important;
         }
         body.dark-theme .filter-presets {
             border-top-color: #282e48 !important;
@@ -492,9 +492,9 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
             color: #cbd5e1 !important;
         }
         body.dark-theme .preset-btn:hover {
-            background: var(--admin-btn-color, #B37812) !important;
+            background: var(--admin-btn-color, #F1592A) !important;
             color: #ffffff !important;
-            border-color: var(--admin-btn-color, #B37812) !important;
+            border-color: var(--admin-btn-color, #F1592A) !important;
         }
         body.dark-theme .btn-reset {
             background: #252b44 !important;
@@ -505,7 +505,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
             background: #31395b !important;
             color: #ffffff !important;
         }
-        body.dark-theme .summary-card.gold .icon-box { background: rgba(179, 120, 18, 0.22) !important; color: #f59e0b !important; }
+        body.dark-theme .summary-card.gold .icon-box { background: rgba(241, 89, 42, 0.22) !important; color: #f59e0b !important; }
         body.dark-theme .summary-card.green .icon-box { background: rgba(22, 163, 74, 0.22) !important; color: #4ade80 !important; }
         body.dark-theme .summary-card.blue .icon-box { background: rgba(37, 99, 235, 0.22) !important; color: #93c5fd !important; }
         body.dark-theme .summary-card.purple .icon-box { background: rgba(124, 58, 237, 0.22) !important; color: #c084fc !important; }
@@ -525,7 +525,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
                 <div class="print-only-header">
                     <div style="display:flex; justify-content:space-between; align-items:flex-start;">
                         <div>
-                            <h1>CINNAMON LANKA EXPORT MARKETPLACE</h1>
+                            <h1>ANYCART EXPORT MARKETPLACE</h1>
                             <p><strong>Official Analytical Report:</strong> <?php 
                                 echo $reportType === 'orders' ? 'Orders, Revenue & Settlements Report' : 
                                     ($reportType === 'suppliers' ? 'Supplier Financial Performance & Settlements' : 'Stock & Inventory Valuation Report'); 
@@ -533,7 +533,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
                             <p>Generated On: <?php echo date('Y-m-d H:i:s'); ?> by <?php echo htmlspecialchars($adminName); ?></p>
                         </div>
                         <div style="text-align:right;">
-                            <p><strong>Origin:</strong> Batapola, Sri Lanka</p>
+                            <p><strong>Origin:</strong> Deniyaya, Sri Lanka</p>
                             <p><strong>Filter Conditions:</strong> <?php 
                                 echo (!empty($dateFrom) || !empty($dateTo)) ? "Dates: " . ($dateFrom ?: 'Any') . " to " . ($dateTo ?: 'Any') : "All Dates"; 
                                 if ($supplierId !== 'all') echo " | Supplier: #{$supplierId}";
@@ -667,7 +667,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
                         <!-- Date Presets -->
                         <div class="filter-presets">
                             <span style="font-size:11px; font-weight:600; color:#64748b; margin-right:4px; display:inline-flex; align-items:center;">
-                                <i class="fas fa-bolt" style="color:#B37812; margin-right:4px;"></i> Quick Date:
+                                <i class="fas fa-bolt" style="color:#F1592A; margin-right:4px;"></i> Quick Date:
                             </span>
                             <button type="button" class="preset-btn" onclick="applyPreset('today')">Today</button>
                             <button type="button" class="preset-btn" onclick="applyPreset('yesterday')">Yesterday</button>
@@ -801,7 +801,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
                 <div class="report-table-card">
                     <div class="table-header-title">
                         <h3>
-                            <i class="fas fa-table" style="color:#B37812; margin-right:6px;"></i>
+                            <i class="fas fa-table" style="color:#F1592A; margin-right:6px;"></i>
                             <?php 
                                 echo $reportType === 'orders' ? 'Orders Breakdown & Sales Records' : 
                                     ($reportType === 'suppliers' ? 'Supplier Financial Statements' : 'Product Inventory & Stock Records'); 
@@ -912,7 +912,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
                                 <tbody>
                                     <?php foreach ($reportData as $s): ?>
                                         <tr>
-                                            <td style="font-weight:700; color:#B37812; font-size:12px;">
+                                            <td style="font-weight:700; color:#F1592A; font-size:12px;">
                                                 <?php echo htmlspecialchars($s['supplier_code']); ?>
                                             </td>
                                             <td>
@@ -986,7 +986,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
                                             </td>
                                             <td style="text-align:center; font-weight:600;"><?php echo (int)($p['total_units_sold'] ?? 0); ?></td>
                                             <td style="color:#059669; font-weight:600;">LKR <?php echo number_format((float)($p['lifetime_revenue'] ?? 0), 2); ?></td>
-                                            <td style="color:#B37812; font-weight:700;">LKR <?php echo number_format($val, 2); ?></td>
+                                            <td style="color:#F1592A; font-weight:700;">LKR <?php echo number_format($val, 2); ?></td>
                                             <td>
                                                 <?php 
                                                 $app = strtolower($p['approval_status'] ?? 'approved');

@@ -8,7 +8,7 @@ require_once __DIR__ . '/config/app.php';
 
 // Feature gate check
 if (function_exists('is_feature_rfq_enabled') && !is_feature_rfq_enabled()) {
-    $pageTitle = 'Request Wholesale Quote (B2B RFQ) - Cinnamon Lanka';
+    $pageTitle = 'Request Wholesale Quote (B2B RFQ) - AnyCart';
     require_once __DIR__ . '/views/partials/header.php';
     require_once __DIR__ . '/views/partials/category-nav.php';
     ?>
@@ -22,7 +22,7 @@ if (function_exists('is_feature_rfq_enabled') && !is_feature_rfq_enabled()) {
                 Our B2B wholesale quotation portal is temporarily paused for administrative review or catalog maintenance. You can still explore our retail &amp; commercial export catalog or contact our trade desk directly.
             </p>
             <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-                <a href="<?php echo BASE_URL; ?>shop.php" style="display:inline-flex; align-items:center; gap:8px; padding:12px 24px; background:#B37812; color:#fff; border-radius:10px; font-weight:600; font-size:13.5px; text-decoration:none; box-shadow:0 3px 10px rgba(179,120,18,0.25);">
+                <a href="<?php echo BASE_URL; ?>shop.php" style="display:inline-flex; align-items:center; gap:8px; padding:12px 24px; background:#F1592A; color:#fff; border-radius:10px; font-weight:600; font-size:13.5px; text-decoration:none; box-shadow:0 3px 10px rgba(241,89,42,0.25);">
                     <i class="fas fa-store"></i> Explore Catalog
                 </a>
                 <a href="<?php echo BASE_URL; ?>contact.php" style="display:inline-flex; align-items:center; gap:8px; padding:12px 24px; background:#fff; color:#1E1510; border:1.5px solid #EADBCE; border-radius:10px; font-weight:600; font-size:13.5px; text-decoration:none;">
@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Data preparation for page render
-$pageTitle = 'Request Wholesale Quote (B2B RFQ) - Cinnamon Lanka';
+$pageTitle = 'Request Wholesale Quote (B2B RFQ) - AnyCart';
 require_once __DIR__ . '/dal/ProductDAL.php';
 $productDAL = new ProductDAL();
 $productId = !empty($_GET['product_id']) ? (int)$_GET['product_id'] : null;
@@ -68,13 +68,13 @@ require_once __DIR__ . '/views/partials/category-nav.php';
     color: #fff;
     padding: 44px 20px;
     text-align: center;
-    border-bottom: 3px solid #B37812;
+    border-bottom: 3px solid #F1592A;
 }
 .rfq-hero-sub {
     font-size: 11.5px;
     text-transform: uppercase;
     letter-spacing: 2px;
-    color: #B37812;
+    color: #F1592A;
     font-weight: 700;
     margin-bottom: 8px;
     display: inline-block;
@@ -144,7 +144,7 @@ require_once __DIR__ . '/views/partials/category-nav.php';
 }
 .rfq-badge-origin {
     display: inline-block;
-    background: #B37812;
+    background: #F1592A;
     color: #fff;
     font-size: 11px;
     font-weight: 700;
@@ -177,15 +177,15 @@ require_once __DIR__ . '/views/partials/category-nav.php';
     border-bottom: none;
 }
 .rfq-features-list li i {
-    color: #B37812;
+    color: #F1592A;
     font-size: 15px;
     margin-top: 2px;
     min-width: 18px;
     text-align: center;
 }
 .rfq-contact-box {
-    background: #FAF6EE;
-    border: 1px solid #F1E5CF;
+    background: #FFF6F2;
+    border: 1px solid #FFE5D8;
     border-radius: 12px;
     padding: 16px;
     margin-top: 10px;
@@ -206,7 +206,7 @@ require_once __DIR__ . '/views/partials/category-nav.php';
     line-height: 1.4;
 }
 .rfq-contact-box a {
-    color: #B37812;
+    color: #F1592A;
     text-decoration: none;
     font-weight: 600;
 }
@@ -231,7 +231,7 @@ require_once __DIR__ . '/views/partials/category-nav.php';
     gap: 8px;
 }
 .rfq-form-section-title i {
-    color: #B37812;
+    color: #F1592A;
 }
 .rfq-field-group {
     display: grid;
@@ -265,13 +265,13 @@ require_once __DIR__ . '/views/partials/category-nav.php';
     transition: border-color 0.15s, box-shadow 0.15s;
 }
 .rfq-input:focus, .rfq-select:focus, .rfq-textarea:focus {
-    border-color: #B37812;
+    border-color: #F1592A;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(179, 120, 18, 0.15);
+    box-shadow: 0 0 0 3px rgba(241, 89, 42, 0.15);
 }
 .rfq-submit-btn {
     width: 100%;
-    background: #B37812 !important;
+    background: #F1592A !important;
     color: #ffffff !important;
     border: none;
     padding: 16px 24px;
@@ -283,12 +283,12 @@ require_once __DIR__ . '/views/partials/category-nav.php';
     align-items: center;
     justify-content: center;
     gap: 10px;
-    box-shadow: 0 6px 20px rgba(179, 120, 18, 0.35);
+    box-shadow: 0 6px 20px rgba(241, 89, 42, 0.35);
     transition: background 0.2s, transform 0.15s;
     font-family: inherit;
 }
 .rfq-submit-btn:hover {
-    background: #96600A !important;
+    background: #D4471B !important;
     transform: translateY(-1px);
 }
 
@@ -326,7 +326,7 @@ require_once __DIR__ . '/views/partials/category-nav.php';
         <span class="rfq-hero-sub">Direct International Commercial Trade Desk</span>
         <h1 class="rfq-hero-title">B2B Wholesale Request for Quotation</h1>
         <p class="rfq-hero-desc">
-            Direct bulk sourcing from certified Sri Lankan cinnamon estates, spice growers, and processors.
+            Direct bulk sourcing and wholesale supply from verified Sri Lankan merchants and producers.
             Full Container Loads (FCL), LCL sea cargo, and air freight with Certificate of Origin.
         </p>
     </div>
@@ -356,11 +356,11 @@ require_once __DIR__ . '/views/partials/category-nav.php';
         <!-- LEFT COLUMN: Brand & Capabilities Sidebar (Visible on Larger Screens Only) -->
         <aside class="rfq-left-sidebar">
             <div class="rfq-left-img-wrap">
-                <img src="<?php echo BASE_URL; ?>assets/images/cinnamon-export-b2b.png" alt="Ceylon Cinnamon B2B Export" class="rfq-left-img" loading="lazy">
+                <img src="<?php echo BASE_URL; ?>assets/images/cinnamon-export-b2b.png" alt="AnyCart B2B Wholesale Export" class="rfq-left-img" loading="lazy">
                 <div class="rfq-img-overlay">
-                    <span class="rfq-badge-origin">100% Pure Ceylon</span>
-                    <div style="font-size:15px; font-weight:700; line-height:1.3;">True Ceylon Cinnamon (C. verum)</div>
-                    <div style="font-size:11.5px; color:#F8F3EA; margin-top:2px;">Ultra-low Coumarin (<0.004%) &bull; Single-Origin Sri Lanka</div>
+                    <span class="rfq-badge-origin">100% Verified</span>
+                    <div style="font-size:15px; font-weight:700; line-height:1.3;">AnyCart Wholesale &amp; Bulk Supply</div>
+                    <div style="font-size:11.5px; color:#FFF2EB; margin-top:2px;">Quality Assured &bull; Direct Manufacturer Sourcing</div>
                 </div>
             </div>
 
@@ -405,10 +405,10 @@ require_once __DIR__ . '/views/partials/category-nav.php';
 
                 <!-- Official Exporter Contact Box -->
                 <div class="rfq-contact-box">
-                    <h4><i class="fas fa-building" style="color:#B37812;"></i> Cinnamon Lanka (Pvt) Ltd</h4>
-                    <p><i class="fas fa-map-marker-alt" style="color:#B37812; width:14px;"></i> No. 197/1, Pollawwa, Batapola, Sri Lanka</p>
-                    <p><i class="fab fa-whatsapp" style="color:#25D366; width:14px;"></i> <strong>WhatsApp / Call:</strong> <a href="https://wa.me/94777776492" target="_blank">+94 77 777 6492</a></p>
-                    <p><i class="fas fa-envelope" style="color:#B37812; width:14px;"></i> <strong>Email:</strong> <a href="mailto:info@cinnamonlanka.com">info@cinnamonlanka.com</a></p>
+                    <h4><i class="fas fa-building" style="color:#F1592A;"></i> AnyCart</h4>
+                    <p><i class="fas fa-map-marker-alt" style="color:#F1592A; width:14px;"></i> No:35, Jana udana Gammanaya, Viharahena RD, Deniyaya, Sri Lanka</p>
+                    <p><i class="fab fa-whatsapp" style="color:#25D366; width:14px;"></i> <strong>WhatsApp / Call:</strong> <a href="https://wa.me/94779642146" target="_blank">0779642146</a></p>
+                    <p><i class="fas fa-envelope" style="color:#F1592A; width:14px;"></i> <strong>Email:</strong> <a href="mailto:info@anycart.lk">info@anycart.lk</a></p>
                 </div>
             </div>
         </aside>
@@ -466,7 +466,7 @@ require_once __DIR__ . '/views/partials/category-nav.php';
                             </option>
                         <?php endforeach; ?>
                     </select>
-                    <input type="text" name="product_interest" id="customProduct" required value="<?php echo htmlspecialchars($preselectedProduct['name'] ?? 'Ceylon Alba Cinnamon Quills'); ?>" placeholder="e.g. Ceylon Cinnamon Alba Quills / C5 Special / Organic Powder / Leaf Oil" class="rfq-input">
+                    <input type="text" name="product_interest" id="customProduct" required value="<?php echo htmlspecialchars($preselectedProduct['name'] ?? 'Wholesale Order Request'); ?>" placeholder="e.g. Bulk Products / Wholesale Items / Organic Teas" class="rfq-input">
                 </div>
 
                 <div class="rfq-field-group-3">
@@ -526,7 +526,7 @@ require_once __DIR__ . '/views/partials/category-nav.php';
                         <i class="fas fa-paper-plane"></i> Request Official Wholesale Quotation
                     </button>
                     <div style="text-align:center; font-size:12px; color:#64748b; margin-top:10px;">
-                        <i class="fas fa-shield-alt" style="color:#B37812; margin-right:4px;"></i> Direct from Cinnamon Lanka (Pvt) Ltd &bull; 100% Confidential Trade Inquiries
+                        <i class="fas fa-shield-alt" style="color:#F1592A; margin-right:4px;"></i> Direct from AnyCart &bull; 100% Confidential Trade Inquiries
                     </div>
                 </div>
             </form>

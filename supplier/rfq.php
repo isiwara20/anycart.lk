@@ -53,7 +53,7 @@ $rfqs = $rfqDAL->getBySupplier($supplierId);
             <?php else: ?>
                 <?php foreach ($rfqs as $rfq): 
                     $buyerName = $rfq['buyer_name'] ?? $rfq['full_name'] ?? 'Buyer Inquiry';
-                    $productName = $rfq['product_name'] ?? $rfq['product_interest'] ?? $rfq['catalog_product_name'] ?? 'Ceylon Cinnamon Product';
+                    $productName = $rfq['product_name'] ?? $rfq['product_interest'] ?? $rfq['catalog_product_name'] ?? 'Wholesale Product';
                     $volume = $rfq['target_quantity'] ?? $rfq['estimated_quantity'] ?? 'Bulk';
                     $unit = (!empty($rfq['unit']) && !str_contains((string)$volume, (string)$rfq['unit'])) ? ' ' . $rfq['unit'] : '';
                 ?>
@@ -120,7 +120,7 @@ $rfqs = $rfqDAL->getBySupplier($supplierId);
 <?php if (!empty($rfqs)): ?>
     <?php foreach ($rfqs as $rfq): 
         $buyerName = $rfq['buyer_name'] ?? $rfq['full_name'] ?? 'Buyer Inquiry';
-        $productName = $rfq['product_name'] ?? $rfq['product_interest'] ?? $rfq['catalog_product_name'] ?? 'Ceylon Cinnamon Product';
+        $productName = $rfq['product_name'] ?? $rfq['product_interest'] ?? $rfq['catalog_product_name'] ?? 'Wholesale Product';
         $volume = $rfq['target_quantity'] ?? $rfq['estimated_quantity'] ?? 'Bulk';
         $unitLabel = !empty($rfq['unit']) ? $rfq['unit'] : 'kg';
         $unit = (!empty($rfq['unit']) && !str_contains((string)$volume, (string)$rfq['unit'])) ? ' ' . $rfq['unit'] : '';

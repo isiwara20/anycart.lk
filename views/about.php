@@ -1,5 +1,6 @@
 <?php
-$pageTitle = "About Us - Cinnamon Lanka";
+require_once __DIR__ . '/../config/app.php';
+$pageTitle = "About Us - " . store_display_name();
 require_once __DIR__ . '/partials/header.php';
 
 $aboutBannerPath = '';
@@ -34,12 +35,12 @@ $businessReg = store_business_reg();
 
 <style>
 .etr-about-page {
-    background: linear-gradient(180deg, #FDFBF8 0%, #ffffff 38%, #FAF6EE 100%);
+    background: linear-gradient(180deg, #FFFCFA 0%, #ffffff 38%, #FFF6F2 100%);
 }
 .etr-about-hero {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, rgba(36, 23, 14, 0.95) 0%, rgba(179, 120, 18, 0.93) 55%, rgba(212, 175, 55, 0.92) 100%);
+    background: linear-gradient(135deg, rgba(36, 23, 14, 0.95) 0%, rgba(241, 89, 42, 0.93) 55%, rgba(212, 175, 55, 0.92) 100%);
     color: #fff;
     padding: clamp(56px, 8vw, 92px) 0;
 }
@@ -59,7 +60,7 @@ $businessReg = store_business_reg();
 }
 .etr-about-hero-overlay {
     background:
-        linear-gradient(120deg, rgba(40, 16, 3, 0.84) 0%, rgba(84, 31, 6, 0.7) 35%, rgba(179, 120, 18, 0.46) 100%),
+        linear-gradient(120deg, rgba(40, 16, 3, 0.84) 0%, rgba(84, 31, 6, 0.7) 35%, rgba(241, 89, 42, 0.46) 100%),
         linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.45));
 }
 .etr-about-hero .container {
@@ -123,7 +124,7 @@ $businessReg = store_business_reg();
 }
 .etr-about-btn.primary {
     background: #fff;
-    color: #B37812;
+    color: #F1592A;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
 }
 .etr-about-btn.secondary {
@@ -192,12 +193,12 @@ $businessReg = store_business_reg();
     display: flex;
     align-items: center;
     gap: 12px;
-    box-shadow: 0 12px 30px rgba(179, 120, 18, 0.08);
+    box-shadow: 0 12px 30px rgba(241, 89, 42, 0.08);
     transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 .etr-about-stat:hover {
     transform: translateY(-2px);
-    box-shadow: 0 16px 36px rgba(179, 120, 18, 0.12);
+    box-shadow: 0 16px 36px rgba(241, 89, 42, 0.12);
     border-color: #E6B567;
 }
 .etr-about-stat-icon {
@@ -207,7 +208,7 @@ $businessReg = store_business_reg();
     border-radius: 12px;
     background: linear-gradient(135deg, #FFF8EF 0%, #FAF0E2 100%);
     border: 1px solid #F1E2CE;
-    color: #B37812;
+    color: #F1592A;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -246,7 +247,7 @@ $businessReg = store_business_reg();
     background: #fff;
     border: 1px solid #FFE7D9;
     border-radius: 24px;
-    box-shadow: 0 16px 44px rgba(179, 120, 18, 0.08);
+    box-shadow: 0 16px 44px rgba(241, 89, 42, 0.08);
     overflow: hidden;
     align-items: stretch;
 }
@@ -292,7 +293,7 @@ $businessReg = store_business_reg();
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 .etr-about-story-badge i {
-    color: #D4AF37;
+    color: #FF7A45;
     font-size: 18px;
 }
 .etr-about-story-badge strong {
@@ -305,7 +306,7 @@ $businessReg = store_business_reg();
 }
 .etr-about-story-badge span {
     font-size: 10px;
-    color: #F1E5CF;
+    color: #FFE5D8;
     line-height: 1.2;
 }
 .etr-about-story-body {
@@ -351,9 +352,9 @@ $businessReg = store_business_reg();
     height: 28px;
     min-width: 28px;
     border-radius: 50%;
-    background: #FAF6EE;
-    border: 1px solid #F1E5CF;
-    color: #B37812;
+    background: #FFF6F2;
+    border: 1px solid #FFE5D8;
+    color: #F1592A;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -372,7 +373,7 @@ $businessReg = store_business_reg();
     background: #fff;
     border: 1px solid #FFE7D9;
     border-radius: 20px;
-    box-shadow: 0 14px 36px rgba(179, 120, 18, 0.08);
+    box-shadow: 0 14px 36px rgba(241, 89, 42, 0.08);
     overflow: hidden;
 }
 .etr-about-copy {
@@ -382,7 +383,7 @@ $businessReg = store_business_reg();
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #B37812;
+    color: #F1592A;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -419,7 +420,7 @@ $businessReg = store_business_reg();
     padding: 14px 16px;
 }
 .etr-about-story-point i {
-    color: #B37812;
+    color: #F1592A;
     margin-top: 2px;
 }
 .etr-about-center-head {
@@ -437,7 +438,7 @@ $businessReg = store_business_reg();
     border: 1px solid #FFE7D9;
     border-radius: 18px;
     padding: 22px;
-    box-shadow: 0 12px 30px rgba(179, 120, 18, 0.06);
+    box-shadow: 0 12px 30px rgba(241, 89, 42, 0.06);
 }
 .etr-about-mini-card i {
     width: 46px;
@@ -447,7 +448,7 @@ $businessReg = store_business_reg();
     align-items: center;
     justify-content: center;
     background: #FFF1E9;
-    color: #B37812;
+    color: #F1592A;
     font-size: 18px;
     margin-bottom: 16px;
 }
@@ -478,12 +479,12 @@ $businessReg = store_business_reg();
     display: flex;
     align-items: flex-start;
     gap: 14px;
-    box-shadow: 0 8px 24px rgba(179, 120, 18, 0.05);
+    box-shadow: 0 8px 24px rgba(241, 89, 42, 0.05);
     transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 .etr-about-contact:hover {
     transform: translateY(-2px);
-    box-shadow: 0 14px 34px rgba(179, 120, 18, 0.12);
+    box-shadow: 0 14px 34px rgba(241, 89, 42, 0.12);
     border-color: #E6B567;
 }
 .etr-about-contact-icon {
@@ -496,10 +497,10 @@ $businessReg = store_business_reg();
     justify-content: center;
     background: linear-gradient(135deg, #FFF9F3 0%, #FAF0E2 100%);
     border: 1px solid #F1E2CE;
-    color: #B37812;
+    color: #F1592A;
     font-size: 17px;
     flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(179, 120, 18, 0.08);
+    box-shadow: 0 4px 12px rgba(241, 89, 42, 0.08);
 }
 .etr-about-contact-body {
     flex: 1;
@@ -523,7 +524,7 @@ $businessReg = store_business_reg();
     display: inline-block;
 }
 .etr-about-contact-body a {
-    color: #B37812;
+    color: #F1592A;
     font-weight: 600;
     transition: color 0.2s ease;
 }
@@ -562,7 +563,7 @@ $businessReg = store_business_reg();
     display: flex;
     align-items: flex-start;
     gap: 14px;
-    box-shadow: 0 8px 24px rgba(179, 120, 18, 0.05);
+    box-shadow: 0 8px 24px rgba(241, 89, 42, 0.05);
     text-decoration: none !important;
     transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     position: relative;
@@ -570,7 +571,7 @@ $businessReg = store_business_reg();
 }
 .etr-about-category:hover {
     transform: translateY(-2px);
-    box-shadow: 0 14px 34px rgba(179, 120, 18, 0.12);
+    box-shadow: 0 14px 34px rgba(241, 89, 42, 0.12);
     border-color: #E6B567;
 }
 .etr-about-category-icon {
@@ -583,10 +584,10 @@ $businessReg = store_business_reg();
     justify-content: center;
     background: linear-gradient(135deg, #FFF9F3 0%, #FAF0E2 100%);
     border: 1px solid #F1E2CE;
-    color: #B37812;
+    color: #F1592A;
     font-size: 17px;
     flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(179, 120, 18, 0.08);
+    box-shadow: 0 4px 12px rgba(241, 89, 42, 0.08);
 }
 .etr-about-category-body {
     flex: 1;
@@ -607,7 +608,7 @@ $businessReg = store_business_reg();
 }
 .etr-about-category-arrow {
     align-self: center;
-    color: #D4AF37;
+    color: #FF7A45;
     font-size: 13px;
     margin-left: 4px;
     flex-shrink: 0;
@@ -615,7 +616,7 @@ $businessReg = store_business_reg();
 }
 .etr-about-category:hover .etr-about-category-arrow {
     transform: translateX(3px);
-    color: #B37812;
+    color: #F1592A;
 }
 
 /* ===== Values Section Dedicated Styling ===== */
@@ -632,7 +633,7 @@ $businessReg = store_business_reg();
     display: flex;
     align-items: flex-start;
     gap: 16px;
-    box-shadow: 0 10px 28px rgba(179, 120, 18, 0.06);
+    box-shadow: 0 10px 28px rgba(241, 89, 42, 0.06);
     transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     position: relative;
     overflow: hidden;
@@ -644,13 +645,13 @@ $businessReg = store_business_reg();
     top: 0;
     bottom: 0;
     width: 4px;
-    background: linear-gradient(180deg, #B37812 0%, #D4AF37 100%);
+    background: linear-gradient(180deg, #F1592A 0%, #FF7A45 100%);
     opacity: 0;
     transition: opacity 0.2s ease;
 }
 .etr-about-value-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 16px 36px rgba(179, 120, 18, 0.12);
+    box-shadow: 0 16px 36px rgba(241, 89, 42, 0.12);
     border-color: #E6B567;
 }
 .etr-about-value-card:hover::before {
@@ -666,10 +667,10 @@ $businessReg = store_business_reg();
     justify-content: center;
     background: linear-gradient(135deg, #FFF9F3 0%, #FAF0E2 100%);
     border: 1px solid #F1E2CE;
-    color: #B37812;
+    color: #F1592A;
     font-size: 18px;
     flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(179, 120, 18, 0.08);
+    box-shadow: 0 4px 12px rgba(241, 89, 42, 0.08);
 }
 .etr-about-value-body {
     flex: 1;
@@ -689,7 +690,7 @@ $businessReg = store_business_reg();
     line-height: 1.65;
 }
 .etr-about-contact a:hover {
-    color: #B37812;
+    color: #F1592A;
 }
 .etr-about-leader-card {
     display: grid;
@@ -703,7 +704,7 @@ $businessReg = store_business_reg();
     background: #fff;
     border: 1px solid #FFE7D9;
     border-radius: 20px;
-    box-shadow: 0 12px 32px rgba(179, 120, 18, 0.06);
+    box-shadow: 0 12px 32px rgba(241, 89, 42, 0.06);
 }
 .etr-about-leader-visual {
     background: transparent;
@@ -729,7 +730,7 @@ $businessReg = store_business_reg();
 }
 .etr-about-leader-label {
     display: inline-block;
-    color: #B37812;
+    color: #F1592A;
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
@@ -810,10 +811,10 @@ $businessReg = store_business_reg();
     font-size: 13.5px;
 }
 .etr-about-cta .etr-about-btn.primary {
-    background: #B37812;
-    border: 1px solid #B37812;
+    background: #F1592A;
+    border: 1px solid #F1592A;
     color: #fff;
-    box-shadow: 0 6px 18px rgba(179, 120, 18, 0.35);
+    box-shadow: 0 6px 18px rgba(241, 89, 42, 0.35);
 }
 .etr-about-cta .etr-about-btn.primary:hover {
     background: #966308;
@@ -1060,8 +1061,8 @@ $businessReg = store_business_reg();
         gap: 12px !important;
         background: #fff !important;
         border: 1px solid #FFE7D9 !important;
-        border-left: 3.5px solid #B37812 !important;
-        box-shadow: 0 4px 16px rgba(179, 120, 18, 0.05) !important;
+        border-left: 3.5px solid #F1592A !important;
+        box-shadow: 0 4px 16px rgba(241, 89, 42, 0.05) !important;
         align-items: flex-start !important;
     }
     .etr-about-value-card::before {
@@ -1098,7 +1099,7 @@ $businessReg = store_business_reg();
         gap: 12px !important;
         display: flex !important;
         align-items: flex-start !important;
-        border-left: 3.5px solid #D4AF37 !important;
+        border-left: 3.5px solid #FF7A45 !important;
     }
     .etr-about-mini-card i {
         width: 36px !important;
@@ -1127,7 +1128,7 @@ $businessReg = store_business_reg();
         border-radius: 13px !important;
         gap: 11px !important;
         align-items: center !important;
-        border-left: 3.5px solid #B37812 !important;
+        border-left: 3.5px solid #F1592A !important;
     }
     .etr-about-category-icon {
         width: 35px !important;
@@ -1220,7 +1221,7 @@ $businessReg = store_business_reg();
         border-radius: 13px !important;
         gap: 11px !important;
         align-items: center !important;
-        border-left: 3.5px solid #B37812 !important;
+        border-left: 3.5px solid #F1592A !important;
     }
     .etr-about-contact-icon {
         width: 35px !important;
@@ -1272,36 +1273,36 @@ $businessReg = store_business_reg();
         <div class="container">
             <div class="etr-about-hero-grid">
                 <div>
-                    <span class="etr-about-badge"><i class="fas fa-leaf"></i> <?php echo htmlspecialchars($tagline); ?></span>
-                    <h1>Pure Ceylon Cinnamon &amp; Artisanal Spices with <span><?php echo htmlspecialchars($storeName); ?></span></h1>
-                    <p><?php echo htmlspecialchars($storeName); ?> brings you authentic, export-grade Pure Ceylon Cinnamon (Cinnamomum Verum) and single-origin organic spices directly from the lush plantations of Sri Lanka. We serve connoisseurs, gourmet kitchens, and health-conscious buyers worldwide with laboratory-certified purity, ultra-low coumarin, and swift international delivery.</p>
+                    <span class="etr-about-badge"><i class="fas fa-truck-fast"></i> <?php echo htmlspecialchars($tagline); ?></span>
+                    <h1>Quality Shopping Delivered <span>Right at Your Doorstep</span></h1>
+                    <p><?php echo htmlspecialchars($storeName); ?> is your reliable e-commerce destination, bringing a diverse range of top-quality products directly to you across Sri Lanka. We serve shoppers with guaranteed authenticity, exceptional customer support, and fast, dependable doorstep delivery.</p>
                     <div class="etr-about-hero-actions">
                         <a href="<?php echo BASE_URL; ?>shop.php" class="etr-about-btn primary"><i class="fas fa-shopping-bag"></i> Explore Products</a>
                         <a href="<?php echo BASE_URL; ?>contact.php" class="etr-about-btn secondary"><i class="fas fa-envelope"></i> Contact Our Team</a>
                     </div>
                 </div>
                 <div class="etr-about-highlight">
-                    <h3>Why Global Buyers Choose Us</h3>
+                    <h3>Why Shoppers Choose <?php echo htmlspecialchars($storeName); ?></h3>
                     <div class="etr-about-highlight-list">
                         <div class="etr-about-highlight-item">
-                            <i class="fas fa-award"></i>
+                            <i class="fas fa-check-circle"></i>
                             <div>
-                                <strong>100% True Ceylon Cinnamon</strong>
-                                <span>Certified Cinnamomum Verum with health-safe, ultra-low coumarin (<0.004%).</span>
+                                <strong>100% Genuine Quality</strong>
+                                <span>Curated products meeting high quality and satisfaction standards.</span>
                             </div>
                         </div>
                         <div class="etr-about-highlight-item">
-                            <i class="fas fa-plane-departure"></i>
+                            <i class="fas fa-shipping-fast"></i>
                             <div>
-                                <strong>Worldwide Express Delivery</strong>
-                                <span>Tracked door-to-door air freight via DHL &amp; FedEx with customs clearance.</span>
+                                <strong>Islandwide Doorstep Delivery</strong>
+                                <span>Prompt delivery straight to your location anywhere in Sri Lanka.</span>
                             </div>
                         </div>
                         <div class="etr-about-highlight-item">
-                            <i class="fas fa-certificate"></i>
+                            <i class="fas fa-headset"></i>
                             <div>
-                                <strong>Direct Plantation Freshness</strong>
-                                <span>Handcrafted in Batapola, Sri Lanka with phytosanitary and organic export standards.</span>
+                                <strong>Dedicated Customer Support</strong>
+                                <span>Friendly hotline and WhatsApp assistance for all your shopping needs.</span>
                             </div>
                         </div>
                     </div>
@@ -1313,31 +1314,31 @@ $businessReg = store_business_reg();
     <div class="container etr-about-stats">
         <div class="etr-about-stats-grid">
             <div class="etr-about-stat">
-                <div class="etr-about-stat-icon"><i class="fas fa-leaf"></i></div>
-                <div class="etr-about-stat-info">
-                    <strong>100%</strong>
-                    <span>Pure Ceylon Cinnamon</span>
-                </div>
-            </div>
-            <div class="etr-about-stat">
-                <div class="etr-about-stat-icon"><i class="fas fa-plane-departure"></i></div>
-                <div class="etr-about-stat-info">
-                    <strong>150+</strong>
-                    <span>Countries Shipped</span>
-                </div>
-            </div>
-            <div class="etr-about-stat">
-                <div class="etr-about-stat-icon"><i class="fas fa-award"></i></div>
-                <div class="etr-about-stat-info">
-                    <strong>Alba &amp; C5</strong>
-                    <span>Export Hand-Rolled</span>
-                </div>
-            </div>
-            <div class="etr-about-stat">
                 <div class="etr-about-stat-icon"><i class="fas fa-shield-alt"></i></div>
                 <div class="etr-about-stat-info">
-                    <strong>&lt;0.004%</strong>
-                    <span>Ultra-Low Coumarin</span>
+                    <strong>100%</strong>
+                    <span>Authentic Products</span>
+                </div>
+            </div>
+            <div class="etr-about-stat">
+                <div class="etr-about-stat-icon"><i class="fas fa-shipping-fast"></i></div>
+                <div class="etr-about-stat-info">
+                    <strong>Fast</strong>
+                    <span>Islandwide Delivery</span>
+                </div>
+            </div>
+            <div class="etr-about-stat">
+                <div class="etr-about-stat-icon"><i class="fas fa-tags"></i></div>
+                <div class="etr-about-stat-info">
+                    <strong>Best</strong>
+                    <span>Value &amp; Deals</span>
+                </div>
+            </div>
+            <div class="etr-about-stat">
+                <div class="etr-about-stat-icon"><i class="fas fa-thumbs-up"></i></div>
+                <div class="etr-about-stat-info">
+                    <strong>Top Rated</strong>
+                    <span>Customer Service</span>
                 </div>
             </div>
         </div>
@@ -1350,37 +1351,37 @@ $businessReg = store_business_reg();
                     <div class="etr-about-story-visual">
                         <?php if ($aboutStoryImagePath !== ''): ?>
                             <?php echo render_asset_image($aboutStoryImagePath, [
-                                'alt' => $storeName . ' authentic Ceylon cinnamon and spices',
+                                'alt' => $storeName . ' online store products',
                                 'loading' => 'lazy',
                                 'width' => 900,
                                 'height' => 675,
                             ]); ?>
                         <?php endif; ?>
                         <div class="etr-about-story-badge">
-                            <i class="fas fa-certificate"></i>
+                            <i class="fas fa-truck-fast"></i>
                             <div>
-                                <strong>100% Pure Ceylon</strong>
-                                <span>Batapola Heritage</span>
+                                <strong>Doorstep Delivery</strong>
+                                <span>Islandwide Service</span>
                             </div>
                         </div>
                     </div>
                     <div class="etr-about-story-body">
-                        <span class="etr-about-eyebrow"><i class="fas fa-leaf"></i> Our Heritage &amp; Quality</span>
-                        <h2><?php echo htmlspecialchars($storeName); ?> is designed around convenience, value, and trust</h2>
+                        <span class="etr-about-eyebrow"><i class="fas fa-bullseye"></i> Our Purpose &amp; Promise</span>
+                        <h2><?php echo htmlspecialchars($storeName); ?> is designed around convenience, speed, and trust</h2>
                         <p><?php echo htmlspecialchars($storeName); ?> was built to serve shoppers who want more than just products. We focus on a reliable buying experience, clear product presentation, and a store that keeps up with what customers actually need today.</p>
-                        <p><?php if ($ownerCompany !== ''): ?>Operated by <?php echo htmlspecialchars($ownerCompany); ?>, <?php endif; ?>our store brings you authentic Pure Ceylon Cinnamon directly from the heart of Sri Lanka. From the highest grade Alba and C5 quills to organic cinnamon powder, essential oils, and aromatic spices, we aim to deliver exceptional purity, freshness, and quality from harvest to your home.</p>
+                        <p><?php if ($ownerCompany !== ''): ?>Operated by <?php echo htmlspecialchars($ownerCompany); ?>, <?php endif; ?>our store brings you an extensive selection of trusted essentials and premium goods directly to your doorstep. We are committed to uncompromised quality, competitive prices, and delightful shopping from start to finish.</p>
                         <div class="etr-about-story-points">
                             <div class="etr-about-story-point">
-                                <div class="etr-about-point-icon"><i class="fas fa-seedling"></i></div>
-                                <div><strong>100% Pure Ceylon Cinnamon:</strong> Authentic Ceylon cinnamon known worldwide for its delicate aroma, sweet flavor, and low coumarin health benefits.</div>
+                                <div class="etr-about-point-icon"><i class="fas fa-check-circle"></i></div>
+                                <div><strong>Quality Guaranteed:</strong> Genuine, high-grade products curated for quality, reliability, and satisfaction.</div>
                             </div>
                             <div class="etr-about-story-point">
                                 <div class="etr-about-point-icon"><i class="fas fa-handshake"></i></div>
                                 <div><strong>Reliable customer experience:</strong> Clear communication, fair value, and dedicated support at every step.</div>
                             </div>
                             <div class="etr-about-story-point">
-                                <div class="etr-about-point-icon"><i class="fas fa-globe-americas"></i></div>
-                                <div><strong>Local heritage, global standards:</strong> Crafted in Batapola, Sri Lanka, and delivered island-wide and worldwide with pride.</div>
+                                <div class="etr-about-point-icon"><i class="fas fa-truck"></i></div>
+                                <div><strong>Fast doorstep delivery:</strong> Prompt and secure delivery right to your address anywhere in Sri Lanka.</div>
                             </div>
                         </div>
                     </div>
@@ -1390,29 +1391,29 @@ $businessReg = store_business_reg();
             <section class="etr-about-section">
                 <div class="etr-about-center-head">
                     <span class="etr-about-eyebrow"><i class="fas fa-compass"></i> What Drives Us</span>
-                    <h2>Committed to Ceylon's Finest Heritage &amp; Global Standards</h2>
-                    <p>Everything at <?php echo htmlspecialchars($storeName); ?> is built to preserve artisanal Sri Lankan agricultural traditions while meeting stringent international quality, organic, and shipping standards.</p>
+                    <h2>Committed to Customer Excellence &amp; Fast Fulfillment</h2>
+                    <p>Everything at <?php echo htmlspecialchars($storeName); ?> is designed to offer a seamless shopping journey with trusted doorstep delivery and exceptional service.</p>
                 </div>
                 <div class="etr-about-pillars">
                     <div class="etr-about-mini-card">
                         <i class="fas fa-bullseye"></i>
                         <div>
                             <h3>Our Mission</h3>
-                            <p>To bring genuine, health-safe Ceylon Cinnamon and artisanal single-origin spices directly from Sri Lankan plantations to kitchens and businesses across the globe.</p>
+                            <p>To make online shopping effortless, accessible, and dependable by delivering genuine products swiftly to doorsteps across Sri Lanka.</p>
                         </div>
                     </div>
                     <div class="etr-about-mini-card">
                         <i class="fas fa-eye"></i>
                         <div>
                             <h3>Our Vision</h3>
-                            <p>To be the world's most trusted direct-from-source ambassador of authentic Sri Lankan spices, celebrated for unmatched freshness, ethical trade, and pure quality.</p>
+                            <p>To become Sri Lanka's preferred e-commerce partner, celebrated for convenience, rapid fulfillment, and trusted customer care.</p>
                         </div>
                     </div>
                     <div class="etr-about-mini-card">
                         <i class="fas fa-handshake"></i>
                         <div>
                             <h3>Our Promise</h3>
-                            <p>To never compromise on purity: zero cassia adulteration, certified low coumarin, pristine harvest handling, and dedicated global export care.</p>
+                            <p>To deliver excellence on every order: transparent pricing, authentic products, responsive support, and reliable doorstep service.</p>
                         </div>
                     </div>
                 </div>
@@ -1429,7 +1430,7 @@ $businessReg = store_business_reg();
                         <div class="etr-about-value-icon"><i class="fas fa-shield-alt"></i></div>
                         <div class="etr-about-value-body">
                             <h3>Purity &amp; Transparency</h3>
-                            <p>100% pure botanical species (Cinnamomum Verum) with verifiable lab testing and transparent origin trace back to Batapola, Sri Lanka.</p>
+                            <p>100% pure botanical species (Cinnamomum Verum) with verifiable lab testing and transparent origin trace back to Deniyaya, Sri Lanka.</p>
                         </div>
                     </div>
                     <div class="etr-about-value-card">
@@ -1458,16 +1459,16 @@ $businessReg = store_business_reg();
 
             <section class="etr-about-section">
                 <div class="etr-about-center-head">
-                    <span class="etr-about-eyebrow"><i class="fas fa-leaf"></i> Authentic Ceylon Export Specialties</span>
-                    <h2>From Sri Lankan Soil to Doorsteps Worldwide</h2>
-                    <p><?php echo htmlspecialchars($storeName); ?> is Sri Lanka's specialized exporter of True Ceylon Cinnamon, organic spices, essential oils, and heritage teas for international connoisseurs, gourmet kitchens, and wholesale partners.</p>
+                    <span class="etr-about-eyebrow"><i class="fas fa-shopping-bag"></i> Quality Products at Your Doorstep</span>
+                    <h2>From Trusted Sourcing to Your Doorstep</h2>
+                    <p><?php echo htmlspecialchars($storeName); ?> delivers a diverse collection of quality essentials, authentic Ceylon spices, wellness items, and lifestyle goods directly to your doorstep across Sri Lanka.</p>
                 </div>
                 <div class="etr-about-categories">
                     <a href="<?php echo BASE_URL; ?>shop.php?category=ceylon-cinnamon-quills" class="etr-about-category">
                         <div class="etr-about-category-icon"><i class="fas fa-leaf"></i></div>
                         <div class="etr-about-category-body">
                             <h3>Ceylon Cinnamon Quills</h3>
-                            <p>Hand-rolled Alba, C5 Special, and M4 grades directly from our Batapola plantations.</p>
+                            <p>Hand-rolled Alba, C5 Special, and M4 grades directly from our Deniyaya plantations.</p>
                         </div>
                         <div class="etr-about-category-arrow"><i class="fas fa-arrow-right"></i></div>
                     </a>
@@ -1533,8 +1534,8 @@ $businessReg = store_business_reg();
                             <?php if ($ownerCompany !== ''): ?> · <?php echo htmlspecialchars($ownerCompany); ?><?php endif; ?>
                             <?php if ($businessReg !== ''): ?><br>Business Registration: <?php echo htmlspecialchars($businessReg); ?><?php endif; ?>
                         </div>
-                        <p>We want <?php echo htmlspecialchars($storeName); ?> to be celebrated worldwide for uncompromised botanical purity, heritage craftsmanship, and direct-from-plantation trust.</p>
-                        <p>As our global exports grow, we remain deeply committed to certified laboratory standards, fair trade support for Batapola growers, and delivering authentic Pure Ceylon Cinnamon directly to gourmet kitchens, herbalists, and businesses across the globe.</p>
+                        <p>At <?php echo htmlspecialchars($storeName); ?>, our commitment is simple: providing shoppers across Sri Lanka with quality, affordability, and trusted service delivered right to your doorstep.</p>
+                        <p>We work tirelessly to ensure that our customers enjoy smooth ordering, transparent communication, and fast fulfillment. Thank you for choosing <?php echo htmlspecialchars($storeName); ?> as your preferred shopping destination.</p>
                         <div class="etr-about-signature">
                             <div>
                                 <strong><?php echo htmlspecialchars($ownerName); ?></strong>
@@ -1562,7 +1563,7 @@ $businessReg = store_business_reg();
                         <div class="etr-about-contact-icon"><i class="fas fa-map-marker-alt"></i></div>
                         <div class="etr-about-contact-body">
                             <h3>Location</h3>
-                            <p><?php echo htmlspecialchars($address !== '' ? $address : 'No. 197/1, Pollawwa, Batapola, Sri Lanka'); ?></p>
+                            <p><?php echo htmlspecialchars($address !== '' ? $address : 'No:35, Jana udana Gammanaya, Viharahena RD, Deniyaya, Sri Lanka'); ?></p>
                         </div>
                     </div>
                     <div class="etr-about-contact">
@@ -1597,8 +1598,8 @@ $businessReg = store_business_reg();
 
             <section class="etr-about-section">
                 <div class="etr-about-cta">
-                    <h2>Experience True Ceylon Cinnamon at <?php echo htmlspecialchars($storeName); ?></h2>
-                    <p>Order fresh Alba and C5 quills, certified pure powders, and authentic single-origin Sri Lankan spices with express worldwide air delivery.</p>
+                    <h2>Shop Conveniently with <?php echo htmlspecialchars($storeName); ?></h2>
+                    <p>Discover incredible deals, genuine products, and swift delivery right at your doorstep.</p>
                     <div class="etr-about-hero-actions" style="justify-content:center;">
                         <a href="<?php echo BASE_URL; ?>shop.php" class="etr-about-btn primary"><i class="fas fa-store"></i> Visit Shop</a>
                         <a href="<?php echo BASE_URL; ?>contact.php" class="etr-about-btn secondary"><i class="fas fa-comments"></i> Talk to Us</a>

@@ -1,6 +1,6 @@
 <?php
 /**
- * Order Success Page — Cinnamon Lanka
+ * Order Success Page — AnyCart
  * Branded order confirmation with live timeline, invoice download, items breakdown, and tracking.
  */
 require_once __DIR__ . '/config/app.php';
@@ -85,10 +85,10 @@ require_once __DIR__ . '/views/partials/header.php';
 ?>
 
 <style>
-/* ===== CINNAMON LANKA ORDER CONFIRMATION PAGE ===== */
+/* ===== ANYCART ORDER CONFIRMATION PAGE ===== */
 :root {
-    --cl-gold: #B37812;
-    --cl-gold-hover: #96600A;
+    --cl-gold: #F1592A;
+    --cl-gold-hover: #D4471B;
     --cl-gold-light: #FBF4E8;
     --cl-gold-border: #E8D5B8;
     --cl-dark: #1E1510;
@@ -145,7 +145,7 @@ body {
     position: absolute;
     inset: -6px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, rgba(179, 120, 18, 0.05) 70%, transparent 100%);
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, rgba(241, 89, 42, 0.05) 70%, transparent 100%);
     animation: successPulse 2.4s infinite ease-out;
 }
 
@@ -395,14 +395,14 @@ body {
     background: var(--cl-gold);
     border-color: var(--cl-gold);
     color: #ffffff;
-    box-shadow: 0 4px 12px rgba(179, 120, 18, 0.35);
+    box-shadow: 0 4px 12px rgba(241, 89, 42, 0.35);
     animation: activeStepPulse 1.8s infinite;
 }
 
 @keyframes activeStepPulse {
-    0% { box-shadow: 0 0 0 0 rgba(179, 120, 18, 0.4); }
-    70% { box-shadow: 0 0 0 8px rgba(179, 120, 18, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(179, 120, 18, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(241, 89, 42, 0.4); }
+    70% { box-shadow: 0 0 0 8px rgba(241, 89, 42, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(241, 89, 42, 0); }
 }
 
 .timeline-step-title {
@@ -708,13 +708,13 @@ body {
     background: var(--cl-gold);
     color: #ffffff !important;
     border: 1.5px solid var(--cl-gold);
-    box-shadow: 0 4px 14px rgba(179, 120, 18, 0.3);
+    box-shadow: 0 4px 14px rgba(241, 89, 42, 0.3);
 }
 .btn-primary-cl:hover {
     background: var(--cl-gold-hover);
     border-color: var(--cl-gold-hover);
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(179, 120, 18, 0.4);
+    box-shadow: 0 6px 18px rgba(241, 89, 42, 0.4);
 }
 
 .btn-secondary-cl {
@@ -1159,7 +1159,7 @@ body {
             <div class="pillar-item">
                 <i class="fas fa-headset pillar-icon"></i>
                 <h4 class="pillar-title">Customer Assistance</h4>
-                <p class="pillar-desc">Need assistance? Call <a href="tel:+94777776492" style="color:var(--cl-gold); font-weight:600;">+94 77 777 6492</a> or WhatsApp us 24/7.</p>
+                <p class="pillar-desc">Need assistance? Call <a href="tel:0779642146" style="color:var(--cl-gold); font-weight:600;">+94 77 777 6492</a> or WhatsApp us 24/7.</p>
             </div>
         </div>
 
@@ -1180,7 +1180,7 @@ body {
     var ctx = canvas.getContext('2d');
     var pieces = [];
     var numberOfPieces = 50;
-    var colors = ['#B37812', '#10b981', '#EADBCE', '#059669', '#F59E0B', '#1E1510'];
+    var colors = ['#F1592A', '#10b981', '#EADBCE', '#059669', '#F59E0B', '#1E1510'];
 
     function resizeCanvas() {
         canvas.width = window.innerWidth;

@@ -1,6 +1,6 @@
 <?php
 /**
- * Cinnamon Lanka Multi-Vendor Marketplace — Courier DAL
+ * AnyCart Multi-Vendor Marketplace — Courier DAL
  * Manages mandatory courier receipt uploads, shipment verification, and tracking.
  */
 require_once __DIR__ . '/../config/database.php';

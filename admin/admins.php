@@ -287,8 +287,8 @@ $isGlobal2FA = $adminDAL->isGlobal2FAEnabled();
         }
         .admin-tab-btn:hover { color: #0d1137; }
         .admin-tab-btn.active {
-            color: #B37812;
-            border-bottom-color: #B37812;
+            color: #F1592A;
+            border-bottom-color: #F1592A;
         }
 
         /* Stats Cards */
@@ -440,7 +440,7 @@ $isGlobal2FA = $adminDAL->isGlobal2FAEnabled();
         }
         .perm-check-item input[type="checkbox"] {
             margin-top: 2px;
-            accent-color: #B37812;
+            accent-color: #F1592A;
             cursor: pointer;
         }
 
@@ -458,7 +458,7 @@ $isGlobal2FA = $adminDAL->isGlobal2FAEnabled();
             box-sizing: border-box;
         }
         .form-group input:focus, .form-group select:focus {
-            border-color: #B37812;
+            border-color: #F1592A;
         }
 
         @media (max-width: 992px) {
@@ -484,7 +484,7 @@ $isGlobal2FA = $adminDAL->isGlobal2FAEnabled();
         body.dark-theme .admin-users-table tr:hover { background: #252b44 !important; }
         body.dark-theme .stat-mini-info h4 { color: #f8fafc !important; }
         body.dark-theme .admin-tab-btn { color: #94a3b8 !important; }
-        body.dark-theme .admin-tab-btn.active { color: #B37812 !important; border-bottom-color: #B37812 !important; }
+        body.dark-theme .admin-tab-btn.active { color: #F1592A !important; border-bottom-color: #F1592A !important; }
         body.dark-theme .form-group input, body.dark-theme .form-group select { background: #252b44 !important; border-color: #363d5e !important; color: #fff !important; }
         body.dark-theme .perm-check-item { background: #252b44 !important; border-color: #363d5e !important; color: #cbd5e1 !important; }
     </style>
@@ -504,7 +504,7 @@ $isGlobal2FA = $adminDAL->isGlobal2FAEnabled();
                         <p class="page-subtitle">Configure 15.2 Administrators, 15.3 Roles, Permissions Matrix &amp; Two-Factor Authentication</p>
                     </div>
                     <?php if ($activeTab === 'users'): ?>
-                    <button type="button" onclick="openAddAdminModal()" class="btn-primary" style="background:#B37812; color:#fff; border:none; padding:10px 18px; border-radius:10px; font-weight:600; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:8px;">
+                    <button type="button" onclick="openAddAdminModal()" class="btn-primary" style="background:#F1592A; color:#fff; border:none; padding:10px 18px; border-radius:10px; font-weight:600; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:8px;">
                         <i class="fas fa-user-plus"></i> Add Administrator
                     </button>
                     <?php endif; ?>
@@ -728,7 +728,7 @@ $isGlobal2FA = $adminDAL->isGlobal2FAEnabled();
                                 </div>
                             </div>
                             <?php if (!$isSuperAdmin): ?>
-                            <button type="submit" class="btn-primary" style="background:#B37812; color:#fff; border:none; padding:8px 16px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer;">
+                            <button type="submit" class="btn-primary" style="background:#F1592A; color:#fff; border:none; padding:8px 16px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer;">
                                 <i class="fas fa-save"></i> Save Permissions
                             </button>
                             <?php else: ?>
@@ -767,7 +767,7 @@ $isGlobal2FA = $adminDAL->isGlobal2FAEnabled();
                 <?php elseif ($activeTab === 'twofa'): ?>
                 <div class="perms-role-card">
                     <h3 style="font-size:16px; font-weight:700; color:#0d1137; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
-                        <i class="fas fa-shield-alt" style="color:#B37812;"></i> Two-Factor Authentication (2FA) Policy
+                        <i class="fas fa-shield-alt" style="color:#F1592A;"></i> Two-Factor Authentication (2FA) Policy
                     </h3>
                     <p style="font-size:13px; color:#64748b; line-height:1.6; margin-bottom:24px;">
                         Enhance marketplace security by requiring administrators to enter a single-use 6-digit verification code sent to their registered email before gaining dashboard access.
@@ -783,7 +783,7 @@ $isGlobal2FA = $adminDAL->isGlobal2FAEnabled();
                                     name="require_admin_2fa_global" 
                                     value="1" 
                                     <?php echo $isGlobal2FA ? 'checked' : ''; ?>
-                                    style="width:20px; height:20px; accent-color:#B37812;"
+                                    style="width:20px; height:20px; accent-color:#F1592A;"
                                 >
                                 <div>
                                     <div style="font-weight:700; font-size:14px; color:#0d1137;">Enforce Global 2FA for ALL Administrators</div>
@@ -796,11 +796,11 @@ $isGlobal2FA = $adminDAL->isGlobal2FAEnabled();
 
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px;">
                             <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:18px;">
-                                <h4 style="font-size:13px; font-weight:700; color:#0d1137; margin-bottom:6px;"><i class="fas fa-clock" style="color:#B37812;"></i> Code Validity</h4>
+                                <h4 style="font-size:13px; font-weight:700; color:#0d1137; margin-bottom:6px;"><i class="fas fa-clock" style="color:#F1592A;"></i> Code Validity</h4>
                                 <p style="font-size:12px; color:#64748b; margin:0;">Each security code is valid for <strong>10 minutes</strong> with up to 5 verification attempts.</p>
                             </div>
                             <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:18px;">
-                                <h4 style="font-size:13px; font-weight:700; color:#0d1137; margin-bottom:6px;"><i class="fas fa-envelope-open" style="color:#B37812;"></i> Email Dispatch</h4>
+                                <h4 style="font-size:13px; font-weight:700; color:#0d1137; margin-bottom:6px;"><i class="fas fa-envelope-open" style="color:#F1592A;"></i> Email Dispatch</h4>
                                 <?php
                                 if (!function_exists('lumak_get_mail_config')) {
                                     require_once __DIR__ . '/../helpers/email.php';
@@ -810,13 +810,13 @@ $isGlobal2FA = $adminDAL->isGlobal2FAEnabled();
                                 <p style="font-size:12px; color:#64748b; margin:0 0 6px 0;">
                                     Host: <strong><?php echo htmlspecialchars($mailCfg['host'] . ':' . $mailCfg['port']); ?></strong> | From: <strong><?php echo htmlspecialchars($mailCfg['from_email']); ?></strong>
                                 </p>
-                                <a href="site-settings.php#smtp-settings" style="font-size:11.5px; color:#B37812; font-weight:600; text-decoration:none;">
+                                <a href="site-settings.php#smtp-settings" style="font-size:11.5px; color:#F1592A; font-weight:600; text-decoration:none;">
                                     <i class="fas fa-cog"></i> Configure SMTP Settings &rarr;
                                 </a>
                             </div>
                         </div>
 
-                        <button type="submit" class="btn-primary" style="background:#B37812; color:#fff; border:none; padding:12px 24px; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer;">
+                        <button type="submit" class="btn-primary" style="background:#F1592A; color:#fff; border:none; padding:12px 24px; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer;">
                             <i class="fas fa-save"></i> Save 2FA Policy
                         </button>
                     </form>
@@ -825,7 +825,7 @@ $isGlobal2FA = $adminDAL->isGlobal2FAEnabled();
                     <form method="POST" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:20px; margin-top:24px;">
                         <input type="hidden" name="action" value="test_2fa_email">
                         <h4 style="font-size:14px; font-weight:700; color:#0d1137; margin-bottom:4px; display:flex; align-items:center; gap:8px;">
-                            <i class="fas fa-paper-plane" style="color:#B37812;"></i> Test 2FA Email Delivery
+                            <i class="fas fa-paper-plane" style="color:#F1592A;"></i> Test 2FA Email Delivery
                         </h4>
                         <p style="font-size:12px; color:#64748b; margin-bottom:14px;">
                             Verify that 6-digit 2FA verification codes successfully reach your email inbox through your configured SMTP mail server.
@@ -857,7 +857,7 @@ $isGlobal2FA = $adminDAL->isGlobal2FAEnabled();
         <div class="custom-modal-card">
             <div style="display:flex; justify-content:space-between; align-items:center; padding:20px 24px; border-bottom:1px solid #f1f5f9;">
                 <h3 style="font-size:16px; font-weight:700; color:#0d1137; margin:0; display:flex; align-items:center; gap:8px;">
-                    <i class="fas fa-user-plus" style="color:#B37812;"></i> Add New Administrator
+                    <i class="fas fa-user-plus" style="color:#F1592A;"></i> Add New Administrator
                 </h3>
                 <button type="button" onclick="closeModal('addAdminModal')" style="background:none; border:none; font-size:20px; cursor:pointer; color:#94a3b8;">&times;</button>
             </div>
@@ -871,7 +871,7 @@ $isGlobal2FA = $adminDAL->isGlobal2FAEnabled();
 
                 <div class="form-group">
                     <label>Email Address *</label>
-                    <input type="email" name="email" placeholder="admin@cinnamonlanka.com" required>
+                    <input type="email" name="email" placeholder="admin@anycart.lk" required>
                 </div>
 
                 <div class="form-group">
@@ -892,18 +892,18 @@ $isGlobal2FA = $adminDAL->isGlobal2FAEnabled();
 
                 <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px; margin-bottom:18px;">
                     <label style="display:flex; align-items:center; gap:10px; cursor:pointer; margin-bottom:10px;">
-                        <input type="checkbox" name="is_active" value="1" checked style="width:16px; height:16px; accent-color:#B37812;">
+                        <input type="checkbox" name="is_active" value="1" checked style="width:16px; height:16px; accent-color:#F1592A;">
                         <span style="font-size:12.5px; font-weight:600; color:#1e293b;">Account Status: Active</span>
                     </label>
                     <label style="display:flex; align-items:center; gap:10px; cursor:pointer; margin:0;">
-                        <input type="checkbox" name="two_factor_enabled" value="1" style="width:16px; height:16px; accent-color:#B37812;">
+                        <input type="checkbox" name="two_factor_enabled" value="1" style="width:16px; height:16px; accent-color:#F1592A;">
                         <span style="font-size:12.5px; font-weight:600; color:#1e293b;">Enable Two-Factor Authentication (2FA)</span>
                     </label>
                 </div>
 
                 <div style="display:flex; justify-content:flex-end; gap:10px;">
                     <button type="button" onclick="closeModal('addAdminModal')" style="padding:10px 18px; border:1px solid #e2e8f0; background:#fff; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">Cancel</button>
-                    <button type="submit" style="padding:10px 22px; background:#B37812; color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">Create Administrator</button>
+                    <button type="submit" style="padding:10px 22px; background:#F1592A; color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">Create Administrator</button>
                 </div>
             </form>
         </div>
@@ -914,7 +914,7 @@ $isGlobal2FA = $adminDAL->isGlobal2FAEnabled();
         <div class="custom-modal-card">
             <div style="display:flex; justify-content:space-between; align-items:center; padding:20px 24px; border-bottom:1px solid #f1f5f9;">
                 <h3 style="font-size:16px; font-weight:700; color:#0d1137; margin:0; display:flex; align-items:center; gap:8px;">
-                    <i class="fas fa-user-edit" style="color:#B37812;"></i> Edit Administrator
+                    <i class="fas fa-user-edit" style="color:#F1592A;"></i> Edit Administrator
                 </h3>
                 <button type="button" onclick="closeModal('editAdminModal')" style="background:none; border:none; font-size:20px; cursor:pointer; color:#94a3b8;">&times;</button>
             </div>
@@ -945,18 +945,18 @@ $isGlobal2FA = $adminDAL->isGlobal2FAEnabled();
 
                 <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px; margin-bottom:18px;">
                     <label style="display:flex; align-items:center; gap:10px; cursor:pointer; margin-bottom:10px;">
-                        <input type="checkbox" name="is_active" id="editAdminActive" value="1" style="width:16px; height:16px; accent-color:#B37812;">
+                        <input type="checkbox" name="is_active" id="editAdminActive" value="1" style="width:16px; height:16px; accent-color:#F1592A;">
                         <span style="font-size:12.5px; font-weight:600; color:#1e293b;">Account Status: Active</span>
                     </label>
                     <label style="display:flex; align-items:center; gap:10px; cursor:pointer; margin:0;">
-                        <input type="checkbox" name="two_factor_enabled" id="editAdmin2FA" value="1" style="width:16px; height:16px; accent-color:#B37812;">
+                        <input type="checkbox" name="two_factor_enabled" id="editAdmin2FA" value="1" style="width:16px; height:16px; accent-color:#F1592A;">
                         <span style="font-size:12.5px; font-weight:600; color:#1e293b;">Enable Two-Factor Authentication (2FA)</span>
                     </label>
                 </div>
 
                 <div style="display:flex; justify-content:flex-end; gap:10px;">
                     <button type="button" onclick="closeModal('editAdminModal')" style="padding:10px 18px; border:1px solid #e2e8f0; background:#fff; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">Cancel</button>
-                    <button type="submit" style="padding:10px 22px; background:#B37812; color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">Save Changes</button>
+                    <button type="submit" style="padding:10px 22px; background:#F1592A; color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">Save Changes</button>
                 </div>
             </form>
         </div>
@@ -967,7 +967,7 @@ $isGlobal2FA = $adminDAL->isGlobal2FAEnabled();
         <div class="custom-modal-card" style="max-width:440px;">
             <div style="display:flex; justify-content:space-between; align-items:center; padding:20px 24px; border-bottom:1px solid #f1f5f9;">
                 <h3 style="font-size:16px; font-weight:700; color:#0d1137; margin:0; display:flex; align-items:center; gap:8px;">
-                    <i class="fas fa-key" style="color:#B37812;"></i> Reset Password
+                    <i class="fas fa-key" style="color:#F1592A;"></i> Reset Password
                 </h3>
                 <button type="button" onclick="closeModal('resetPasswordModal')" style="background:none; border:none; font-size:20px; cursor:pointer; color:#94a3b8;">&times;</button>
             </div>
@@ -986,7 +986,7 @@ $isGlobal2FA = $adminDAL->isGlobal2FAEnabled();
 
                 <div style="display:flex; justify-content:flex-end; gap:10px;">
                     <button type="button" onclick="closeModal('resetPasswordModal')" style="padding:10px 18px; border:1px solid #e2e8f0; background:#fff; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">Cancel</button>
-                    <button type="submit" style="padding:10px 22px; background:#B37812; color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">Update Password</button>
+                    <button type="submit" style="padding:10px 22px; background:#F1592A; color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">Update Password</button>
                 </div>
             </form>
         </div>

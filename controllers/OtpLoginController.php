@@ -131,6 +131,6 @@ try {
 
     ezymart_otp_json(['success' => false, 'message' => 'Invalid action.'], 400);
 } catch (Throwable $e) {
-    error_log('Cinnamon Lanka OTP login error: ' . $e->getMessage());
+    error_log('AnyCart OTP login error: ' . $e->getMessage());
     ezymart_otp_json(['success' => false, 'message' => 'Something went wrong. Please try again.'], 500);
 }

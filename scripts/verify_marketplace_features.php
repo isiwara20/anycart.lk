@@ -26,17 +26,17 @@ function assertTest($name, $condition, &$results) {
     }
 }
 
-echo "=== CINNAMON LANKA MARKETPLACE VERIFICATION ===\n\n";
+echo "=== ANYCART MARKETPLACE VERIFICATION ===\n\n";
 
 $db = new Database();
 $conn = $db->getConnection();
-assertTest("Database Connection to cinnamon_db", $conn !== null, $results);
+assertTest("Database Connection to anycart_db", $conn !== null, $results);
 
 // TEST 1: Supplier DAL & Verification Status
 $supplierDAL = new SupplierDAL();
 $supplier = $supplierDAL->getByCode('SL-SUP-1001');
 assertTest("Supplier retrieval by code SL-SUP-1001", $supplier !== null && $supplier['status'] === 'verified', $results);
-$supByEmail = $supplierDAL->getByEmail('supplier@cinnamonlanka.com');
+$supByEmail = $supplierDAL->getByEmail('supplier@anycart.lk');
 assertTest("Supplier authentication verify password Admin@123", $supByEmail !== null && password_verify('Admin@123', $supByEmail['password']), $results);
 
 // TEST 2: Product DAL & Export Attributes
@@ -116,7 +116,7 @@ $rfqId = $rfqDAL->create([
     'email'              => 'buyer@hamburg-spices.de',
     'phone'              => '+49 40 123456',
     'country'            => 'Germany',
-    'product_interest'   => 'Ceylon Alba Cinnamon Sticks',
+    'product_interest'   => 'AnyCart Wholesale Order',
     'estimated_quantity' => '500',
     'unit'               => 'kg',
     'target_price'       => 28.00,

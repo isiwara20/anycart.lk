@@ -1,6 +1,6 @@
 <?php
 /**
- * Shared Cinnamon Lanka policy page layout (hero + content shell).
+ * Shared AnyCart policy page layout (hero + content shell).
  *
  * Expected variables before include:
  * - $policyPageTitle (string)
@@ -11,7 +11,7 @@
  * - $policyIcon (string, optional, Font Awesome class without fa- prefix)
  */
 if (!isset($policyPageTitle)) {
-    $policyPageTitle = 'Policy - Cinnamon Lanka';
+    $policyPageTitle = 'Policy - AnyCart';
 }
 $pageTitle = $policyPageTitle;
 require_once __DIR__ . '/header.php';
@@ -63,7 +63,7 @@ if (!empty($policyCustomBanner) && is_file($policyBannerRoot . '/' . $policyCust
 }
 .etr-policy-hero-overlay {
     background:
-        linear-gradient(120deg, rgba(30, 21, 16, 0.88) 0%, rgba(56, 32, 16, 0.76) 45%, rgba(179, 120, 18, 0.55) 100%),
+        linear-gradient(120deg, rgba(30, 21, 16, 0.88) 0%, rgba(56, 32, 16, 0.76) 45%, rgba(241, 89, 42, 0.55) 100%),
         linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.55) 100%);
 }
 .etr-policy-hero .container {
@@ -111,13 +111,13 @@ if (!empty($policyCustomBanner) && is_file($policyBannerRoot . '/' . $policyCust
     background: #fff;
     border: 1px solid #FFE7D9;
     border-radius: 24px;
-    box-shadow: 0 18px 40px rgba(179, 120, 18, 0.08);
+    box-shadow: 0 18px 40px rgba(241, 89, 42, 0.08);
     overflow: hidden;
 }
 .etr-policy-meta {
     padding: 18px 28px;
     border-bottom: 1px solid #FFF1E9;
-    background: #FDFBF8;
+    background: #FFFCFA;
     font-size: 12px;
     font-weight: 600;
     color: #888;
@@ -144,7 +144,7 @@ if (!empty($policyCustomBanner) && is_file($policyBannerRoot . '/' . $policyCust
 }
 .etr-policy-content h3 {
     font-size: 15px;
-    color: #B37812;
+    color: #F1592A;
     font-weight: 700;
     margin: 20px 0 10px;
 }
@@ -161,7 +161,7 @@ if (!empty($policyCustomBanner) && is_file($policyBannerRoot . '/' . $policyCust
     margin-bottom: 8px;
 }
 .etr-policy-content a {
-    color: #B37812;
+    color: #F1592A;
     font-weight: 600;
     text-decoration: none;
 }
@@ -195,7 +195,7 @@ if (!empty($policyCustomBanner) && is_file($policyBannerRoot . '/' . $policyCust
 }
 .etr-policy-faq-item summary::after {
     content: '+';
-    color: #B37812;
+    color: #F1592A;
     font-size: 18px;
     font-weight: 700;
     flex-shrink: 0;
@@ -224,15 +224,15 @@ if (!empty($policyCustomBanner) && is_file($policyBannerRoot . '/' . $policyCust
     border-radius: 999px;
     border: 1px solid #EFE0CA;
     background: #FFF7F2;
-    color: #B37812;
+    color: #F1592A;
     font-size: 12px;
     font-weight: 700;
     text-decoration: none;
     transition: background 0.2s ease, border-color 0.2s ease;
 }
 .etr-policy-link:hover {
-    background: #B37812;
-    border-color: #B37812;
+    background: #F1592A;
+    border-color: #F1592A;
     color: #fff;
 }
 .etr-policy-cta {
@@ -243,7 +243,7 @@ if (!empty($policyCustomBanner) && is_file($policyBannerRoot . '/' . $policyCust
     padding: 30px 24px;
     text-align: center;
     color: #1E1510;
-    box-shadow: 0 10px 30px rgba(179, 120, 18, 0.08);
+    box-shadow: 0 10px 30px rgba(241, 89, 42, 0.08);
     position: relative;
     overflow: hidden;
 }
@@ -254,7 +254,7 @@ if (!empty($policyCustomBanner) && is_file($policyBannerRoot . '/' . $policyCust
     left: 0;
     right: 0;
     height: 4px;
-    background: #B37812;
+    background: #F1592A;
 }
 .etr-policy-cta h3 {
     margin: 0 0 8px;
@@ -275,13 +275,13 @@ if (!empty($policyCustomBanner) && is_file($policyBannerRoot . '/' . $policyCust
     gap: 8px;
     padding: 11px 22px;
     border-radius: 12px;
-    background: #B37812;
-    border: 1px solid #B37812;
+    background: #F1592A;
+    border: 1px solid #F1592A;
     color: #ffffff;
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
-    box-shadow: 0 4px 14px rgba(179, 120, 18, 0.25);
+    box-shadow: 0 4px 14px rgba(241, 89, 42, 0.25);
     transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
 }
 .etr-policy-cta a:hover {
@@ -289,7 +289,7 @@ if (!empty($policyCustomBanner) && is_file($policyBannerRoot . '/' . $policyCust
     border-color: #8C5B09;
     color: #ffffff;
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(179, 120, 18, 0.35);
+    box-shadow: 0 6px 18px rgba(241, 89, 42, 0.35);
     text-decoration: none;
 }
 .etr-policy-contact-box {

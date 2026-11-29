@@ -15,7 +15,7 @@ if (function_exists('is_feature_supplier_portal_enabled') && !is_feature_supplie
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Supplier Portal Offline - Cinnamon Lanka</title>
+        <title>Supplier Portal Offline - AnyCart</title>
         <link rel="icon" type="image/png" sizes="64x64" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -70,7 +70,7 @@ if (function_exists('is_feature_supplier_portal_enabled') && !is_feature_supplie
                 align-items: center;
                 gap: 8px;
                 padding: 12px 28px;
-                background: #B37812;
+                background: #F1592A;
                 color: #fff;
                 border-radius: 10px;
                 font-size: 14px;
@@ -79,7 +79,7 @@ if (function_exists('is_feature_supplier_portal_enabled') && !is_feature_supplie
                 transition: 0.2s;
             }
             .btn-home:hover {
-                background: #96600A;
+                background: #D4471B;
             }
         </style>
     </head>
@@ -130,7 +130,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Supplier Login - Cinnamon Lanka Export Marketplace</title>
+    <title>Supplier Login - AnyCart Export Marketplace</title>
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="64x64" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
     <link rel="shortcut icon" href="<?php echo BASE_URL; ?>assets/images/favicon.png" type="image/png">
@@ -140,12 +140,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --cl-gold: #B37812;
-            --cl-gold-hover: #96600A;
+            --cl-gold: #F1592A;
+            --cl-gold-hover: #D4471B;
             --cl-dark: #1E1510;
         }
         body {
-            background: linear-gradient(135deg, #1E1510 0%, #2D1E16 50%, #992E00 100%);
+            background: linear-gradient(135deg, #1E1510 0%, #2D1E16 50%, #B8380F 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -218,7 +218,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .form-input:focus {
             outline: none;
             border-color: var(--cl-gold);
-            box-shadow: 0 0 0 3px rgba(179,120,18,0.15);
+            box-shadow: 0 0 0 3px rgba(241,89,42,0.15);
         }
         .form-input.is-invalid {
             border-color: #dc2626 !important;
@@ -365,7 +365,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             color: #ffffff;
             position: relative;
         }
-        .cl-status-banner.pending { background: linear-gradient(135deg, #1E1510 0%, #2A1D16 50%, #992E00 100%); }
+        .cl-status-banner.pending { background: linear-gradient(135deg, #1E1510 0%, #2A1D16 50%, #B8380F 100%); }
         .cl-status-banner.review { background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #1d4ed8 100%); }
         .cl-status-banner.rejected { background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 50%, #b91c1c 100%); }
         .cl-status-banner.suspended { background: linear-gradient(135deg, #18181b 0%, #27272a 50%, #3f3f46 100%); }
@@ -619,7 +619,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $bannerTheme = 'suspended';
         $iconName = 'fa-ban';
         $statusTitle = 'Account Suspended';
-        $statusDesc = 'Your supplier account is temporarily suspended. Please reach out to Cinnamon Lanka support.';
+        $statusDesc = 'Your supplier account is temporarily suspended. Please reach out to AnyCart support.';
         $badgeClass = 'badge-suspended';
         $badgeLabel = 'Suspended';
     }
@@ -630,7 +630,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="cl-status-banner <?php echo $bannerTheme; ?>">
                 <button type="button" class="cl-modal-close-btn" onclick="closeStatusOverlay()" title="Close">&times;</button>
                 <div class="cl-modal-logo-wrap">
-                    <img src="<?php echo BASE_URL; ?>assets/images/logobottom.png" alt="Cinnamon Lanka" class="cl-modal-white-logo">
+                    <img src="<?php echo BASE_URL; ?>assets/images/logobottom.png" alt="AnyCart" class="cl-modal-white-logo">
                 </div>
                 <div class="cl-status-icon-circle <?php echo $bannerTheme; ?>">
                     <i class="fas <?php echo $iconName; ?>"></i>
@@ -720,7 +720,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <button type="button" class="cl-btn-secondary" onclick="closeStatusOverlay()">
                         <i class="fas fa-arrow-left"></i> Close &amp; Sign In Another Account
                     </button>
-                    <a href="mailto:support@cinnamonlanka.com?subject=Supplier%20Application%20Inquiry%20<?php echo urlencode($sCode); ?>" class="cl-btn-primary">
+                    <a href="mailto:support@anycart.lk?subject=Supplier%20Application%20Inquiry%20<?php echo urlencode($sCode); ?>" class="cl-btn-primary">
                         <i class="fas fa-envelope"></i> Contact Export Desk
                     </a>
                 </div>
@@ -743,7 +743,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="login-card">
         <div class="login-header">
             <a href="<?php echo BASE_URL; ?>">
-                <img src="<?php echo BASE_URL; ?>assets/images/logo.png" alt="Cinnamon Lanka">
+                <img src="<?php echo BASE_URL; ?>assets/images/logo.png" alt="AnyCart">
             </a>
             <h2>Supplier Portal Login</h2>
             <p>Access your products, orders & export payouts</p>
@@ -774,7 +774,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <form method="POST" action="<?php echo BASE_URL; ?>supplier/login.php">
             <div class="form-group">
                 <label class="form-label">Email Address or Supplier Code</label>
-                <input type="text" name="email" class="form-input <?php echo $hasError ? 'is-invalid' : ''; ?>" placeholder="e.g. supplier@cinnamonlanka.com or SL-SUP-1001" value="<?php echo htmlspecialchars($savedLoginEmail ?: ($_GET['email'] ?? ($statusModal['email'] ?? ''))); ?>" required autofocus>
+                <input type="text" name="email" class="form-input <?php echo $hasError ? 'is-invalid' : ''; ?>" placeholder="e.g. supplier@anycart.lk or SL-SUP-1001" value="<?php echo htmlspecialchars($savedLoginEmail ?: ($_GET['email'] ?? ($statusModal['email'] ?? ''))); ?>" required autofocus>
             </div>
 
             <div class="form-group" style="margin-bottom: 12px;">
@@ -806,7 +806,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <div style="margin-top:16px; text-align:center; font-size:12px;">
             <a href="<?php echo BASE_URL; ?>" style="color:#94a3b8; text-decoration:none;">
-                <i class="fas fa-arrow-left"></i> Back to Cinnamon Lanka Marketplace
+                <i class="fas fa-arrow-left"></i> Back to AnyCart Marketplace
             </a>
         </div>
     </div>

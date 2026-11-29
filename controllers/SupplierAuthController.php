@@ -1,6 +1,6 @@
 <?php
 /**
- * Cinnamon Lanka Multi-Vendor Marketplace — Supplier Auth Controller
+ * AnyCart Multi-Vendor Marketplace — Supplier Auth Controller
  */
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../dal/SupplierDAL.php';
@@ -362,7 +362,7 @@ class SupplierAuthController
                 'suspended' => 'Account Suspended',
                 default => 'Pending Admin Review',
             };
-            $_SESSION['fp_error'] = "Password reset is restricted to verified suppliers approved by Admin. Your application status is currently: {$statusLabel}. Unapproved accounts cannot reset passwords. You can sign in with your registration credentials on the Supplier Login page to view your live verification status, or contact Cinnamon Lanka support.";
+            $_SESSION['fp_error'] = "Password reset is restricted to verified suppliers approved by Admin. Your application status is currently: {$statusLabel}. Unapproved accounts cannot reset passwords. You can sign in with your registration credentials on the Supplier Login page to view your live verification status, or contact AnyCart support.";
             $_SESSION['fp_email'] = $emailOrCode;
             header('Location: ' . BASE_URL . 'supplier/forgot-password.php');
             exit;
@@ -382,7 +382,7 @@ class SupplierAuthController
         $resetDAL->createToken($email, $token, $expiresAt);
 
         $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-        $host = $_SERVER['HTTP_HOST'] ?? 'cinnamonlanka.com';
+        $host = $_SERVER['HTTP_HOST'] ?? 'anycart.lk';
         $resetLink = $protocol . '://' . $host . rtrim(BASE_URL, '/') . '/supplier/reset-password.php?token=' . $token;
 
         $emailCopy = $email;

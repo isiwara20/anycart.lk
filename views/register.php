@@ -1,5 +1,5 @@
 <?php
-$pageTitle = "Register - Cinnamon Lanka";
+$pageTitle = "Register - AnyCart";
 require_once __DIR__ . '/../config/app.php';
 $pagePreloadImages = [asset_image_url('assets/images/login-couple2.png')];
 require_once __DIR__ . '/partials/header.php';
@@ -20,7 +20,7 @@ unset($_SESSION['register_error'], $_SESSION['register_success'], $_SESSION['reg
             <!-- Left: Register Form -->
             <div class="login-form-container">
                 <h1>Create Your Account</h1>
-                <p class="login-subtitle">Join Cinnamon Lanka and start your success journey</p>
+                <p class="login-subtitle">Join AnyCart and start your success journey</p>
 
                 <!-- SUCCESS OVERLAY (WITH AUTO-REDIRECT TO LOGIN) -->
                 <?php if ($registerSuccess): ?>
@@ -137,9 +137,15 @@ unset($_SESSION['register_error'], $_SESSION['register_success'], $_SESSION['reg
                     </button>
                 </form>
 
+                <?php
+                $showGoogle = function_exists('is_google_login_enabled') ? is_google_login_enabled() : (function_exists('store_setting') && store_setting('google_login_enabled', '0') === '1');
+                $showFacebook = function_exists('is_facebook_login_enabled') ? is_facebook_login_enabled() : (function_exists('store_setting') && store_setting('facebook_login_enabled', '0') === '1');
+                ?>
+                <?php if ($showGoogle || $showFacebook): ?>
                 <div class="login-social-block" style="margin-top:20px;">
                     <div class="login-divider"><span>Or register with</span></div>
-                    <div class="login-social-buttons">
+                    <div class="login-social-buttons" style="<?php echo (!$showGoogle || !$showFacebook) ? 'grid-template-columns: 1fr;' : ''; ?>">
+                        <?php if ($showGoogle): ?>
                         <a href="<?php echo BASE_URL; ?>controllers/OAuthController.php?provider=google" class="login-social-btn login-social-btn--google" data-turbo="false" title="Sign up with Google">
                             <svg class="login-social-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
                                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -149,14 +155,18 @@ unset($_SESSION['register_error'], $_SESSION['register_success'], $_SESSION['reg
                             </svg>
                             <span>Google</span>
                         </a>
+                        <?php endif; ?>
+                        <?php if ($showFacebook): ?>
                         <a href="<?php echo BASE_URL; ?>controllers/OAuthController.php?provider=facebook" class="login-social-btn login-social-btn--facebook" data-turbo="false" title="Sign up with Facebook">
                             <svg class="login-social-svg" width="20" height="20" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
                                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                             </svg>
                             <span>Facebook</span>
                         </a>
+                        <?php endif; ?>
                     </div>
                 </div>
+                <?php endif; ?>
 
                 <p class="register-link">
                     Already have an account? <a href="<?php echo BASE_URL; ?>login.php">Login Now</a>
@@ -272,7 +282,7 @@ unset($_SESSION['register_error'], $_SESSION['register_success'], $_SESSION['reg
     margin-bottom: 8px;
 }
 .cl-auth-countdown-text strong {
-    color: var(--cl-gold, #B37812);
+    color: var(--cl-gold, #F1592A);
     font-size: 15px;
     font-weight: 700;
 }
@@ -286,7 +296,7 @@ unset($_SESSION['register_error'], $_SESSION['register_success'], $_SESSION['reg
 .cl-auth-progress-fill {
     height: 100%;
     width: 100%;
-    background: linear-gradient(90deg, var(--cl-gold, #B37812), #10b981);
+    background: linear-gradient(90deg, var(--cl-gold, #F1592A), #10b981);
     transform-origin: left;
     transition: transform 3000ms linear;
     transform: scaleX(1);
@@ -313,14 +323,14 @@ unset($_SESSION['register_error'], $_SESSION['register_success'], $_SESSION['reg
     box-sizing: border-box;
 }
 .cl-auth-btn-gold {
-    background: var(--cl-gold, #B37812);
+    background: var(--cl-gold, #F1592A);
     color: #ffffff !important;
-    box-shadow: 0 4px 14px rgba(179, 120, 18, 0.3);
+    box-shadow: 0 4px 14px rgba(241, 89, 42, 0.3);
 }
 .cl-auth-btn-gold:hover {
-    background: #96600A;
+    background: #D4471B;
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(179, 120, 18, 0.45);
+    box-shadow: 0 6px 18px rgba(241, 89, 42, 0.45);
 }
 .cl-auth-btn-danger {
     background: #ef4444;

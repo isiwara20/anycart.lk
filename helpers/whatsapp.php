@@ -36,7 +36,7 @@ function ezymart_whatsapp_order_message(
     float $total
 ): string {
     $lines = [
-        '*New Order from Cinnamon Lanka*',
+        '*New Order from AnyCart*',
         '',
         '*Order #:* ' . $orderNumber,
         '*Customer:* ' . $fullName,

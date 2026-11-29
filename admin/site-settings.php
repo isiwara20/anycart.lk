@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'send_
     $subject = 'SMTP Email Verification - ' . lumak_email_brand_name();
     $body = '<div style="font-family:sans-serif; padding:20px; background:#f8fafc; border-radius:10px; border:1px solid #e2e8f0;">'
           . '<h2 style="color:#0d1137; margin-top:0;">SMTP Configuration Confirmed</h2>'
-          . '<p style="color:#334155; font-size:14px; line-height:1.6;">This test email confirms that your outgoing SMTP server credentials are valid and working properly for Cinnamon Lanka Administrator 2FA and customer notifications.</p>'
+          . '<p style="color:#334155; font-size:14px; line-height:1.6;">This test email confirms that your outgoing SMTP server credentials are valid and working properly for AnyCart Administrator 2FA and customer notifications.</p>'
           . '<p style="font-size:12px; color:#64748b; margin-bottom:0;">Dispatched on ' . date('Y-m-d H:i:s') . ' via PHPMailer.</p>'
           . '</div>';
     $ok = lumak_send_html_mail($testTo, 'Administrator', $subject, $body);
@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['smtp_encryption'])) $settingsDAL->set('smtp_encryption', trim($_POST['smtp_encryption']));
     if (isset($_POST['smtp_from_email'])) $settingsDAL->set('smtp_from_email', trim($_POST['smtp_from_email']));
     if (isset($_POST['smtp_from_name'])) $settingsDAL->set('smtp_from_name', trim($_POST['smtp_from_name']));
-    $settingsDAL->set('store_name', trim($_POST['store_name'] ?? 'Cinnamon Lanka'));
+    $settingsDAL->set('store_name', trim($_POST['store_name'] ?? 'AnyCart'));
     $settingsDAL->set('store_tagline', trim($_POST['store_tagline'] ?? ''));
     $settingsDAL->set('store_phone', trim($_POST['store_phone'] ?? ''));
     $settingsDAL->set('store_phone_2', trim($_POST['store_phone_2'] ?? ''));
@@ -228,8 +228,8 @@ $smsAdminNewOrder = ($settings['sms_admin_new_order_enabled'] ?? '1') === '1';
 $smsAdminLowStock = ($settings['sms_admin_low_stock_enabled'] ?? '1') === '1';
 $gaEnabled = ($settings['google_analytics_enabled'] ?? '0') === '1';
 $gaMeasurementId = $settings['google_analytics_id'] ?? '';
-$adminButtonColor = $settings['admin_button_color'] ?? '#B37812';
-$adminSidebarColor = $settings['admin_sidebar_color'] ?? 'linear-gradient(180deg, #992E00 0%, #B37812 100%)';
+$adminButtonColor = $settings['admin_button_color'] ?? '#F1592A';
+$adminSidebarColor = $settings['admin_sidebar_color'] ?? 'linear-gradient(180deg, #B8380F 0%, #F1592A 100%)';
 $seasonalTheme = $settings['seasonal_animation_theme'] ?? 'none';
 $seasonalIntensity = $settings['seasonal_animation_intensity'] ?? 'medium';
 $smtpHost = $settings['smtp_host'] ?? (defined('MAIL_HOST') ? MAIL_HOST : 'localhost');
@@ -237,8 +237,8 @@ $smtpPort = $settings['smtp_port'] ?? (defined('MAIL_PORT') ? (string)MAIL_PORT 
 $smtpUsername = $settings['smtp_username'] ?? (defined('MAIL_USERNAME') ? MAIL_USERNAME : '');
 $smtpPassword = $settings['smtp_password'] ?? (defined('MAIL_PASSWORD') ? MAIL_PASSWORD : '');
 $smtpEncryption = $settings['smtp_encryption'] ?? (defined('MAIL_ENCRYPTION') ? MAIL_ENCRYPTION : '');
-$smtpFromEmail = $settings['smtp_from_email'] ?? (defined('MAIL_FROM_EMAIL') ? MAIL_FROM_EMAIL : 'info@cinnamonlanka.com');
-$smtpFromName = $settings['smtp_from_name'] ?? (defined('MAIL_FROM_NAME') ? MAIL_FROM_NAME : 'Cinnamon Lanka');
+$smtpFromEmail = $settings['smtp_from_email'] ?? (defined('MAIL_FROM_EMAIL') ? MAIL_FROM_EMAIL : 'info@anycart.lk');
+$smtpFromName = $settings['smtp_from_name'] ?? (defined('MAIL_FROM_NAME') ? MAIL_FROM_NAME : 'AnyCart');
 $inputStyle = "width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; outline:none;";
 
 $featureRfqEnabled = ($settings['feature_rfq_enabled'] ?? '1') === '1';
@@ -386,7 +386,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                     <!-- Store Info -->
                     <div class="content-card" style="background:#fff; border:1px solid #eee; border-radius:14px; padding:28px; margin-bottom:20px;">
                         <h3 style="font-size:15px; font-weight:700; color:#0d1137; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid #f0f0f0; display:flex; align-items:center; gap:8px;">
-                            <i class="fas fa-store" style="color:#B37812;"></i> Store Information
+                            <i class="fas fa-store" style="color:#F1592A;"></i> Store Information
                         </h3>
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
                             <div class="form-group" style="margin-bottom:16px;">
@@ -407,7 +407,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                             </div>
                             <div class="form-group" style="margin-bottom:16px;">
                                 <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Store Email</label>
-                                <input type="email" name="store_email" value="<?php echo htmlspecialchars($storeEmail); ?>" placeholder="info@cinnamonlanka.com" style="width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; outline:none;">
+                                <input type="email" name="store_email" value="<?php echo htmlspecialchars($storeEmail); ?>" placeholder="info@anycart.lk" style="width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; outline:none;">
                             </div>
                             <div class="form-group" style="margin-bottom:16px;">
                                 <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">WhatsApp Number</label>
@@ -421,7 +421,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                         </div>
                         <div class="form-group" style="margin-bottom:16px;">
                             <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Public Site URL</label>
-                            <input type="url" name="public_site_url" value="<?php echo htmlspecialchars($publicSiteUrl); ?>" placeholder="https://cinnamonlanka.com" style="width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; outline:none;">
+                            <input type="url" name="public_site_url" value="<?php echo htmlspecialchars($publicSiteUrl); ?>" placeholder="https://anycart.lk" style="width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; outline:none;">
                             <p style="font-size:11px; color:#6b7099; margin-top:4px;">Used in SMS and email links (leave empty to auto-detect)</p>
                         </div>
                     </div>
@@ -429,7 +429,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                     <!-- Social Media Links -->
                     <div class="content-card" style="background:#fff; border:1px solid #eee; border-radius:14px; padding:28px; margin-bottom:20px;">
                         <h3 style="font-size:15px; font-weight:700; color:#0d1137; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid #f0f0f0; display:flex; align-items:center; gap:8px;">
-                            <i class="fas fa-share-alt" style="color:#B37812;"></i> Social Media Links
+                            <i class="fas fa-share-alt" style="color:#F1592A;"></i> Social Media Links
                         </h3>
                         <p style="font-size:12px; color:#6b7099; margin-bottom:16px; line-height:1.6;">
                             Add your profile URLs below. Only filled links appear in the <strong>footer</strong> and <strong>Contact Us</strong> page.
@@ -466,7 +466,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                     <div class="content-card" style="background:#fff; border:1px solid #eee; border-radius:14px; padding:28px; margin-bottom:20px; box-shadow:0 2px 12px rgba(0,0,0,0.03);">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid #f0f0f0; flex-wrap:wrap; gap:10px;">
                             <h3 style="font-size:15px; font-weight:700; color:#0d1137; margin:0; display:flex; align-items:center; gap:8px;">
-                                <i class="fas fa-shield-alt" style="color:#B37812;"></i> Social Login Configuration (Google &amp; Facebook)
+                                <i class="fas fa-shield-alt" style="color:#F1592A;"></i> Social Login Configuration (Google &amp; Facebook)
                             </h3>
                             <div style="display:flex; gap:8px;">
                                 <span style="font-size:11px; padding:3px 10px; border-radius:20px; font-weight:600; background:<?php echo ($googleLoginEnabled && !empty($googleClientId)) ? '#ecfdf5' : '#f1f5f9'; ?>; color:<?php echo ($googleLoginEnabled && !empty($googleClientId)) ? '#15803d' : '#64748b'; ?>;">
@@ -477,7 +477,6 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                                 </span>
                             </div>
                         </div>
-                    </div>
 
                         <p style="font-size:12px; color:#6b7099; margin-bottom:20px; line-height:1.6;">
                             Allow customers to seamlessly sign in and create an account with one click using their Google or Facebook accounts.
@@ -533,7 +532,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                                 </div>
 
                                 <details style="font-size:11.5px; color:#475569; background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:10px 12px; margin-top:12px;">
-                                    <summary style="font-weight:600; cursor:pointer; color:#B37812;"><i class="fas fa-info-circle"></i> Setup Instructions for Google</summary>
+                                    <summary style="font-weight:600; cursor:pointer; color:#F1592A;"><i class="fas fa-info-circle"></i> Setup Instructions for Google</summary>
                                     <ol style="margin:8px 0 0 18px; padding:0; line-height:1.6;">
                                         <li>Go to <a href="https://console.cloud.google.com/" target="_blank" style="color:#2563eb;">Google Cloud Console</a>.</li>
                                         <li>Create a project &rarr; <strong>APIs &amp; Services</strong> &rarr; <strong>Credentials</strong>.</li>
@@ -592,7 +591,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                                 </div>
 
                                 <details style="font-size:11.5px; color:#475569; background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:10px 12px; margin-top:12px;">
-                                    <summary style="font-weight:600; cursor:pointer; color:#B37812;"><i class="fas fa-info-circle"></i> Setup Instructions for Facebook</summary>
+                                    <summary style="font-weight:600; cursor:pointer; color:#F1592A;"><i class="fas fa-info-circle"></i> Setup Instructions for Facebook</summary>
                                     <ol style="margin:8px 0 0 18px; padding:0; line-height:1.6;">
                                         <li>Go to <a href="https://developers.facebook.com/" target="_blank" style="color:#2563eb;">Meta for Developers</a>.</li>
                                         <li>Create or select your App &rarr; Add product <strong>Facebook Login</strong>.</li>
@@ -609,7 +608,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                     <!-- Marketplace Commission & Fee Management (SRS 9.1 & 10.2) -->
                     <div class="content-card" style="background:#fff; border:1px solid #eee; border-radius:14px; padding:28px; margin-bottom:20px;">
                         <h3 style="font-size:15px; font-weight:700; color:#0d1137; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid #f0f0f0; display:flex; align-items:center; gap:8px;">
-                            <i class="fas fa-percentage" style="color:#B37812;"></i> Marketplace Commission &amp; Settlement Fees (SRS 9.1 &amp; 10.2)
+                            <i class="fas fa-percentage" style="color:#F1592A;"></i> Marketplace Commission &amp; Settlement Fees (SRS 9.1 &amp; 10.2)
                         </h3>
                         <p style="font-size:12px; color:#6b7099; margin-bottom:18px; line-height:1.6;">
                             Configure the default marketplace platform commission and payment processing fees deducted from multi-vendor order line items.
@@ -642,7 +641,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                     <!-- Store Location & Google Map -->
                     <div class="content-card" style="background:#fff; border:1px solid #eee; border-radius:14px; padding:28px; margin-bottom:20px;">
                         <h3 style="font-size:15px; font-weight:700; color:#0d1137; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid #f0f0f0; display:flex; align-items:center; gap:8px;">
-                            <i class="fas fa-map-marked-alt" style="color:#B37812;"></i> Store Location &amp; Google Map
+                            <i class="fas fa-map-marked-alt" style="color:#F1592A;"></i> Store Location &amp; Google Map
                         </h3>
                         <p style="font-size:12px; color:#6b7099; margin-bottom:16px; line-height:1.6;">
                             Used on the <strong>Contact Us</strong> page map and the <strong>footer location popup</strong>.
@@ -677,12 +676,12 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                     <!-- Owner / Leadership -->
                     <div class="content-card" style="background:#fff; border:1px solid #eee; border-radius:14px; padding:28px; margin-bottom:20px;">
                         <h3 style="font-size:15px; font-weight:700; color:#0d1137; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid #f0f0f0; display:flex; align-items:center; gap:8px;">
-                            <i class="fas fa-user-tie" style="color:#B37812;"></i> Owner &amp; Leadership
+                            <i class="fas fa-user-tie" style="color:#F1592A;"></i> Owner &amp; Leadership
                         </h3>
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
                             <div class="form-group" style="margin-bottom:16px;">
                                 <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Company / Legal Name</label>
-                                <input type="text" name="owner_company" value="<?php echo htmlspecialchars($ownerCompany); ?>" placeholder="Cinnamon Lanka (Pvt) Ltd" style="width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; outline:none;">
+                                <input type="text" name="owner_company" value="<?php echo htmlspecialchars($ownerCompany); ?>" placeholder="AnyCart" style="width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; outline:none;">
                             </div>
                             <div class="form-group" style="margin-bottom:16px;">
                                 <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Business Registration No.</label>
@@ -724,7 +723,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                     <!-- Notifications -->
                     <div class="content-card" style="background:#fff; border:1px solid #eee; border-radius:14px; padding:28px; margin-bottom:20px;">
                         <h3 style="font-size:15px; font-weight:700; color:#0d1137; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid #f0f0f0; display:flex; align-items:center; gap:8px;">
-                            <i class="fas fa-bell" style="color:#B37812;"></i> Notification Settings
+                            <i class="fas fa-bell" style="color:#F1592A;"></i> Notification Settings
                         </h3>
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
                             <div class="form-group" style="margin-bottom:16px;">
@@ -749,7 +748,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                     <div class="content-card" id="smtp-settings" style="background:#fff; border:1px solid #eee; border-radius:14px; padding:28px; margin-bottom:20px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid #f0f0f0;">
                             <h3 style="font-size:15px; font-weight:700; color:#0d1137; margin:0; display:flex; align-items:center; gap:8px;">
-                                <i class="fas fa-envelope-open-text" style="color:#B37812;"></i> Outgoing Email (SMTP) & 2FA Dispatch
+                                <i class="fas fa-envelope-open-text" style="color:#F1592A;"></i> Outgoing Email (SMTP) & 2FA Dispatch
                             </h3>
                             <span style="font-size:12px; background:#f1f5f9; color:#475569; padding:4px 10px; border-radius:6px; font-weight:600;">
                                 <i class="fas fa-server"></i> PHPMailer
@@ -762,7 +761,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                         <div style="display:grid; grid-template-columns:2fr 1fr 1fr; gap:16px; margin-bottom:16px;">
                             <div class="form-group" style="margin-bottom:0;">
                                 <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">SMTP Host</label>
-                                <input type="text" name="smtp_host" value="<?php echo htmlspecialchars($smtpHost); ?>" placeholder="e.g. smtp.gmail.com or mail.cinnamonlanka.com" style="<?php echo $inputStyle; ?>">
+                                <input type="text" name="smtp_host" value="<?php echo htmlspecialchars($smtpHost); ?>" placeholder="e.g. smtp.gmail.com or mail.anycart.lk" style="<?php echo $inputStyle; ?>">
                                 <p style="font-size:11px; color:#6b7099; margin-top:4px;">Use 'localhost' for cPanel server or remote host like 'smtp.gmail.com'</p>
                             </div>
                             <div class="form-group" style="margin-bottom:0;">
@@ -783,7 +782,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
                             <div class="form-group" style="margin-bottom:0;">
                                 <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">SMTP Username / Email</label>
-                                <input type="text" name="smtp_username" value="<?php echo htmlspecialchars($smtpUsername); ?>" placeholder="info@cinnamonlanka.com" style="<?php echo $inputStyle; ?>">
+                                <input type="text" name="smtp_username" value="<?php echo htmlspecialchars($smtpUsername); ?>" placeholder="info@anycart.lk" style="<?php echo $inputStyle; ?>">
                             </div>
                             <div class="form-group" style="margin-bottom:0;">
                                 <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">SMTP Password / App Password</label>
@@ -794,11 +793,11 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
                             <div class="form-group" style="margin-bottom:0;">
                                 <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Sender Email (From)</label>
-                                <input type="email" name="smtp_from_email" value="<?php echo htmlspecialchars($smtpFromEmail); ?>" placeholder="info@cinnamonlanka.com" style="<?php echo $inputStyle; ?>">
+                                <input type="email" name="smtp_from_email" value="<?php echo htmlspecialchars($smtpFromEmail); ?>" placeholder="info@anycart.lk" style="<?php echo $inputStyle; ?>">
                             </div>
                             <div class="form-group" style="margin-bottom:0;">
                                 <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Sender Display Name</label>
-                                <input type="text" name="smtp_from_name" value="<?php echo htmlspecialchars($smtpFromName); ?>" placeholder="Cinnamon Lanka Security" style="<?php echo $inputStyle; ?>">
+                                <input type="text" name="smtp_from_name" value="<?php echo htmlspecialchars($smtpFromName); ?>" placeholder="AnyCart Security" style="<?php echo $inputStyle; ?>">
                             </div>
                         </div>
 
@@ -817,7 +816,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                     <!-- SMS (Notify.lk) -->
                     <div class="content-card" style="background:#fff; border:1px solid #eee; border-radius:14px; padding:28px; margin-bottom:20px;">
                         <h3 style="font-size:15px; font-weight:700; color:#0d1137; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid #f0f0f0; display:flex; align-items:center; gap:8px;">
-                            <i class="fas fa-sms" style="color:#B37812;"></i> SMS Notifications (Notify.lk)
+                            <i class="fas fa-sms" style="color:#F1592A;"></i> SMS Notifications (Notify.lk)
                         </h3>
                         <label style="display:flex; align-items:center; gap:10px; margin-bottom:18px; cursor:pointer;">
                             <input type="checkbox" name="sms_enabled" value="1" <?php echo $smsEnabled ? 'checked' : ''; ?> style="width:18px; height:18px;">
@@ -867,14 +866,14 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                         <p style="font-size:11px; color:#6b7099; margin-top:14px;">
                             <i class="fas fa-info-circle"></i> Email notifications above remain unchanged. SMS uses <a href="https://www.notify.lk/" target="_blank" rel="noopener">Notify.lk</a>.
                             API docs: <a href="https://developer.notify.lk/api-endpoints/" target="_blank" rel="noopener">developer.notify.lk</a>.
-                            <a href="<?php echo BASE_URL; ?>admin/sms-campaign.php" style="color:#B37812; font-weight:600;">Send SMS campaign &rarr;</a>
+                            <a href="<?php echo BASE_URL; ?>admin/sms-campaign.php" style="color:#F1592A; font-weight:600;">Send SMS campaign &rarr;</a>
                         </p>
                     </div>
 
                     <!-- Google Analytics -->
                     <div class="content-card" style="background:#fff; border:1px solid #eee; border-radius:14px; padding:28px; margin-bottom:20px;">
                         <h3 style="font-size:15px; font-weight:700; color:#0d1137; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid #f0f0f0; display:flex; align-items:center; gap:8px;">
-                            <i class="fas fa-chart-line" style="color:#B37812;"></i> Google Analytics (GA4)
+                            <i class="fas fa-chart-line" style="color:#F1592A;"></i> Google Analytics (GA4)
                         </h3>
                         <label style="display:flex; align-items:center; gap:10px; margin-bottom:18px; cursor:pointer;">
                             <input type="checkbox" name="google_analytics_enabled" value="1" <?php echo $gaEnabled ? 'checked' : ''; ?> style="width:18px; height:18px;">
@@ -897,7 +896,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                         <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid #f0f0f0; flex-wrap:wrap; gap:10px;">
                             <div>
                                 <h3 style="font-size:15px; font-weight:700; color:#0d1137; margin:0 0 6px 0; display:flex; align-items:center; gap:8px;">
-                                    <i class="fas fa-cubes" style="color:#B37812;"></i> Portal Modules &amp; Feature Management
+                                    <i class="fas fa-cubes" style="color:#F1592A;"></i> Portal Modules &amp; Feature Management
                                 </h3>
                                 <p style="font-size:12px; color:#6b7099; margin:0;">
                                     Enable or disable major business features. Enabling requires master administrator authorization.
@@ -918,7 +917,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                                     <div>
                                         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                                             <span style="font-size:13.5px; font-weight:700; color:#1e293b;">Wholesale RFQ (Request for Quotation)</span>
-                                            <a href="<?php echo BASE_URL; ?>rfq.php" target="_blank" style="font-size:11px; color:#B37812; text-decoration:none;" title="Preview Page"><i class="fas fa-external-link-alt"></i> rfq.php</a>
+                                            <a href="<?php echo BASE_URL; ?>rfq.php" target="_blank" style="font-size:11px; color:#F1592A; text-decoration:none;" title="Preview Page"><i class="fas fa-external-link-alt"></i> rfq.php</a>
                                         </div>
                                         <p style="font-size:12px; color:#64748b; margin:4px 0 0 0; line-height:1.4;">
                                             Allows commercial buyers to request wholesale pricing, destination port delivery, and custom container volume quotes.
@@ -945,10 +944,10 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                                     <div>
                                         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                                             <span style="font-size:13.5px; font-weight:700; color:#1e293b;">Become a Supplier (Vendor Onboarding)</span>
-                                            <a href="<?php echo BASE_URL; ?>become-a-supplier.php" target="_blank" style="font-size:11px; color:#B37812; text-decoration:none;" title="Preview Page"><i class="fas fa-external-link-alt"></i> become-a-supplier.php</a>
+                                            <a href="<?php echo BASE_URL; ?>become-a-supplier.php" target="_blank" style="font-size:11px; color:#F1592A; text-decoration:none;" title="Preview Page"><i class="fas fa-external-link-alt"></i> become-a-supplier.php</a>
                                         </div>
                                         <p style="font-size:12px; color:#64748b; margin:4px 0 0 0; line-height:1.4;">
-                                            Public landing page and registration form for local cinnamon growers and spice producers to apply as export suppliers.
+                                            Public landing page and registration form for suppliers and merchants to apply as store suppliers.
                                         </p>
                                     </div>
                                 </div>
@@ -972,7 +971,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                                     <div>
                                         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                                             <span style="font-size:13.5px; font-weight:700; color:#1e293b;">Supplier Portal &amp; Dashboard</span>
-                                            <a href="<?php echo BASE_URL; ?>supplier/login.php" target="_blank" style="font-size:11px; color:#B37812; text-decoration:none;" title="Preview Page"><i class="fas fa-external-link-alt"></i> supplier/login.php</a>
+                                            <a href="<?php echo BASE_URL; ?>supplier/login.php" target="_blank" style="font-size:11px; color:#F1592A; text-decoration:none;" title="Preview Page"><i class="fas fa-external-link-alt"></i> supplier/login.php</a>
                                         </div>
                                         <p style="font-size:12px; color:#64748b; margin:4px 0 0 0; line-height:1.4;">
                                             Login portal and vendor workspace for managing products, tracking export orders, viewing payout statements, and courier manifests.
@@ -993,10 +992,10 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                     </div>
 
                     <!-- Seasonal Website Animations -->
-                    <div class="content-card" style="background:#fff; border:1px solid #FFE7D9; border-radius:14px; padding:28px; margin-bottom:20px; box-shadow:0 4px 16px rgba(179,120,18,0.06);">
+                    <div class="content-card" style="background:#fff; border:1px solid #FFE7D9; border-radius:14px; padding:28px; margin-bottom:20px; box-shadow:0 4px 16px rgba(241,89,42,0.06);">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid #FAF0E4;">
                             <h3 style="font-size:16px; font-weight:700; color:#1E1510; margin:0; display:flex; align-items:center; gap:8px;">
-                                <i class="fas fa-magic" style="color:#B37812;"></i> Seasonal &amp; Festive Animations (Entire Website)
+                                <i class="fas fa-magic" style="color:#F1592A;"></i> Seasonal &amp; Festive Animations (Entire Website)
                             </h3>
                             <span style="font-size:11.5px; background:<?php echo $seasonalTheme !== 'none' ? '#ecfdf5' : '#f1f5f9'; ?>; color:<?php echo $seasonalTheme !== 'none' ? '#15803d' : '#64748b'; ?>; padding:3px 10px; border-radius:20px; font-weight:600;">
                                 <?php echo $seasonalTheme !== 'none' ? 'Active: ' . ucfirst($seasonalTheme) : 'Disabled'; ?>
@@ -1050,7 +1049,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                                     Floating animations automatically start on all public store pages (Home, Shop, Product, About, Contact, etc.).
                                 </span>
                             </div>
-                            <button type="button" onclick="testSeasonalAnimationNow()" style="position:relative; z-index:2; background:#B37812; color:#fff; border:none; padding:7px 16px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                            <button type="button" onclick="testSeasonalAnimationNow()" style="position:relative; z-index:2; background:#F1592A; color:#fff; border:none; padding:7px 16px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
                                 <i class="fas fa-play"></i> Test Effect Now
                             </button>
                         </div>
@@ -1059,7 +1058,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                     <!-- Dashboard Appearance & Theme Colors -->
                     <div class="content-card" style="background:#fff; border:1px solid #eee; border-radius:14px; padding:28px; margin-bottom:20px;">
                         <h3 style="font-size:15px; font-weight:700; color:#0d1137; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid #f0f0f0; display:flex; align-items:center; gap:8px;">
-                            <i class="fas fa-palette" style="color:var(--admin-btn-color, #B37812);"></i> Dashboard Appearance & Colors
+                            <i class="fas fa-palette" style="color:var(--admin-btn-color, #F1592A);"></i> Dashboard Appearance & Colors
                         </h3>
                         <p style="font-size:12px; color:#6b7099; margin-bottom:18px;">Customize the button color and side menu bar color across the entire admin dashboard.</p>
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
@@ -1068,8 +1067,8 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                                 <div style="display:flex; align-items:center; gap:10px;">
                                     <input type="color" name="admin_button_color" id="siteSettingsBtnColor" value="<?php echo htmlspecialchars($adminButtonColor); ?>" onchange="setAdminButtonColor(this.value)" style="width:48px; height:42px; border:1.5px solid #e4e8f0; border-radius:8px; cursor:pointer; background:#fff; padding:2px;">
                                     <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                        <button type="button" class="color-preset-dot" title="Cinnamon Gold" onclick="document.getElementById('siteSettingsBtnColor').value='#B37812'; setAdminButtonColor('#B37812');" style="width:24px; height:24px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; background:#B37812; cursor:pointer;"></button>
-                                        <button type="button" class="color-preset-dot" title="Cinnamon Rust" onclick="document.getElementById('siteSettingsBtnColor').value='#992E00'; setAdminButtonColor('#992E00');" style="width:24px; height:24px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; background:#992E00; cursor:pointer;"></button>
+                                        <button type="button" class="color-preset-dot" title="AnyCart Orange" onclick="document.getElementById('siteSettingsBtnColor').value='#F1592A'; setAdminButtonColor('#F1592A');" style="width:24px; height:24px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; background:#F1592A; cursor:pointer;"></button>
+                                        <button type="button" class="color-preset-dot" title="Deep Orange" onclick="document.getElementById('siteSettingsBtnColor').value='#B8380F'; setAdminButtonColor('#B8380F');" style="width:24px; height:24px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; background:#B8380F; cursor:pointer;"></button>
                                         <button type="button" class="color-preset-dot" title="Royal Blue" onclick="document.getElementById('siteSettingsBtnColor').value='#2563eb'; setAdminButtonColor('#2563eb');" style="width:24px; height:24px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; background:#2563eb; cursor:pointer;"></button>
                                         <button type="button" class="color-preset-dot" title="Emerald Green" onclick="document.getElementById('siteSettingsBtnColor').value='#059669'; setAdminButtonColor('#059669');" style="width:24px; height:24px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; background:#059669; cursor:pointer;"></button>
                                         <button type="button" class="color-preset-dot" title="Ruby Crimson" onclick="document.getElementById('siteSettingsBtnColor').value='#dc2626'; setAdminButtonColor('#dc2626');" style="width:24px; height:24px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; background:#dc2626; cursor:pointer;"></button>
@@ -1084,7 +1083,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                                 <div style="display:flex; flex-direction:column; gap:8px;">
                                     <input type="text" name="admin_sidebar_color" id="siteSettingsSidebarColor" value="<?php echo htmlspecialchars($adminSidebarColor); ?>" oninput="setAdminSidebarColor(this.value)" style="width:100%; padding:10px 14px; border:1.5px solid #e4e8f0; border-radius:8px; font-size:13px; font-family:monospace;">
                                     <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                        <button type="button" title="Cinnamon Heritage" onclick="document.getElementById('siteSettingsSidebarColor').value='linear-gradient(180deg, #992E00 0%, #B37812 100%)'; setAdminSidebarColor('linear-gradient(180deg, #992E00 0%, #B37812 100%)');" style="flex:1 1 28%; height:26px; border-radius:6px; border:1px solid #cbd5e1; background:linear-gradient(180deg, #992E00 0%, #B37812 100%); cursor:pointer;"></button>
+                                        <button type="button" title="AnyCart Heritage" onclick="document.getElementById('siteSettingsSidebarColor').value='linear-gradient(180deg, #B8380F 0%, #F1592A 100%)'; setAdminSidebarColor('linear-gradient(180deg, #B8380F 0%, #F1592A 100%)');" style="flex:1 1 28%; height:26px; border-radius:6px; border:1px solid #cbd5e1; background:linear-gradient(180deg, #B8380F 0%, #F1592A 100%); cursor:pointer;"></button>
                                         <button type="button" title="Executive Navy" onclick="document.getElementById('siteSettingsSidebarColor').value='linear-gradient(180deg, #1e2235 0%, #16192b 100%)'; setAdminSidebarColor('linear-gradient(180deg, #1e2235 0%, #16192b 100%)');" style="flex:1 1 28%; height:26px; border-radius:6px; border:1px solid #cbd5e1; background:linear-gradient(180deg, #1e2235 0%, #16192b 100%); cursor:pointer;"></button>
                                         <button type="button" title="Forest Green" onclick="document.getElementById('siteSettingsSidebarColor').value='linear-gradient(180deg, #0f2b1d 0%, #1e4a33 100%)'; setAdminSidebarColor('linear-gradient(180deg, #0f2b1d 0%, #1e4a33 100%)');" style="flex:1 1 28%; height:26px; border-radius:6px; border:1px solid #cbd5e1; background:linear-gradient(180deg, #0f2b1d 0%, #1e4a33 100%); cursor:pointer;"></button>
                                         <button type="button" title="Royal Purple" onclick="document.getElementById('siteSettingsSidebarColor').value='linear-gradient(180deg, #1e1b4b 0%, #312e81 100%)'; setAdminSidebarColor('linear-gradient(180deg, #1e1b4b 0%, #312e81 100%)');" style="flex:1 1 28%; height:26px; border-radius:6px; border:1px solid #cbd5e1; background:linear-gradient(180deg, #1e1b4b 0%, #312e81 100%); cursor:pointer;"></button>
@@ -1131,7 +1130,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                             <button type="button" onclick="closeAuthModal(false)" style="flex:1; padding:11px 18px; border-radius:8px; border:1.5px solid #e2e8f0; background:#fff; color:#475569; font-size:13px; font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif;">
                                 Cancel
                             </button>
-                            <button type="button" onclick="confirmFeatureAuth()" style="flex:1; padding:11px 18px; border-radius:8px; border:none; background:#B37812; color:#fff; font-size:13px; font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif; box-shadow:0 2px 6px rgba(179,120,18,0.35);">
+                            <button type="button" onclick="confirmFeatureAuth()" style="flex:1; padding:11px 18px; border-radius:8px; border:none; background:#F1592A; color:#fff; font-size:13px; font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif; box-shadow:0 2px 6px rgba(241,89,42,0.35);">
                                 Authorize &amp; Enable
                             </button>
                         </div>
@@ -1340,7 +1339,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
         <div style="background:#fff; border-radius:16px; max-width:440px; width:100%; padding:28px; box-shadow:0 25px 50px rgba(0,0,0,0.25);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid #f1f5f9;">
                 <h3 style="font-size:16px; font-weight:700; color:#0d1137; margin:0; display:flex; align-items:center; gap:8px;">
-                    <i class="fas fa-paper-plane" style="color:#B37812;"></i> Send Test Email
+                    <i class="fas fa-paper-plane" style="color:#F1592A;"></i> Send Test Email
                 </h3>
                 <button type="button" onclick="document.getElementById('testEmailModal').style.display='none'" style="background:none; border:none; font-size:20px; cursor:pointer; color:#94a3b8;">&times;</button>
             </div>

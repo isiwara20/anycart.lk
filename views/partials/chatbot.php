@@ -13,7 +13,7 @@
                 <img src="<?php echo htmlspecialchars($chatbotLogoUrl, ENT_QUOTES, 'UTF-8'); ?>" alt="Bot">
             </div>
             <div class="chatbot-header-text">
-                <h4>Cinnamon Lanka</h4>
+                <h4>AnyCart</h4>
                 <span class="chatbot-status"><i class="fas fa-circle"></i> Online</span>
             </div>
         </div>

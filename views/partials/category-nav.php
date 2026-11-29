@@ -118,10 +118,10 @@ $firstFive = array_slice($navCategories, 0, 5);
             <a href="<?php echo BASE_URL; ?>contact.php" class="cat-link <?php echo ($activeNav ?? '') === 'contact' ? 'active' : ''; ?>">Contact Us</a>
             <a href="<?php echo BASE_URL; ?>faq.php" class="cat-link <?php echo ($activeNav ?? '') === 'faq' ? 'active' : ''; ?>">FAQ</a>
             <?php if (function_exists('is_feature_rfq_enabled') ? is_feature_rfq_enabled() : true): ?>
-            <a href="<?php echo BASE_URL; ?>rfq.php" class="cat-link <?php echo ($activeNav ?? '') === 'rfq' ? 'active' : ''; ?>"><i class="fas fa-file-contract" style="color:#B37812;"></i> <span>Wholesale RFQ</span></a>
+            <a href="<?php echo BASE_URL; ?>rfq.php" class="cat-link <?php echo ($activeNav ?? '') === 'rfq' ? 'active' : ''; ?>"><i class="fas fa-file-contract" style="color:#F1592A;"></i> <span>Wholesale RFQ</span></a>
             <?php endif; ?>
             <?php if (function_exists('is_feature_become_supplier_enabled') ? is_feature_become_supplier_enabled() : true): ?>
-            <a href="<?php echo BASE_URL; ?>become-a-supplier.php" class="cat-link <?php echo ($activeNav ?? '') === 'become-supplier' ? 'active' : ''; ?>"><i class="fas fa-handshake" style="color:#B37812;"></i> <span>Become a Supplier</span></a>
+            <a href="<?php echo BASE_URL; ?>become-a-supplier.php" class="cat-link <?php echo ($activeNav ?? '') === 'become-supplier' ? 'active' : ''; ?>"><i class="fas fa-handshake" style="color:#F1592A;"></i> <span>Become a Supplier</span></a>
             <?php endif; ?>
             <?php if (function_exists('is_feature_supplier_portal_enabled') ? is_feature_supplier_portal_enabled() : true): ?>
             <a href="<?php echo BASE_URL; ?>supplier/login.php" class="cat-link <?php echo ($activeNav ?? '') === 'supplier' ? 'active' : ''; ?>"><i class="fas fa-store"></i> <span>Supplier Portal</span></a>

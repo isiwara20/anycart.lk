@@ -102,14 +102,14 @@ $restOfWorldFee = $shippingConfig['rest_of_world'];
         .shipping-rates-table input[type="text"],
         .shipping-rates-table input[type="number"] { width:100%; padding:9px 10px; border:1.5px solid #e4e8f0; border-radius:8px; font-family:'Poppins',sans-serif; font-size:12px; outline:none; }
         .shipping-rates-table input[type="text"]:focus,
-        .shipping-rates-table input[type="number"]:focus { border-color:#B37812; }
+        .shipping-rates-table input[type="number"]:focus { border-color:#F1592A; }
         .shipping-rates-table .col-flag { width:70px; }
         .shipping-rates-table .col-code { width:80px; }
         .shipping-rates-table .col-fee { width:120px; }
         .shipping-rates-table .col-enabled { width:70px; text-align:center; }
         .shipping-rates-table .col-remove { width:44px; text-align:center; }
-        .btn-add-country { margin-top:12px; border:1px dashed #c4b5fd; background:#FDFBF8; color:#96600A; border-radius:10px; padding:8px 14px; font-size:12px; font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif; }
-        .btn-add-country:hover { background:#FAF6EE; }
+        .btn-add-country { margin-top:12px; border:1px dashed #c4b5fd; background:#FFFCFA; color:#D4471B; border-radius:10px; padding:8px 14px; font-size:12px; font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif; }
+        .btn-add-country:hover { background:#FFF6F2; }
         .btn-remove-rate { border:none; background:#fef2f2; color:#ef4444; width:32px; height:32px; border-radius:8px; cursor:pointer; }
         .rest-of-world-row { display:grid; grid-template-columns:1fr 200px; gap:16px; margin-top:20px; padding-top:20px; border-top:1px solid #f0f0f0; align-items:end; }
         @media (max-width:768px) {
@@ -120,7 +120,7 @@ $restOfWorldFee = $shippingConfig['rest_of_world'];
         /* Dark Theme Support */
         body.dark-theme .ordering-card,
         body.dark-theme .shipping-rates-card { background:#1c2033 !important; border-color:#282e48 !important; color:#cbd5e1 !important; box-shadow:0 4px 18px rgba(0,0,0,0.25) !important; }
-        body.dark-theme .ordering-card:hover { border-color:var(--admin-btn-color, #B37812) !important; }
+        body.dark-theme .ordering-card:hover { border-color:var(--admin-btn-color, #F1592A) !important; }
         body.dark-theme .ordering-card-info h3,
         body.dark-theme .shipping-rates-card h3 { color:#f8fafc !important; }
         body.dark-theme .ordering-card-info p,
@@ -133,7 +133,7 @@ $restOfWorldFee = $shippingConfig['rest_of_world'];
         body.dark-theme .shipping-rates-table td { border-bottom:1px solid #24293f !important; }
         body.dark-theme .shipping-rates-table input[type="text"],
         body.dark-theme .shipping-rates-table input[type="number"] { background-color:#252b44 !important; border:1.5px solid #363d5e !important; color:#f8fafc !important; }
-        body.dark-theme .btn-add-country { background:#252b44 !important; border-color:#363d5e !important; color:var(--admin-btn-color, #B37812) !important; }
+        body.dark-theme .btn-add-country { background:#252b44 !important; border-color:#363d5e !important; color:var(--admin-btn-color, #F1592A) !important; }
         body.dark-theme .btn-add-country:hover { background:#31395b !important; }
         body.dark-theme .rest-of-world-row { border-top-color:#282e48 !important; }
         body.dark-theme .status-badge.enabled { background:rgba(22, 163, 74, 0.22) !important; color:#4ade80 !important; }
@@ -200,7 +200,7 @@ $restOfWorldFee = $shippingConfig['rest_of_world'];
                     <!-- Sri Lanka Delivery Fee -->
                     <div style="background:#fff; border:1px solid #eee; border-radius:14px; padding:28px; margin-top:24px; margin-bottom:16px;">
                         <h3 style="font-size:15px; font-weight:700; color:#0d1137; margin-bottom:6px; display:flex; align-items:center; gap:8px;">
-                            <i class="fas fa-truck" style="color:#B37812;"></i> Sri Lanka Delivery
+                            <i class="fas fa-truck" style="color:#F1592A;"></i> Sri Lanka Delivery
                         </h3>
                         <p style="font-size:12px; color:#6b7099; margin-bottom:20px;">Local delivery charges for orders shipped within Sri Lanka.</p>
                         
@@ -220,7 +220,7 @@ $restOfWorldFee = $shippingConfig['rest_of_world'];
 
                     <!-- International Shipping Rates -->
                     <div class="shipping-rates-card">
-                        <h3><i class="fas fa-globe-americas" style="color:#B37812;"></i> International Shipping Rates</h3>
+                        <h3><i class="fas fa-globe-americas" style="color:#F1592A;"></i> International Shipping Rates</h3>
                         <p class="card-desc">Set delivery charges per country for worldwide orders. Customers select their country at checkout and the matching fee is applied automatically.</p>
 
                         <div class="shipping-rates-wrap">

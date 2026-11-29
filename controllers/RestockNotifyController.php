@@ -144,6 +144,6 @@ try {
         'message' => 'You have been added to our restock waiting list. We will notify you when this item is available again.',
     ]);
 } catch (Throwable $e) {
-    error_log('Cinnamon Lanka restock subscribe error: ' . $e->getMessage());
+    error_log('AnyCart restock subscribe error: ' . $e->getMessage());
     ezymart_restock_json(['success' => false, 'message' => 'Could not save your alert. Please try again.'], 500);
 }

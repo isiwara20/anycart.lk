@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="apple-touch-icon" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invoice Template - Admin | Cinnamon Lanka</title>
+    <title>Invoice Template - Admin | AnyCart</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -61,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .invoice-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(360px,44%); gap:22px; align-items:start; }
         .content-card { background:#fff; border:1px solid #eee; border-radius:14px; padding:24px; margin-bottom:18px; }
         .content-card h3 { font-size:15px; font-weight:700; color:#0d1137; margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid #f0f0f0; display:flex; align-items:center; gap:8px; }
-        .content-card h3 i { color:#96600A; }
+        .content-card h3 i { color:#D4471B; }
         .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
         .form-group { margin-bottom:14px; }
         .form-group label { display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px; }
@@ -77,20 +77,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .switch input { opacity:0; width:0; height:0; }
         .slider { position:absolute; cursor:pointer; inset:0; background:#d1d5db; border-radius:999px; transition:.2s; }
         .slider:before { content:""; position:absolute; height:18px; width:18px; left:3px; bottom:3px; background:#fff; border-radius:50%; transition:.2s; }
-        .switch input:checked + .slider { background:#96600A; }
+        .switch input:checked + .slider { background:#D4471B; }
         .switch input:checked + .slider:before { transform:translateX(20px); }
         .preview-panel { position:sticky; top:20px; }
         .preview-frame-wrap { background:#eef1f8; border:1px solid #e4e8f0; border-radius:14px; overflow:hidden; }
         .preview-toolbar { display:flex; justify-content:space-between; align-items:center; padding:12px 14px; background:#fff; border-bottom:1px solid #eee; }
         .preview-toolbar h4 { font-size:13px; font-weight:700; color:#0d1137; }
         .preview-frame { width:100%; height:720px; border:0; background:#eef1f8; }
-        .btn-preview { padding:8px 14px; border:none; border-radius:8px; background:#FAF6EE; color:#96600A; font-size:12px; font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif; }
-        .btn-preview:hover { background:#96600A; color:#fff; }
+        .btn-preview { padding:8px 14px; border:none; border-radius:8px; background:#FFF6F2; color:#D4471B; font-size:12px; font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif; }
+        .btn-preview:hover { background:#D4471B; color:#fff; }
         .token-hint { font-size:11px; color:#6b7099; margin-top:6px; }
         .save-bar { display:flex; gap:10px; justify-content:flex-end; margin-top:8px; }
         .range-row { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; margin-bottom:12px; }
-        .range-row input[type=range] { width:100%; accent-color:#96600A; }
-        .range-value { min-width:42px; text-align:right; font-size:12px; font-weight:700; color:#96600A; }
+        .range-row input[type=range] { width:100%; accent-color:#D4471B; }
+        .range-value { min-width:42px; text-align:right; font-size:12px; font-weight:700; color:#D4471B; }
         @media (max-width:1100px) { .invoice-layout { grid-template-columns:1fr; } .preview-panel { position:static; } }
         @media (max-width:768px) { .form-grid { grid-template-columns:1fr; } }
         /* Dark Theme Support */
@@ -104,14 +104,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         body.dark-theme .preview-toolbar { background-color:#1c2033 !important; border-bottom:1px solid #282e48 !important; }
         body.dark-theme .preview-toolbar h4 { color:#f8fafc !important; }
         body.dark-theme .preview-frame { background-color:#161928 !important; }
-        body.dark-theme .btn-preview { background-color:#252b44 !important; color:var(--admin-btn-color, #B37812) !important; border:1px solid #363d5e !important; }
-        body.dark-theme .btn-preview:hover { background-color:var(--admin-btn-color, #B37812) !important; color:#ffffff !important; }
+        body.dark-theme .btn-preview { background-color:#252b44 !important; color:var(--admin-btn-color, #F1592A) !important; border:1px solid #363d5e !important; }
+        body.dark-theme .btn-preview:hover { background-color:var(--admin-btn-color, #F1592A) !important; color:#ffffff !important; }
         body.dark-theme .toggle-row { border-bottom-color:#282e48 !important; }
         body.dark-theme .toggle-row span { color:#f8fafc !important; }
         body.dark-theme .slider { background-color:#363d5e !important; }
-        body.dark-theme .switch input:checked + .slider { background-color:var(--admin-btn-color, #B37812) !important; }
+        body.dark-theme .switch input:checked + .slider { background-color:var(--admin-btn-color, #F1592A) !important; }
         body.dark-theme .token-hint { color:#94a3b8 !important; }
-        body.dark-theme .range-value { color:var(--admin-btn-color, #B37812) !important; }
+        body.dark-theme .range-value { color:var(--admin-btn-color, #F1592A) !important; }
     </style>
 </head>
 <body>
@@ -155,11 +155,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 <!-- Quick Presets -->
                                 <div style="margin-bottom:18px; padding:12px; background:#f8fafc; border-radius:10px; border:1px solid #e2e8f0;">
                                     <div style="font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">
-                                        <i class="fas fa-magic" style="color:var(--admin-btn-color, #B37812); margin-right:4px;"></i> Quick Palette Presets
+                                        <i class="fas fa-magic" style="color:var(--admin-btn-color, #F1592A); margin-right:4px;"></i> Quick Palette Presets
                                     </div>
                                     <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                                        <button type="button" class="btn-preview" onclick="applyInvoicePreset('#B37812', '#96600A', '#FAF6EE', '#96600A', '#16a34a')" style="padding:4px 10px; font-size:11px;">
-                                            <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#B37812; vertical-align:middle; margin-right:4px;"></span> Cinnamon Gold
+                                        <button type="button" class="btn-preview" onclick="applyInvoicePreset('#F1592A', '#D4471B', '#FFF6F2', '#D4471B', '#16a34a')" style="padding:4px 10px; font-size:11px;">
+                                            <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#F1592A; vertical-align:middle; margin-right:4px;"></span> AnyCart Orange
                                         </button>
                                         <button type="button" class="btn-preview" onclick="applyInvoicePreset('#1e3a8a', '#0284c7', '#f0f9ff', '#1e3a8a', '#0284c7')" style="padding:4px 10px; font-size:11px;">
                                             <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#1e3a8a; vertical-align:middle; margin-right:4px;"></span> Royal Navy
@@ -188,29 +188,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     <div class="form-group">
                                         <label>Primary Accent Color</label>
                                         <div style="display:flex; align-items:center; gap:8px;">
-                                            <input type="color" id="inv_accent_color" name="accent_color" value="<?php echo htmlspecialchars($settings['accent_color'] ?? '#B37812'); ?>" oninput="syncColorInput(this, 'inv_accent_text')" style="width:42px; height:38px; padding:0; border:1px solid #e2e8f0; border-radius:8px; cursor:pointer;">
-                                            <input type="text" id="inv_accent_text" value="<?php echo htmlspecialchars($settings['accent_color'] ?? '#B37812'); ?>" oninput="syncHexInput(this, 'inv_accent_color')" style="flex:1; padding:8px 10px; border:1.5px solid #e2e8f0; border-radius:8px; font-family:monospace; font-size:12px;">
+                                            <input type="color" id="inv_accent_color" name="accent_color" value="<?php echo htmlspecialchars($settings['accent_color'] ?? '#F1592A'); ?>" oninput="syncColorInput(this, 'inv_accent_text')" style="width:42px; height:38px; padding:0; border:1px solid #e2e8f0; border-radius:8px; cursor:pointer;">
+                                            <input type="text" id="inv_accent_text" value="<?php echo htmlspecialchars($settings['accent_color'] ?? '#F1592A'); ?>" oninput="syncHexInput(this, 'inv_accent_color')" style="flex:1; padding:8px 10px; border:1.5px solid #e2e8f0; border-radius:8px; font-family:monospace; font-size:12px;">
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <label>Secondary Gradient Color</label>
                                         <div style="display:flex; align-items:center; gap:8px;">
-                                            <input type="color" id="inv_secondary_color" name="secondary_color" value="<?php echo htmlspecialchars($settings['secondary_color'] ?? '#96600A'); ?>" oninput="syncColorInput(this, 'inv_secondary_text')" style="width:42px; height:38px; padding:0; border:1px solid #e2e8f0; border-radius:8px; cursor:pointer;">
-                                            <input type="text" id="inv_secondary_text" value="<?php echo htmlspecialchars($settings['secondary_color'] ?? '#96600A'); ?>" oninput="syncHexInput(this, 'inv_secondary_color')" style="flex:1; padding:8px 10px; border:1.5px solid #e2e8f0; border-radius:8px; font-family:monospace; font-size:12px;">
+                                            <input type="color" id="inv_secondary_color" name="secondary_color" value="<?php echo htmlspecialchars($settings['secondary_color'] ?? '#D4471B'); ?>" oninput="syncColorInput(this, 'inv_secondary_text')" style="width:42px; height:38px; padding:0; border:1px solid #e2e8f0; border-radius:8px; cursor:pointer;">
+                                            <input type="text" id="inv_secondary_text" value="<?php echo htmlspecialchars($settings['secondary_color'] ?? '#D4471B'); ?>" oninput="syncHexInput(this, 'inv_secondary_color')" style="flex:1; padding:8px 10px; border:1.5px solid #e2e8f0; border-radius:8px; font-family:monospace; font-size:12px;">
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <label>Table Header Background</label>
                                         <div style="display:flex; align-items:center; gap:8px;">
-                                            <input type="color" id="inv_table_header_bg" name="table_header_bg" value="<?php echo htmlspecialchars($settings['table_header_bg'] ?? '#FAF6EE'); ?>" oninput="syncColorInput(this, 'inv_table_bg_text')" style="width:42px; height:38px; padding:0; border:1px solid #e2e8f0; border-radius:8px; cursor:pointer;">
-                                            <input type="text" id="inv_table_bg_text" value="<?php echo htmlspecialchars($settings['table_header_bg'] ?? '#FAF6EE'); ?>" oninput="syncHexInput(this, 'inv_table_header_bg')" style="flex:1; padding:8px 10px; border:1.5px solid #e2e8f0; border-radius:8px; font-family:monospace; font-size:12px;">
+                                            <input type="color" id="inv_table_header_bg" name="table_header_bg" value="<?php echo htmlspecialchars($settings['table_header_bg'] ?? '#FFF6F2'); ?>" oninput="syncColorInput(this, 'inv_table_bg_text')" style="width:42px; height:38px; padding:0; border:1px solid #e2e8f0; border-radius:8px; cursor:pointer;">
+                                            <input type="text" id="inv_table_bg_text" value="<?php echo htmlspecialchars($settings['table_header_bg'] ?? '#FFF6F2'); ?>" oninput="syncHexInput(this, 'inv_table_header_bg')" style="flex:1; padding:8px 10px; border:1.5px solid #e2e8f0; border-radius:8px; font-family:monospace; font-size:12px;">
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <label>Table Header Text Color</label>
                                         <div style="display:flex; align-items:center; gap:8px;">
-                                            <input type="color" id="inv_table_header_text" name="table_header_text" value="<?php echo htmlspecialchars($settings['table_header_text'] ?? '#96600A'); ?>" oninput="syncColorInput(this, 'inv_table_txt_text')" style="width:42px; height:38px; padding:0; border:1px solid #e2e8f0; border-radius:8px; cursor:pointer;">
-                                            <input type="text" id="inv_table_txt_text" value="<?php echo htmlspecialchars($settings['table_header_text'] ?? '#96600A'); ?>" oninput="syncHexInput(this, 'inv_table_header_text')" style="flex:1; padding:8px 10px; border:1.5px solid #e2e8f0; border-radius:8px; font-family:monospace; font-size:12px;">
+                                            <input type="color" id="inv_table_header_text" name="table_header_text" value="<?php echo htmlspecialchars($settings['table_header_text'] ?? '#D4471B'); ?>" oninput="syncColorInput(this, 'inv_table_txt_text')" style="width:42px; height:38px; padding:0; border:1px solid #e2e8f0; border-radius:8px; cursor:pointer;">
+                                            <input type="text" id="inv_table_txt_text" value="<?php echo htmlspecialchars($settings['table_header_text'] ?? '#D4471B'); ?>" oninput="syncHexInput(this, 'inv_table_header_text')" style="flex:1; padding:8px 10px; border:1.5px solid #e2e8f0; border-radius:8px; font-family:monospace; font-size:12px;">
                                         </div>
                                     </div>
                                     <div class="form-group">
@@ -337,7 +337,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 <div class="form-grid">
                                     <div class="form-group"><label>Bank Name</label><input type="text" name="bank_name" placeholder="e.g. Commercial Bank of Ceylon" value="<?php echo htmlspecialchars($settings['bank_name'] ?? ''); ?>"></div>
                                     <div class="form-group"><label>Branch Name</label><input type="text" name="bank_branch" placeholder="e.g. Colombo Fort Branch" value="<?php echo htmlspecialchars($settings['bank_branch'] ?? ''); ?>"></div>
-                                    <div class="form-group"><label>Account Holder Name</label><input type="text" name="bank_account_name" placeholder="e.g. Cinnamon Lanka Pvt Ltd" value="<?php echo htmlspecialchars($settings['bank_account_name'] ?? ''); ?>"></div>
+                                    <div class="form-group"><label>Account Holder Name</label><input type="text" name="bank_account_name" placeholder="e.g. AnyCart Pvt Ltd" value="<?php echo htmlspecialchars($settings['bank_account_name'] ?? ''); ?>"></div>
                                     <div class="form-group"><label>Account Number</label><input type="text" name="bank_account_no" placeholder="e.g. 10002345678" value="<?php echo htmlspecialchars($settings['bank_account_no'] ?? ''); ?>"></div>
                                 </div>
                             </div>
@@ -350,7 +350,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 </div>
                                 <div class="form-grid">
                                     <div class="form-group"><label>Signatory Title</label><input type="text" name="signature_title" placeholder="e.g. Authorized Signatory" value="<?php echo htmlspecialchars($settings['signature_title'] ?? 'Authorized Signatory'); ?>"></div>
-                                    <div class="form-group"><label>Company Subtext</label><input type="text" name="signature_subtext" placeholder="e.g. Cinnamon Lanka (Pvt) Ltd" value="<?php echo htmlspecialchars($settings['signature_subtext'] ?? 'Cinnamon Lanka (Pvt) Ltd'); ?>"></div>
+                                    <div class="form-group"><label>Company Subtext</label><input type="text" name="signature_subtext" placeholder="e.g. AnyCart" value="<?php echo htmlspecialchars($settings['signature_subtext'] ?? 'AnyCart'); ?>"></div>
                                 </div>
                             </div>
 
@@ -369,7 +369,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <div class="preview-panel">
                             <div class="preview-frame-wrap">
                                 <div class="preview-toolbar">
-                                    <h4><i class="fas fa-eye" style="color:#96600A;"></i> Live Preview</h4>
+                                    <h4><i class="fas fa-eye" style="color:#D4471B;"></i> Live Preview</h4>
                                     <div style="display:flex;align-items:center;gap:12px;">
                                         <label style="font-size:12px;color:#555;display:flex;align-items:center;gap:6px;cursor:pointer;">
                                             <input type="checkbox" name="preview_paid" value="1" form="invoiceForm" onchange="refreshPreview()"> Preview PAID seal

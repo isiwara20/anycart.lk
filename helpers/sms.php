@@ -1,6 +1,6 @@
 <?php
 /**
- * Cinnamon Lanka — SMS notifications via Notify.lk
+ * AnyCart — SMS notifications via Notify.lk
  * API docs: https://developer.notify.lk/api-endpoints/
  */
 
@@ -32,7 +32,7 @@ function ezymart_sms_settings(bool $refresh = false): array
         'admin_low_stock' => ($all['sms_admin_low_stock_enabled'] ?? '1') === '1',
         'order_notification_sms' => trim($all['order_notification_sms'] ?? ''),
         'low_stock_sms' => trim($all['low_stock_sms'] ?? ''),
-        'store_name' => trim($all['store_name'] ?? (function_exists('store_display_name') ? store_display_name() : (defined('SITE_NAME') ? SITE_NAME : 'Cinnamon Lanka'))),
+        'store_name' => trim($all['store_name'] ?? (function_exists('store_display_name') ? store_display_name() : (defined('SITE_NAME') ? SITE_NAME : 'AnyCart'))),
     ];
 
     return $cache;
@@ -208,7 +208,7 @@ function ezymart_sms_send(string $to, string $message, ?string $campaign = null)
         ezymart_sms_log($campaign, $destination, $message, true);
         return true;
     } catch (Throwable $e) {
-        error_log('Cinnamon Lanka SMS error: ' . $e->getMessage());
+        error_log('AnyCart SMS error: ' . $e->getMessage());
         ezymart_sms_log($campaign, $destination, $message, false, $e->getMessage());
         return false;
     }
@@ -254,7 +254,7 @@ function ezymart_sms_log(?string $campaign, string $recipient, string $message, 
             'error_message' => $error,
         ]);
     } catch (Throwable $e) {
-        error_log('Cinnamon Lanka SMS log error: ' . $e->getMessage());
+        error_log('AnyCart SMS log error: ' . $e->getMessage());
     }
 }
 
@@ -349,7 +349,7 @@ function ezymart_sms_notify_invoice(string $phone, string $orderNumber, string $
         return false;
     }
 
-    $store = $settings['store_name'] !== '' ? $settings['store_name'] : 'Cinnamon Lanka';
+    $store = $settings['store_name'] !== '' ? $settings['store_name'] : 'AnyCart';
     $message = sprintf(
         '%s: Invoice %s for your order #%s is ready. Download PDF: %s',
         $store,

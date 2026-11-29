@@ -1,6 +1,6 @@
 <?php
 /**
- * Cinnamon Lanka — shared HTML email templates and send helper.
+ * AnyCart — shared HTML email templates and send helper.
  */
 
 require_once __DIR__ . '/../config/mail.php';
@@ -16,7 +16,7 @@ function lumak_email_brand_name(): string
     if (defined('ADMIN_BRAND')) {
         return ADMIN_BRAND;
     }
-    return (defined('SITE_NAME') ? SITE_NAME : 'Cinnamon Lanka') . ' Store';
+    return (defined('SITE_NAME') ? SITE_NAME : 'AnyCart') . ' Store';
 }
 
 function lumak_email_logo_url(): string
@@ -51,8 +51,8 @@ function lumak_get_mail_config(): array
         'port' => defined('MAIL_PORT') ? (int)MAIL_PORT : 587,
         'username' => defined('MAIL_USERNAME') ? MAIL_USERNAME : '',
         'password' => defined('MAIL_PASSWORD') ? MAIL_PASSWORD : '',
-        'from_email' => defined('MAIL_FROM_EMAIL') ? MAIL_FROM_EMAIL : 'info@cinnamonlanka.com',
-        'from_name' => defined('MAIL_FROM_NAME') ? MAIL_FROM_NAME : 'Cinnamon Lanka',
+        'from_email' => defined('MAIL_FROM_EMAIL') ? MAIL_FROM_EMAIL : 'info@anycart.lk',
+        'from_name' => defined('MAIL_FROM_NAME') ? MAIL_FROM_NAME : 'AnyCart',
         'encryption' => defined('MAIL_ENCRYPTION') ? MAIL_ENCRYPTION : '',
     ];
 
@@ -155,7 +155,7 @@ function lumak_send_html_mail(string $toEmail, ?string $toName, string $subject,
         $mail->send();
         return true;
     } catch (\Throwable $e) {
-        error_log('Cinnamon Lanka mail error: ' . $e->getMessage());
+        error_log('AnyCart mail error: ' . $e->getMessage());
         return false;
     }
 }
@@ -197,7 +197,7 @@ function lumak_send_mail_with_attachment(
             }
         }
     } elseif (empty($fileCandidates)) {
-        error_log('Cinnamon Lanka mail attachment error: no valid PDF file or data for ' . $safeName);
+        error_log('AnyCart mail attachment error: no valid PDF file or data for ' . $safeName);
         return false;
     }
 
@@ -246,7 +246,7 @@ function lumak_send_mail_with_attachment(
             if (!empty($mail->ErrorInfo)) {
                 $detail .= ' | ' . $mail->ErrorInfo;
             }
-            error_log('Cinnamon Lanka mail attachment error (' . $strategy['type'] . '): ' . $detail);
+            error_log('AnyCart mail attachment error (' . $strategy['type'] . '): ' . $detail);
         } finally {
             if ($strategy['cleanup'] && $tmpPdfPath !== null && is_file($tmpPdfPath)) {
                 @unlink($tmpPdfPath);
@@ -260,19 +260,19 @@ function lumak_send_mail_with_attachment(
 function lumak_email_button(string $url, string $label): string
 {
     return '<table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td align="center" style="padding:18px 0 6px;">'
-        . '<a href="' . htmlspecialchars($url) . '" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#96600A,#B37812);color:#ffffff;text-decoration:none;border-radius:999px;font-size:14px;font-weight:700;">'
+        . '<a href="' . htmlspecialchars($url) . '" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#D4471B,#F1592A);color:#ffffff;text-decoration:none;border-radius:999px;font-size:14px;font-weight:700;">'
         . htmlspecialchars($label) . '</a></td></tr></table>';
 }
 
 function lumak_email_info_box(array $rows): string
 {
-    $html = '<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#FDFBF8;border:1px solid #FFE7D9;border-radius:12px;margin:18px 0;">';
+    $html = '<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#FFFCFA;border:1px solid #FFE7D9;border-radius:12px;margin:18px 0;">';
     foreach ($rows as $row) {
         $label = htmlspecialchars(strip_tags((string)($row[0] ?? '')));
         $rawVal = (string)($row[1] ?? '');
         // Strip any HTML tags so raw markup never leaks into recipient email views
         $value = htmlspecialchars(strip_tags($rawVal));
-        $color = $row[2] ?? '#96600A';
+        $color = $row[2] ?? '#D4471B';
         $html .= '<tr><td style="padding:10px 16px;color:#888;font-size:12px;border-bottom:1px solid #FAF0E6;">' . $label . '</td>'
             . '<td style="padding:10px 16px;color:' . htmlspecialchars($color) . ';font-size:13px;font-weight:700;text-align:right;border-bottom:1px solid #FAF0E6;">' . $value . '</td></tr>';
     }
@@ -285,13 +285,13 @@ function lumak_email_data_table(array $headers, array $rows): string
     $html = '<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;border:1px solid #e8dcf8;border-radius:12px;overflow:hidden;margin:16px 0;">';
     $html .= '<tr>';
     foreach ($headers as $header) {
-        $html .= '<th style="padding:11px 12px;background:#FAF6EE;font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:#96600A;text-align:left;">' . htmlspecialchars($header) . '</th>';
+        $html .= '<th style="padding:11px 12px;background:#FFF6F2;font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:#D4471B;text-align:left;">' . htmlspecialchars($header) . '</th>';
     }
     $html .= '</tr>';
     foreach ($rows as $row) {
         $html .= '<tr>';
         foreach ($row as $cell) {
-            $html .= '<td style="padding:10px 12px;border-top:1px solid #FAF6EE;font-size:13px;color:#333;">' . $cell . '</td>';
+            $html .= '<td style="padding:10px 12px;border-top:1px solid #FFF6F2;font-size:13px;color:#333;">' . $cell . '</td>';
         }
         $html .= '</tr>';
     }
@@ -310,32 +310,32 @@ function lumak_email_wrap(string $subtitle, string $contentHtml): string
     $email = function_exists('store_email') ? store_email() : (defined('STORE_EMAIL') ? STORE_EMAIL : '');
 
     return '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>'
-        . '<body style="margin:0;padding:0;background:#FDFBF8;font-family:Poppins,Arial,sans-serif;color:#333;">'
-        . '<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#FDFBF8;padding:36px 16px;">'
+        . '<body style="margin:0;padding:0;background:#FFFCFA;font-family:Poppins,Arial,sans-serif;color:#333;">'
+        . '<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#FFFCFA;padding:36px 16px;">'
         . '<tr><td align="center">'
-        . '<table width="600" cellpadding="0" cellspacing="0" role="presentation" style="max-width:600px;width:100%;background:#ffffff;border-radius:18px;overflow:hidden;box-shadow:0 10px 40px rgba(179,120,18,0.10);">'
-        . '<tr><td style="background:linear-gradient(135deg,#B83800 0%,#96600A 45%,#B37812 100%);padding:28px 24px;text-align:center;">'
+        . '<table width="600" cellpadding="0" cellspacing="0" role="presentation" style="max-width:600px;width:100%;background:#ffffff;border-radius:18px;overflow:hidden;box-shadow:0 10px 40px rgba(241,89,42,0.10);">'
+        . '<tr><td style="background:linear-gradient(135deg,#B83800 0%,#D4471B 45%,#F1592A 100%);padding:28px 24px;text-align:center;">'
         . '<a href="' . $storeUrl . '" style="text-decoration:none;"><img src="' . $logo . '" alt="' . $brand . '" width="160" style="width:160px;max-width:160px;height:auto;display:block;margin:0 auto 12px;border:0;outline:none;background:transparent;"></a>'
         . '<p style="margin:0;color:rgba(255,255,255,0.92);font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">' . $subtitleHtml . '</p>'
         . '</td></tr>'
         . '<tr><td style="padding:34px 30px 28px;">' . $contentHtml . '</td></tr>'
-        . '<tr><td style="background:#FDFBF8;padding:22px 30px;text-align:center;border-top:1px solid #f0e8ff;">'
-        . '<p style="margin:0 0 6px;font-size:13px;font-weight:700;color:#96600A;">' . $brand . '</p>'
+        . '<tr><td style="background:#FFFCFA;padding:22px 30px;text-align:center;border-top:1px solid #f0e8ff;">'
+        . '<p style="margin:0 0 6px;font-size:13px;font-weight:700;color:#D4471B;">' . $brand . '</p>'
         . '<p style="margin:0 0 4px;font-size:11px;color:#888;">Curated quality products &amp; worldwide delivery</p>'
         . ($phone ? '<p style="margin:0 0 4px;font-size:11px;color:#888;">' . htmlspecialchars($phone) . '</p>' : '')
-        . ($email ? '<p style="margin:0 0 8px;font-size:11px;color:#888;"><a href="mailto:' . htmlspecialchars($email) . '" style="color:#B37812;text-decoration:none;">' . htmlspecialchars($email) . '</a></p>' : '')
+        . ($email ? '<p style="margin:0 0 8px;font-size:11px;color:#888;"><a href="mailto:' . htmlspecialchars($email) . '" style="color:#F1592A;text-decoration:none;">' . htmlspecialchars($email) . '</a></p>' : '')
         . '<p style="margin:8px 0 0;font-size:11px;color:#aaa;">&copy; ' . $year . ' ' . $brand . '. All rights reserved.</p>'
         . '</td></tr></table></td></tr></table></body></html>';
 }
 
 function lumak_email_reset_password_template(string $name, string $resetLink): string
 {
-    $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#96600A;">Reset Your Password</h2>'
+    $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#D4471B;">Reset Your Password</h2>'
         . '<p style="margin:0 0 14px;font-size:14px;line-height:1.7;color:#555;">Hi <strong>' . htmlspecialchars($name) . '</strong>,</p>'
         . '<p style="margin:0 0 18px;font-size:14px;line-height:1.7;color:#555;">We received a request to reset your password. Click the button below to choose a new one.</p>'
         . lumak_email_button($resetLink, 'Reset Password')
         . '<p style="margin:16px 0 0;font-size:12px;line-height:1.6;color:#888;">This link expires in <strong>1 hour</strong>. If you did not request this, you can safely ignore this email.</p>'
-        . '<p style="margin:12px 0 0;font-size:12px;line-height:1.6;color:#888;word-break:break-all;">Or copy this link:<br><a href="' . htmlspecialchars($resetLink) . '" style="color:#B37812;">' . htmlspecialchars($resetLink) . '</a></p>';
+        . '<p style="margin:12px 0 0;font-size:12px;line-height:1.6;color:#888;word-break:break-all;">Or copy this link:<br><a href="' . htmlspecialchars($resetLink) . '" style="color:#F1592A;">' . htmlspecialchars($resetLink) . '</a></p>';
 
     return lumak_email_wrap('Account Security', $content);
 }
@@ -400,7 +400,7 @@ function lumak_email_order_status_plaintext(
 ): string {
     require_once __DIR__ . '/order_notifications.php';
     $info = lumak_get_order_status_info($status);
-    $text = "Hi {$name}, your Cinnamon Lanka order #{$orderNumber} is now: {$info['label']}.\n\n";
+    $text = "Hi {$name}, your AnyCart order #{$orderNumber} is now: {$info['label']}.\n\n";
     $text .= "{$info['message']}\n";
     if ($courierCompany) {
         $text .= "Courier: {$courierCompany}\n";
@@ -425,7 +425,7 @@ function lumak_email_order_dispatched_template(
         ['Order Number', '#' . $orderNumber],
         ['Courier / Carrier', $courierCompany],
         ['Waybill / Tracking ID', $trackingNumber, '#10b981'],
-        ['Consignment Status', 'Shipped / Dispatched', '#B37812'],
+        ['Consignment Status', 'Shipped / Dispatched', '#F1592A'],
     ];
 
     if (!empty($shipmentDate)) {
@@ -439,10 +439,10 @@ function lumak_email_order_dispatched_template(
     $trackUrl = $baseUrl . 'track-order.php?order_number=' . urlencode($orderNumber);
 
     $content = '<div style="text-align:center;margin-bottom:18px;">'
-        . '<span style="display:inline-block;padding:8px 18px;background:#B37812;color:#fff;border-radius:999px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Consignment Dispatched</span></div>'
+        . '<span style="display:inline-block;padding:8px 18px;background:#F1592A;color:#fff;border-radius:999px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Consignment Dispatched</span></div>'
         . '<h2 style="margin:0 0 12px;font-size:22px;color:#1E1510;text-align:center;">Your Order is On Its Way!</h2>'
         . '<p style="margin:0 0 14px;font-size:14px;line-height:1.7;color:#555;">Hi <strong>' . htmlspecialchars($name) . '</strong>,</p>'
-        . '<p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#555;">Great news! Your Cinnamon Lanka order <strong>#' . htmlspecialchars($orderNumber) . '</strong> has been dispatched via <strong>' . htmlspecialchars($courierCompany) . '</strong> with official waybill tracking number <strong>' . htmlspecialchars($trackingNumber) . '</strong>.</p>'
+        . '<p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#555;">Great news! Your AnyCart order <strong>#' . htmlspecialchars($orderNumber) . '</strong> has been dispatched via <strong>' . htmlspecialchars($courierCompany) . '</strong> with official waybill tracking number <strong>' . htmlspecialchars($trackingNumber) . '</strong>.</p>'
         . lumak_email_info_box($infoRows)
         . '<div style="text-align:center;margin:24px 0 10px;">'
         . '<p style="font-size:13px;color:#64748b;margin-bottom:12px;">You can track your package transit status online at any time:</p>'
@@ -459,7 +459,7 @@ function lumak_email_order_dispatched_plaintext(
     string $trackingNumber,
     ?string $notes = null
 ): string {
-    $text = "Hi {$name}, your Cinnamon Lanka order #{$orderNumber} has been dispatched!\n";
+    $text = "Hi {$name}, your AnyCart order #{$orderNumber} has been dispatched!\n";
     $text .= "Courier / Carrier: {$courierCompany}\n";
     $text .= "Waybill / Tracking ID: {$trackingNumber}\n";
     if (!empty($notes)) {
@@ -483,7 +483,7 @@ function lumak_email_payment_status_template(string $name, string $orderNumber, 
         'pending' => 'Your payment is still pending. We will notify you once it is confirmed.',
     ];
 
-    $color = $statusColors[$status] ?? '#96600A';
+    $color = $statusColors[$status] ?? '#D4471B';
     $msg = $statusMessages[$status] ?? 'Your payment status has been updated.';
     $label = $status === 'paid' ? 'Paid' : ucfirst($status);
 
@@ -494,7 +494,7 @@ function lumak_email_payment_status_template(string $name, string $orderNumber, 
 
     $content = '<div style="text-align:center;margin-bottom:18px;">'
         . '<span style="display:inline-block;padding:8px 18px;background:' . $color . ';color:#fff;border-radius:999px;font-size:12px;font-weight:700;text-transform:uppercase;">' . htmlspecialchars($label) . '</span></div>'
-        . '<h2 style="margin:0 0 12px;font-size:22px;color:#96600A;text-align:center;">Payment Update</h2>'
+        . '<h2 style="margin:0 0 12px;font-size:22px;color:#D4471B;text-align:center;">Payment Update</h2>'
         . '<p style="margin:0 0 14px;font-size:14px;line-height:1.7;color:#555;">Hi <strong>' . htmlspecialchars($name) . '</strong>,</p>'
         . '<p style="margin:0 0 18px;font-size:14px;line-height:1.7;color:#555;">' . htmlspecialchars($msg) . '</p>'
         . lumak_email_info_box([
@@ -627,15 +627,15 @@ function lumak_email_new_order_template(
         $badge = '<div style="background:#ecfdf5;border:1px solid #bbf7d0;border-radius:10px;padding:12px 14px;margin:0 0 16px;font-size:13px;color:#166534;">Placed via WhatsApp checkout.</div>';
     }
 
-    $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#96600A;">Order #' . htmlspecialchars($orderNumber) . '</h2>'
+    $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#D4471B;">Order #' . htmlspecialchars($orderNumber) . '</h2>'
         . $badge
         . lumak_email_info_box([
             ['Customer', $customerName],
             ['Phone', $phone],
             ['Email', $customerEmail ?: 'N/A'],
-            ['Total', 'LKR ' . number_format($total, 0), '#96600A'],
+            ['Total', 'LKR ' . number_format($total, 0), '#D4471B'],
         ])
-        . '<h3 style="margin:18px 0 10px;font-size:14px;color:#96600A;">Order Items</h3>'
+        . '<h3 style="margin:18px 0 10px;font-size:14px;color:#D4471B;">Order Items</h3>'
         . lumak_email_data_table(['Product', 'Qty', 'Total'], $rows)
         . lumak_email_button((defined('BASE_URL') ? BASE_URL : '/') . 'admin/orders.php', 'View in Admin');
 
@@ -644,7 +644,7 @@ function lumak_email_new_order_template(
 
 function lumak_email_newsletter_welcome_template(): string
 {
-    $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#96600A;">Welcome to Cinnamon Lanka!</h2>'
+    $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#D4471B;">Welcome to AnyCart!</h2>'
         . '<p style="margin:0 0 14px;font-size:14px;line-height:1.7;color:#555;">Thank you for subscribing to our newsletter.</p>'
         . '<p style="margin:0 0 10px;font-size:14px;line-height:1.7;color:#555;">You will receive updates on:</p>'
         . '<ul style="margin:0 0 18px;padding-left:20px;color:#555;font-size:14px;line-height:1.9;">'
@@ -706,7 +706,7 @@ function lumak_email_newsletter_body_plain(string $body): string
 
 function lumak_email_newsletter_broadcast_template(string $subject, string $body): string
 {
-    $content = '<h2 style="margin:0 0 14px;font-size:22px;color:#96600A;">' . htmlspecialchars($subject, ENT_QUOTES, 'UTF-8') . '</h2>'
+    $content = '<h2 style="margin:0 0 14px;font-size:22px;color:#D4471B;">' . htmlspecialchars($subject, ENT_QUOTES, 'UTF-8') . '</h2>'
         . '<div style="font-size:14px;line-height:1.8;color:#555;">' . lumak_email_newsletter_body_html($body) . '</div>'
         . lumak_email_button(lumak_email_store_url() . 'shop.php', 'Shop Now');
 
@@ -734,7 +734,7 @@ function lumak_email_chat_notification_template(
         $rows[] = ['Message', $clientMessage];
     }
 
-    $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#96600A;">New Chat Message</h2>'
+    $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#D4471B;">New Chat Message</h2>'
         . '<p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#555;">' . htmlspecialchars($intro) . '</p>'
         . lumak_email_info_box($rows)
         . lumak_email_button((defined('BASE_URL') ? BASE_URL : '/') . 'admin/chats.php?id=' . $conversationId, 'Open Chat in Admin');
@@ -744,10 +744,10 @@ function lumak_email_chat_notification_template(
 
 function lumak_email_chat_reply_template(string $userName, string $replyMessage): string
 {
-    $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#96600A;">Support Reply</h2>'
+    $content = '<h2 style="margin:0 0 12px;font-size:22px;color:#D4471B;">Support Reply</h2>'
         . '<p style="margin:0 0 12px;font-size:14px;line-height:1.7;color:#555;">Hi <strong>' . htmlspecialchars($userName) . '</strong>,</p>'
         . '<p style="margin:0 0 14px;font-size:14px;line-height:1.7;color:#555;">Our support team has replied to your chat:</p>'
-        . '<div style="border-left:4px solid #B37812;padding:14px 18px;background:#FDFBF8;border-radius:0 12px 12px 0;margin:0 0 18px;">'
+        . '<div style="border-left:4px solid #F1592A;padding:14px 18px;background:#FFFCFA;border-radius:0 12px 12px 0;margin:0 0 18px;">'
         . '<p style="margin:0;font-size:14px;line-height:1.7;color:#333;">' . nl2br(htmlspecialchars($replyMessage)) . '</p></div>'
         . lumak_email_button(lumak_email_store_url() . 'contact.php', 'Continue on Website');
 

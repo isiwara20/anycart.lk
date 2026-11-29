@@ -317,7 +317,7 @@ class ProductDAL {
                 ':stock' => $data['stock'],
                 ':image' => $data['image'],
                 ':images' => $data['images'] ?? '',
-                ':author' => $data['author'] ?? 'Cinnamon Lanka',
+                ':author' => $data['author'] ?? 'AnyCart',
                 ':misl' => !empty($data['made_in_sri_lanka']) ? 1 : 0,
                 ':vsb' => !empty($data['verified_supplier_badge']) ? 1 : 0,
                 ':exr' => !empty($data['export_ready']) ? 1 : 0,

@@ -3,7 +3,7 @@
  * Customer Support & Complaint Dispute Center
  * Allows buyers to file order disputes, upload proof photos, and track resolution.
  */
-$pageTitle = 'Dispute Center & Complaints - Cinnamon Lanka';
+$pageTitle = 'Dispute Center & Complaints - AnyCart';
 require_once __DIR__ . '/config/app.php';
 require_once __DIR__ . '/dal/OrderDAL.php';
 require_once __DIR__ . '/dal/ComplaintDAL.php';
@@ -78,7 +78,7 @@ require_once __DIR__ . '/views/partials/category-nav.php';
 
                 <div style="margin-bottom:16px;">
                     <label style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:6px;">Subject Title <span style="color:#ef4444;">*</span></label>
-                    <input type="text" name="subject" required placeholder="e.g. Broken cinnamon bottle seal on arrival" style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box; font-size:13.5px;">
+                    <input type="text" name="subject" required placeholder="e.g. Damaged item packaging upon delivery" style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box; font-size:13.5px;">
                 </div>
 
                 <div style="margin-bottom:16px;">
@@ -91,7 +91,7 @@ require_once __DIR__ . '/views/partials/category-nav.php';
                     <input type="file" name="proof_image_1" accept="image/*" style="width:100%; padding:8px; border:1px dashed #cbd5e1; border-radius:8px; box-sizing:border-box; font-size:12px;">
                 </div>
 
-                <button type="submit" style="width:100%; background:#B37812 !important; color:#ffffff !important; border:none; padding:14px; border-radius:8px; font-size:15px; font-weight:700; cursor:pointer; box-shadow:0 4px 12px rgba(179,120,18,0.3);">
+                <button type="submit" style="width:100%; background:#F1592A !important; color:#ffffff !important; border:none; padding:14px; border-radius:8px; font-size:15px; font-weight:700; cursor:pointer; box-shadow:0 4px 12px rgba(241,89,42,0.3);">
                     <i class="fas fa-paper-plane" style="margin-right:6px;"></i> Submit Complaint for Investigation
                 </button>
             </form>

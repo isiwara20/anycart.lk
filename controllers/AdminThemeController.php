@@ -30,15 +30,15 @@ if ($action === 'save_theme') {
 
     echo json_encode([
         'success' => true,
-        'button_color' => $buttonColor ?: $dal->get('admin_button_color', '#B37812'),
-        'sidebar_color' => $sidebarColor ?: $dal->get('admin_sidebar_color', 'linear-gradient(180deg, #992E00 0%, #B37812 100%)')
+        'button_color' => $buttonColor ?: $dal->get('admin_button_color', '#F1592A'),
+        'sidebar_color' => $sidebarColor ?: $dal->get('admin_sidebar_color', 'linear-gradient(180deg, #B8380F 0%, #F1592A 100%)')
     ]);
     exit;
 }
 
 if ($action === 'reset_theme') {
-    $defaultBtn = '#B37812';
-    $defaultSidebar = 'linear-gradient(180deg, #992E00 0%, #B37812 100%)';
+    $defaultBtn = '#F1592A';
+    $defaultSidebar = 'linear-gradient(180deg, #B8380F 0%, #F1592A 100%)';
     $dal->set('admin_button_color', $defaultBtn);
     $dal->set('admin_sidebar_color', $defaultSidebar);
     echo json_encode([

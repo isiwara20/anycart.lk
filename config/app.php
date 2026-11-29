@@ -24,15 +24,15 @@ if (!ob_get_level()) {
     }
 }
 
-// Base URL - adjust if needed (use '/' for production at cinnamonlanka.com root)
-define('BASE_URL', '/cinnamonlanka.com/');
-define('SITE_NAME', 'Cinnamon Lanka');
-define('ADMIN_BRAND', 'Cinnamon Lanka');
-define('STORE_OWNER', 'Cinnamon Lanka (Pvt) Ltd');
+// Base URL - adjust if needed (use '/' for production at anycart.lk root)
+define('BASE_URL', '/anycart.lk/');
+define('SITE_NAME', 'AnyCart');
+define('ADMIN_BRAND', 'AnyCart');
+define('STORE_OWNER', 'AnyCart');
 define('STORE_BUSINESS_REG', '');
-define('STORE_DIRECTOR', 'Udaya Isantha');
+define('STORE_DIRECTOR', 'G Jonathan Dilukshan');
 define('STORE_DIRECTOR_TITLE', 'Owner');
-define('STORE_TAGLINE', 'Premium Ceylon Cinnamon');
+define('STORE_TAGLINE', 'at your doorstep');
 
 /**
  * Canonical site URL for SMS, emails, and other outbound links.
@@ -63,7 +63,7 @@ function public_site_base_url(): string
         // fall through to domain-based default
     }
 
-    $domain = defined('STORE_DOMAIN') ? STORE_DOMAIN : 'cinnamonlanka.com';
+    $domain = defined('STORE_DOMAIN') ? STORE_DOMAIN : 'anycart.lk';
     $path = rtrim(BASE_URL, '/');
     if ($path === '/' . $domain) {
         $path = '';
@@ -109,12 +109,12 @@ function absolute_url(string $path = ''): string
 }
 
 // Store contact details (defaults — override in Admin → Site Settings)
-define('STORE_PHONE_1', '+94777776492');
+define('STORE_PHONE_1', '0779642146');
 define('STORE_PHONE_2', '');
-define('STORE_EMAIL', 'info@cinnamonlanka.com');
-define('STORE_DOMAIN', 'cinnamonlanka.com');
-define('STORE_LOCATION', 'No. 197/1, Pollawwa, Batapola');
-define('STORE_WHATSAPP', '+94777776492');
+define('STORE_EMAIL', 'info@anycart.lk');
+define('STORE_DOMAIN', 'anycart.lk');
+define('STORE_LOCATION', 'No:35, Jana udana Gammanaya, Viharahena RD, Deniyaya');
+define('STORE_WHATSAPP', '0779642146');
 
 // Map defaults (override in Admin → Site Settings → Store Location & Map)
 define('STORE_MAP_URL', '');

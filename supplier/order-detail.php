@@ -116,7 +116,7 @@ foreach ($supplierItems as $item) {
         <button type="button" onclick="printPackingSlip(<?php echo $orderId; ?>)" class="btn-gold" style="background:#1E1510; border-color:#1E1510;">
             <i class="fas fa-file-invoice"></i> Print Packing Slip
         </button>
-        <button type="button" onclick="printShippingLabel(<?php echo $orderId; ?>)" class="btn-gold" style="background:#B37812; border-color:#B37812;">
+        <button type="button" onclick="printShippingLabel(<?php echo $orderId; ?>)" class="btn-gold" style="background:#F1592A; border-color:#F1592A;">
             <i class="fas fa-print"></i> Shipping Label
         </button>
     </div>
@@ -208,7 +208,7 @@ foreach ($supplierItems as $item) {
                 <i class="fas fa-file-invoice" style="color:var(--cl-gold); margin-right:8px;"></i> Mandatory Courier Waybill / Receipt Upload
             </h4>
             <p style="font-size:13px; color:#64748b; margin-bottom:20px;">
-                As mandated by Cinnamon Lanka marketplace export policy, order status cannot advance to <strong>"Shipped"</strong> without an official courier receipt or consignment note.
+                As mandated by AnyCart marketplace export policy, order status cannot advance to <strong>"Shipped"</strong> without an official courier receipt or consignment note.
             </p>
 
             <?php if (!empty($order['courier_receipt_path'])): ?>

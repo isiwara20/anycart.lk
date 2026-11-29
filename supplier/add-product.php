@@ -33,7 +33,7 @@ $categories = $categoryDAL->getAll();
                 <?php echo $productId ? 'Edit Product Listing' : 'Submit New Export Product'; ?>
             </h3>
             <p style="font-size:13px; color:#64748b; margin-top:2px;">
-                Products submitted are reviewed by Cinnamon Lanka export compliance desk before going live worldwide.
+                Products submitted are reviewed by AnyCart export compliance desk before going live worldwide.
             </p>
         </div>
         <a href="products.php" style="color:#64748b; text-decoration:none; font-size:13px;">
@@ -53,7 +53,7 @@ $categories = $categoryDAL->getAll();
         <div style="display:grid; grid-template-columns: 2fr 1fr; gap:18px; margin-bottom:18px;">
             <div>
                 <label style="display:block; font-size:13px; font-weight:500; color:#334155; margin-bottom:6px;">Product Title <span style="color:#ef4444;">*</span></label>
-                <input type="text" name="name" class="form-input" value="<?php echo htmlspecialchars($product['name'] ?? ''); ?>" placeholder="e.g. Pure Ceylon Alba Cinnamon Sticks 200g" required style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box;">
+                <input type="text" name="name" class="form-input" value="<?php echo htmlspecialchars($product['name'] ?? ''); ?>" placeholder="e.g. Premium Wireless Headphones / Ceylon Tea 200g" required style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box;">
             </div>
             <div>
                 <label style="display:block; font-size:13px; font-weight:500; color:#334155; margin-bottom:6px;">Category <span style="color:#ef4444;">*</span></label>
@@ -121,7 +121,7 @@ $categories = $categoryDAL->getAll();
         <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:18px;">
             <div>
                 <label style="display:block; font-size:13px; font-weight:500; color:#334155; margin-bottom:6px;">Harmonized System (HS) Code</label>
-                <input type="text" name="hs_code" value="<?php echo htmlspecialchars($product['hs_code'] ?? '0906.11.00'); ?>" placeholder="e.g. 0906.11.00 (Cinnamon)" style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box;">
+                <input type="text" name="hs_code" value="<?php echo htmlspecialchars($product['hs_code'] ?? ''); ?>" placeholder="e.g. 0906.11.00 or HS Code" style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box;">
             </div>
             <div>
                 <label style="display:block; font-size:13px; font-weight:500; color:#334155; margin-bottom:6px;">Package Gross Weight (KG)</label>
@@ -140,7 +140,7 @@ $categories = $categoryDAL->getAll();
             </div>
             <div>
                 <label style="display:block; font-size:13px; font-weight:500; color:#334155; margin-bottom:6px;">Certifications (Comma separated)</label>
-                <input type="text" name="certifications" value="<?php echo htmlspecialchars($product['certifications'] ?? 'Ceylon Cinnamon GI, ISO 22000, Organic'); ?>" placeholder="e.g. USDA Organic, EU Organic, GMP, ISO 22000" style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box;">
+                <input type="text" name="certifications" value="<?php echo htmlspecialchars($product['certifications'] ?? 'ISO 22000, Organic, GMP'); ?>" placeholder="e.g. USDA Organic, EU Organic, GMP, ISO 22000" style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box;">
             </div>
         </div>
 
@@ -158,7 +158,7 @@ $categories = $categoryDAL->getAll();
                 </label>
                 <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
                     <input type="checkbox" name="quality_verified" value="1" <?php echo !empty($product['quality_verified']) || !$productId ? 'checked' : ''; ?>>
-                    <span>✓ <strong>Quality Verified</strong> (Cinnamon Ceylon Grade Guaranteed)</span>
+                    <span>✓ <strong>Quality Verified</strong> (Authentic Grade Guaranteed)</span>
                 </label>
             </div>
         </div>

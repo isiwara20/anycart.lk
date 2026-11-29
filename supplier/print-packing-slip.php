@@ -137,8 +137,8 @@ function packing_slip_barcode_svg(string $value): string
             transition: all 0.2s;
             font-family: inherit;
         }
-        .btn-print { background: #B37812; color: #fff; box-shadow: 0 2px 8px rgba(179,120,18,0.3); }
-        .btn-print:hover { background: #96600A; }
+        .btn-print { background: #F1592A; color: #fff; box-shadow: 0 2px 8px rgba(241,89,42,0.3); }
+        .btn-print:hover { background: #D4471B; }
         .btn-close { background: #e2e8f0; color: #334155; }
         .btn-close:hover { background: #cbd5e1; }
 
@@ -194,7 +194,7 @@ function packing_slip_barcode_svg(string $value): string
         .slip-main-title {
             font-size: 26px;
             font-weight: 800;
-            color: #B37812;
+            color: #F1592A;
             letter-spacing: 1px;
             text-transform: uppercase;
             margin-bottom: 6px;
@@ -228,7 +228,7 @@ function packing_slip_barcode_svg(string $value): string
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.8px;
-            color: #B37812;
+            color: #F1592A;
             margin-bottom: 8px;
             display: flex;
             align-items: center;
@@ -371,7 +371,7 @@ function packing_slip_barcode_svg(string $value): string
                     <p>
                         Ceylon Spice Plantation Hub<br>
                         <?php echo htmlspecialchars(STORE_LOCATION); ?><br>
-                        Hotline: <?php echo htmlspecialchars(STORE_PHONE_1); ?> &bull; Web: cinnamonlanka.com
+                        Hotline: <?php echo htmlspecialchars(STORE_PHONE_1); ?> &bull; Web: anycart.lk
                     </p>
                 </div>
             </div>
@@ -411,8 +411,8 @@ function packing_slip_barcode_svg(string $value): string
                 <div class="address-name"><?php echo htmlspecialchars($supplierBusinessName); ?></div>
                 <div class="address-body">
                     Registered Supplier Code: <strong><?php echo htmlspecialchars($supplierCode); ?></strong><br>
-                    Inspection Origin: Batapola Plantation Hub<br>
-                    Country: Sri Lanka (Origin of True Ceylon Cinnamon)<br>
+                    Inspection Origin: Deniyaya Plantation Hub<br>
+                    Country: Sri Lanka<br>
                     Total Packed Quantity: <strong><?php echo $totalQty; ?> unit(s)</strong>
                 </div>
             </div>
@@ -459,8 +459,8 @@ function packing_slip_barcode_svg(string $value): string
         <div class="slip-footer-grid">
             <div class="notes-box">
                 <p><strong>Packing &amp; Handling Instructions:</strong></p>
-                <p>1. Ensure moisture-barrier foil seal is 100% intact before packaging.<br>
-                   2. Handle with care. Genuine Ceylon Cinnamon quills are delicate and brittle.<br>
+                <p>1. Ensure packaging and security seal are 100% intact before packaging.<br>
+                   2. Handle with care. Verify item quantities and product condition before delivery.<br>
                    3. Verify courier waybill barcode matches order reference before handover.</p>
                 <?php if (!empty($order['notes'])): ?>
                     <p style="margin-top:8px; padding:6px 10px; background:#fffbeb; border:1px solid #fde68a; border-radius:6px;">
@@ -484,7 +484,7 @@ function packing_slip_barcode_svg(string $value): string
         <!-- Barcode & Stamp -->
         <div class="barcode-section">
             <div style="font-size:11px; color:#64748b;">
-                <i class="fas fa-certificate" style="color:#B37812;"></i> Certified Pure Ceylon Cinnamon &bull; Ultra-Low Coumarin (&lt;0.004%)
+                <i class="fas fa-check-circle" style="color:#F1592A;"></i> AnyCart Verified Partner &bull; Quality Assured
             </div>
             <div style="text-align:right;">
                 <div class="barcode-svg">

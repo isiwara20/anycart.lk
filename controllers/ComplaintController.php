@@ -1,6 +1,6 @@
 <?php
 /**
- * Cinnamon Lanka Multi-Vendor Marketplace — Complaint Controller
+ * AnyCart Multi-Vendor Marketplace — Complaint Controller
  */
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../dal/ComplaintDAL.php';

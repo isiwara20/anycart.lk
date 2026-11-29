@@ -76,7 +76,7 @@ $products = $productDAL->getBySupplier($supplierId);
                                 <span style="font-size:11px; color:#64748b;">HS: <?php echo htmlspecialchars($p['hs_code']); ?></span>
                             <?php endif; ?>
                         </td>
-                        <td><?php echo htmlspecialchars($p['category_name'] ?? 'Cinnamon & Spices'); ?></td>
+                        <td><?php echo htmlspecialchars($p['category_name'] ?? 'General Products'); ?></td>
                         <td>
                             <div style="font-weight:600; color:var(--cl-gold);">
                                 LKR <?php echo number_format($p['price'], 2); ?>

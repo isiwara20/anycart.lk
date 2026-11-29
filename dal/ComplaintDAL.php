@@ -1,6 +1,6 @@
 <?php
 /**
- * Cinnamon Lanka Multi-Vendor Marketplace — Complaint DAL
+ * AnyCart Multi-Vendor Marketplace — Complaint DAL
  * Implements SRS Section 11 (Complaint Management System)
  */
 require_once __DIR__ . '/../config/database.php';

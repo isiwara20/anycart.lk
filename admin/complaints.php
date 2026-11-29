@@ -71,13 +71,13 @@ $complaints = $complaintDAL->getAll();
     <link rel="apple-touch-icon" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Customer Complaints & Holds - Admin | Cinnamon Lanka</title>
+    <title>Customer Complaints & Holds - Admin | AnyCart</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        :root { --cl-gold: #B37812; --cl-dark: #1E1510; }
+        :root { --cl-gold: #F1592A; --cl-dark: #1E1510; }
         .cl-badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; display: inline-block; }
         .badge-new { background: #fef3c7; color: #d97706; }
         .badge-under_review { background: #e0f2fe; color: #0284c7; }
@@ -142,7 +142,7 @@ $complaints = $complaintDAL->getAll();
                                                 <div style="font-size:11px; color:#64748b;"><?php echo date('M d, Y', strtotime($c['created_at'])); ?></div>
                                             </td>
                                             <td style="padding:14px 18px;">
-                                                <a href="order-detail.php?id=<?php echo $c['order_id']; ?>" style="color:var(--admin-btn-color, #B37812); font-weight:600; text-decoration:none;">
+                                                <a href="order-detail.php?id=<?php echo $c['order_id']; ?>" style="color:var(--admin-btn-color, #F1592A); font-weight:600; text-decoration:none;">
                                                     #<?php echo htmlspecialchars($c['order_number'] ?? $c['order_id']); ?>
                                                 </a>
                                             </td>
@@ -151,8 +151,8 @@ $complaints = $complaintDAL->getAll();
                                                 <span style="font-size:11px; color:#64748b;"><?php echo htmlspecialchars($c['customer_email'] ?? ''); ?></span>
                                             </td>
                                             <td style="padding:14px 18px;">
-                                                <div style="font-weight:600; color:#1E1510;"><?php echo htmlspecialchars($c['supplier_name'] ?? 'Cinnamon Lanka'); ?></div>
-                                                <span style="font-size:11px; color:var(--admin-btn-color, #B37812); font-family:monospace;"><?php echo htmlspecialchars($c['supplier_code'] ?? ''); ?></span>
+                                                <div style="font-weight:600; color:#1E1510;"><?php echo htmlspecialchars($c['supplier_name'] ?? 'AnyCart'); ?></div>
+                                                <span style="font-size:11px; color:var(--admin-btn-color, #F1592A); font-family:monospace;"><?php echo htmlspecialchars($c['supplier_code'] ?? ''); ?></span>
                                             </td>
                                             <td style="padding:14px 18px;">
                                                 <div style="font-weight:600; color:#1E1510;"><?php echo htmlspecialchars($c['subject']); ?></div>
@@ -177,7 +177,7 @@ $complaints = $complaintDAL->getAll();
                                                 </span>
                                             </td>
                                             <td style="padding:14px 18px; text-align:right;">
-                                                <button onclick="openComplaintModal(<?php echo htmlspecialchars(json_encode($c)); ?>)" style="background:var(--admin-btn-color, #B37812); color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:12px; cursor:pointer; font-weight:600;">
+                                                <button onclick="openComplaintModal(<?php echo htmlspecialchars(json_encode($c)); ?>)" style="background:var(--admin-btn-color, #F1592A); color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:12px; cursor:pointer; font-weight:600;">
                                                     <i class="fas fa-search"></i> Inspect / Resolve
                                                 </button>
                                             </td>
@@ -239,7 +239,7 @@ $complaints = $complaintDAL->getAll();
 
                 <div style="display:flex; justify-content:flex-end; gap:10px;">
                     <button type="button" onclick="document.getElementById('complaintModal').style.display='none'" style="padding:10px 16px; border:1px solid #cbd5e1; background:#fff; border-radius:6px; cursor:pointer;">Cancel</button>
-                    <button type="submit" style="background:var(--admin-btn-color, #B37812); color:#fff; border:none; padding:10px 20px; border-radius:6px; font-weight:600; cursor:pointer;">Save Resolution</button>
+                    <button type="submit" style="background:var(--admin-btn-color, #F1592A); color:#fff; border:none; padding:10px 20px; border-radius:6px; font-weight:600; cursor:pointer;">Save Resolution</button>
                 </div>
             </form>
         </div>

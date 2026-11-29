@@ -1,6 +1,6 @@
 <?php
 /**
- * Cinnamon Lanka Multi-Vendor Marketplace — Courier Controller
+ * AnyCart Multi-Vendor Marketplace — Courier Controller
  * Handles supplier courier receipt uploads and Admin verification.
  */
 require_once __DIR__ . '/../config/app.php';

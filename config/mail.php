@@ -12,8 +12,8 @@
 
 define('MAIL_HOST', 'localhost');
 define('MAIL_PORT', 587);
-define('MAIL_USERNAME', 'info@cinnamonlanka.com');
+define('MAIL_USERNAME', 'info@anycart.lk');
 define('MAIL_PASSWORD', '');
-define('MAIL_FROM_EMAIL', 'info@cinnamonlanka.com');
-define('MAIL_FROM_NAME', 'Cinnamon Lanka');
+define('MAIL_FROM_EMAIL', 'info@anycart.lk');
+define('MAIL_FROM_NAME', 'AnyCart');
 define('MAIL_ENCRYPTION', ''); // Empty = auto-detect (SMTPAutoTLS will try TLS if available)

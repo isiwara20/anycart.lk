@@ -114,7 +114,7 @@ class RfqController {
             $_SESSION['rfq_success'] = "Your wholesale RFQ ({$rfqNumber}) has been submitted successfully! Our export desk and verified suppliers will get back to you with official pricing and terms within 24-48 business hours.";
             $this->redirect(BASE_URL . 'rfq.php?success=1&rfq_number=' . urlencode($rfqNumber));
         } else {
-            $_SESSION['rfq_error'] = 'Failed to submit quote request. Please try again or contact us directly at info@cinnamonlanka.com.';
+            $_SESSION['rfq_error'] = 'Failed to submit quote request. Please try again or contact us directly at info@anycart.lk.';
             $this->redirect(BASE_URL . 'rfq.php');
         }
     }

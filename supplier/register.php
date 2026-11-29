@@ -10,7 +10,7 @@ require_once __DIR__ . '/../config/app.php';
 
 // Feature gate check
 if (function_exists('is_feature_become_supplier_enabled') && !is_feature_become_supplier_enabled()) {
-    $pageTitle = 'Supplier Onboarding Paused - Cinnamon Lanka';
+    $pageTitle = 'Supplier Onboarding Paused - AnyCart';
     require_once __DIR__ . '/../views/partials/header.php';
     ?>
     <div style="background:#FBF7F0; min-height:60vh; display:flex; align-items:center; justify-content:center; padding:60px 20px;">
@@ -23,7 +23,7 @@ if (function_exists('is_feature_become_supplier_enabled') && !is_feature_become_
                 New supplier applications are currently paused. If you are already an active supplier, you can still sign in to the Supplier Portal when active.
             </p>
             <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-                <a href="<?php echo BASE_URL; ?>shop.php" style="display:inline-flex; align-items:center; gap:8px; padding:12px 24px; background:#B37812; color:#fff; border-radius:10px; font-weight:600; font-size:13.5px; text-decoration:none; box-shadow:0 3px 10px rgba(179,120,18,0.25);">
+                <a href="<?php echo BASE_URL; ?>shop.php" style="display:inline-flex; align-items:center; gap:8px; padding:12px 24px; background:#F1592A; color:#fff; border-radius:10px; font-weight:600; font-size:13.5px; text-decoration:none; box-shadow:0 3px 10px rgba(241,89,42,0.25);">
                     <i class="fas fa-store"></i> Explore Catalog
                 </a>
                 <a href="<?php echo BASE_URL; ?>contact.php" style="display:inline-flex; align-items:center; gap:8px; padding:12px 24px; background:#fff; color:#1E1510; border:1.5px solid #EADBCE; border-radius:10px; font-weight:600; font-size:13.5px; text-decoration:none;">
@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $auth->register();
     exit;
 }
-$pageTitle = 'Supplier Onboarding Application - Cinnamon Lanka';
+$pageTitle = 'Supplier Onboarding Application - AnyCart';
 require_once __DIR__ . '/../views/partials/header.php';
 
 $appSubmitted = $_SESSION['application_submitted'] ?? null;
@@ -52,8 +52,8 @@ unset($_SESSION['application_submitted']);
 ?>
 <style>
     :root {
-        --cl-gold: #B37812;
-        --cl-gold-hover: #96600A;
+        --cl-gold: #F1592A;
+        --cl-gold-hover: #D4471B;
         --cl-dark: #1E1510;
     }
     /* Application Success Overlay Modal - Fully Responsive across All Screens */
@@ -95,7 +95,7 @@ unset($_SESSION['application_submitted']);
         to { opacity: 1; transform: scale(1) translateY(0); }
     }
     .cl-modal-banner {
-        background: linear-gradient(135deg, #1E1510 0%, #2A1D16 55%, #992E00 100%);
+        background: linear-gradient(135deg, #1E1510 0%, #2A1D16 55%, #B8380F 100%);
         padding: 34px 30px 28px;
         text-align: center;
         color: #ffffff;
@@ -163,7 +163,7 @@ unset($_SESSION['application_submitted']);
         padding: 26px 30px 30px;
     }
     .cl-modal-ref-box {
-        background: #FAF6EE;
+        background: #FFF6F2;
         border: 1px dashed #E2D0B4;
         border-radius: 12px;
         padding: 14px 18px;
@@ -261,7 +261,7 @@ unset($_SESSION['application_submitted']);
         flex-wrap: wrap;
     }
     .cl-btn-primary {
-        background: #B37812;
+        background: #F1592A;
         color: #ffffff;
         font-weight: 700;
         padding: 12px 24px;
@@ -276,7 +276,7 @@ unset($_SESSION['application_submitted']);
         font-size: 13.5px;
     }
     .cl-btn-primary:hover {
-        background: #96600A;
+        background: #D4471B;
         color: #ffffff;
     }
     .cl-btn-secondary {
@@ -415,7 +415,7 @@ unset($_SESSION['application_submitted']);
         }
     }
         .header-banner {
-            background: linear-gradient(135deg, #1E1510 0%, #2A1D16 60%, #992E00 100%);
+            background: linear-gradient(135deg, #1E1510 0%, #2A1D16 60%, #B8380F 100%);
             padding: 36px 40px;
             color: #ffffff;
             text-align: center;
@@ -489,7 +489,7 @@ unset($_SESSION['application_submitted']);
         .form-input:focus, .form-select:focus, .form-textarea:focus {
             outline: none;
             border-color: var(--cl-gold);
-            box-shadow: 0 0 0 3px rgba(179,120,18,0.12);
+            box-shadow: 0 0 0 3px rgba(241,89,42,0.12);
         }
         .btn-register {
             width: 100%;
@@ -634,13 +634,13 @@ unset($_SESSION['application_submitted']);
             <div class="cl-modal-banner">
                 <button type="button" class="cl-modal-close-btn" onclick="closeSubmissionOverlay()" title="Close">&times;</button>
                 <div class="cl-modal-logo-wrap">
-                    <img src="<?php echo BASE_URL; ?>assets/images/logobottom.png" alt="Cinnamon Lanka" class="cl-modal-white-logo">
+                    <img src="<?php echo BASE_URL; ?>assets/images/logobottom.png" alt="AnyCart" class="cl-modal-white-logo">
                 </div>
                 <div class="cl-modal-icon-circle">
                     <i class="fas fa-check"></i>
                 </div>
                 <h2>Application Submitted Successfully!</h2>
-                <p>Thank you for applying to join Cinnamon Lanka's international export platform.</p>
+                <p>Thank you for applying to join AnyCart's international export platform.</p>
             </div>
 
             <div class="cl-modal-body">
@@ -720,10 +720,10 @@ unset($_SESSION['application_submitted']);
         <!-- LEFT COLUMN: Image Panel (Visible on Bigger Screens Only) -->
         <aside class="supplier-left-panel">
             <div class="supplier-img-box">
-                <img src="<?php echo BASE_URL; ?>assets/images/cinnamon-export-b2b.png" alt="Ceylon Cinnamon Export" class="supplier-hero-img" loading="lazy">
+                <img src="<?php echo BASE_URL; ?>assets/images/cinnamon-export-b2b.png" alt="AnyCart Supplier Network" class="supplier-hero-img" loading="lazy">
                 <div class="supplier-img-overlay">
                     <div class="supplier-img-title">Take Sri Lankan Craft &amp; Harvest to the World</div>
-                    <div class="supplier-img-sub">Join verified Cinnamon Lanka producers exporting premium Ceylon products to global markets.</div>
+                    <div class="supplier-img-sub">Join verified AnyCart producers exporting premium Ceylon products to global markets.</div>
                 </div>
             </div>
         </aside>
@@ -732,7 +732,7 @@ unset($_SESSION['application_submitted']);
         <div class="register-container">
             <div class="header-banner">
                 <h1>Sri Lankan Supplier Registration</h1>
-                <p>Join Cinnamon Lanka's international multi-vendor export platform. Connect your Ceylon products with verified global buyers.</p>
+                <p>Join AnyCart's international multi-vendor export platform. Connect your Ceylon products with verified global buyers.</p>
             </div>
 
         <div class="form-content">
@@ -835,7 +835,7 @@ unset($_SESSION['application_submitted']);
                 <div class="grid-2">
                     <div class="form-group">
                         <label class="form-label">City <span class="req">*</span></label>
-                        <input type="text" name="city" class="form-input" placeholder="e.g. Batapola / Galle / Colombo" value="<?php echo htmlspecialchars($oldData['city'] ?? ''); ?>" required>
+                        <input type="text" name="city" class="form-input" placeholder="e.g. Deniyaya / Galle / Colombo" value="<?php echo htmlspecialchars($oldData['city'] ?? ''); ?>" required>
                     </div>
                     <div class="form-group">
                         <label class="form-label">District / Province <span class="req">*</span></label>
@@ -848,7 +848,7 @@ unset($_SESSION['application_submitted']);
                     <i class="fas fa-file-shield"></i> 2. Verification & Compliance Documents
                 </div>
                 <p style="font-size:12.5px; color:#64748b; margin-bottom:14px;">
-                    In accordance with Sri Lankan export regulations and Cinnamon Lanka verification policy, suppliers must provide valid verification documents.
+                    In accordance with Sri Lankan export regulations and AnyCart verification policy, suppliers must provide valid verification documents.
                 </p>
 
                 <div class="grid-2">
@@ -888,7 +888,7 @@ unset($_SESSION['application_submitted']);
                     </div>
                     <div class="form-group">
                         <label class="form-label">Branch Name / Code <span class="req">*</span></label>
-                        <input type="text" name="bank_branch" class="form-input" placeholder="e.g. Batapola Branch" value="<?php echo htmlspecialchars($oldData['bank_branch'] ?? ''); ?>" required>
+                        <input type="text" name="bank_branch" class="form-input" placeholder="e.g. Deniyaya Branch" value="<?php echo htmlspecialchars($oldData['bank_branch'] ?? ''); ?>" required>
                     </div>
                 </div>
 

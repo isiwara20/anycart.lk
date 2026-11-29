@@ -58,7 +58,7 @@ $unsettled = $settlementDAL->getUnsettledSummary($supplierId);
         <div class="stat-card-inner" style="display:flex; justify-content:space-between; align-items:center;">
             <div class="stat-card-content">
                 <p style="font-size:12px; color:#64748b; font-weight:500; text-transform:uppercase;">Marketplace Fee (1%)</p>
-                <h3 style="font-size:22px; font-weight:700; color:#B37812; margin-top:4px;">
+                <h3 style="font-size:22px; font-weight:700; color:#F1592A; margin-top:4px;">
                     LKR <?php echo number_format($metrics['total_commission_deducted'] ?? 0, 2); ?>
                 </h3>
                 <span style="font-size:11.5px; color:#64748b;">Lowest export rate</span>
@@ -207,7 +207,7 @@ $unsettled = $settlementDAL->getUnsettledSummary($supplierId);
         <!-- Export Guidelines Card -->
         <div style="background:linear-gradient(135deg, #fdfbf7 0%, #fef3c7 100%); border:1px solid #fde68a; border-radius:12px; padding:20px;">
             <h4 style="font-size:14px; font-weight:700; color:#92400e; margin-bottom:8px;">
-                <i class="fas fa-stamp" style="margin-right:6px;"></i> Cinnamon Lanka Export Rules
+                <i class="fas fa-stamp" style="margin-right:6px;"></i> AnyCart Export Rules
             </h4>
             <ul style="font-size:12.5px; color:#78350f; padding-left:18px; line-height:1.6; margin:0;">
                 <li>Orders remain in <strong>Pending</strong> until courier waybill/receipt is uploaded.</li>

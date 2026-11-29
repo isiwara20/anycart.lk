@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $originalPrice = !empty($_POST['original_price']) ? (float)$_POST['original_price'] : null;
     $costPrice = isset($_POST['cost_price']) && $_POST['cost_price'] !== '' ? (float)$_POST['cost_price'] : null;
     $stock = (int)($_POST['stock'] ?? 0);
-    $author = trim($_POST['author'] ?? 'Cinnamon Lanka');
+    $author = trim($_POST['author'] ?? 'AnyCart');
     $status = $_POST['status'] ?? 'active';
     $featured = isset($_POST['featured']) ? 1 : 0;
     $hasVariations = isset($_POST['has_variations']) ? 1 : 0;
@@ -251,7 +251,7 @@ $adminName = $_SESSION['user_name'] ?? 'Admin';
     <link rel="apple-touch-icon" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $isEdit ? 'Edit Product' : 'Add Product'; ?> - Admin | Cinnamon Lanka</title>
+    <title><?php echo $isEdit ? 'Edit Product' : 'Add Product'; ?> - Admin | AnyCart</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -365,13 +365,13 @@ $adminName = $_SESSION['user_name'] ?? 'Admin';
             border-bottom: none;
         }
         .variation-skus-table tbody tr:hover {
-            background: #FDFBF8;
+            background: #FFFCFA;
         }
         .variation-skus-table tbody tr:nth-child(even) {
             background: #fcfcfd;
         }
         .variation-skus-table tbody tr:nth-child(even):hover {
-            background: #FDFBF8;
+            background: #FFFCFA;
         }
         .variation-combo-cell {
             min-width: 0;
@@ -451,12 +451,12 @@ $adminName = $_SESSION['user_name'] ?? 'Admin';
         }
         .variation-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
         .variation-chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-        .variation-chip { background: #FAF6EE; color: #96600A; border: 1px solid #e8dcf8; padding: 4px 10px; border-radius: 999px; font-size: 11px; }
-        .btn-variation { border: 1px dashed #c4b5fd; background: #FDFBF8; color: #96600A; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
-        .btn-variation:hover { background: #FAF6EE; }
+        .variation-chip { background: #FFF6F2; color: #D4471B; border: 1px solid #e8dcf8; padding: 4px 10px; border-radius: 999px; font-size: 11px; }
+        .btn-variation { border: 1px dashed #c4b5fd; background: #FFFCFA; color: #D4471B; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .btn-variation:hover { background: #FFF6F2; }
         #variationsSection[hidden] { display: none !important; }
         .variation-guide {
-            background: linear-gradient(135deg, #FDFBF8 0%, #FAF6EE 100%);
+            background: linear-gradient(135deg, #FFFCFA 0%, #FFF6F2 100%);
             border: 1px solid #e8dcf8;
             border-radius: 14px;
             padding: 16px 18px;
@@ -466,7 +466,7 @@ $adminName = $_SESSION['user_name'] ?? 'Admin';
             margin: 0 0 10px;
             font-size: 14px;
             font-weight: 700;
-            color: #96600A;
+            color: #D4471B;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -731,7 +731,7 @@ $adminName = $_SESSION['user_name'] ?? 'Admin';
                                 <div class="form-group">
                                     <label for="author">Author</label>
                                     <input type="text" id="author" name="author" class="form-control" 
-                                           value="<?php echo htmlspecialchars($editProduct['author'] ?? 'Cinnamon Lanka'); ?>">
+                                           value="<?php echo htmlspecialchars($editProduct['author'] ?? 'AnyCart'); ?>">
                                 </div>
                                 
                                 <div class="form-group">
@@ -1021,10 +1021,10 @@ $adminName = $_SESSION['user_name'] ?? 'Admin';
     }
 
     function parseColorValue(value) {
-        if (!value) return { label: '', hex: '#B37812' };
+        if (!value) return { label: '', hex: '#F1592A' };
         if (value.indexOf('|') !== -1) {
             var parts = value.split('|');
-            return { label: parts[0].trim(), hex: parts[1].trim() || '#B37812' };
+            return { label: parts[0].trim(), hex: parts[1].trim() || '#F1592A' };
         }
         if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value)) {
             return { label: value.toUpperCase(), hex: value };
@@ -1092,7 +1092,7 @@ $adminName = $_SESSION['user_name'] ?? 'Admin';
                 valuesWrap.innerHTML =
                     '<div class="color-picker-panel">' +
                         '<div class="color-add-row">' +
-                            '<input type="color" class="variation-color-input" data-index="' + index + '" value="#B37812">' +
+                            '<input type="color" class="variation-color-input" data-index="' + index + '" value="#F1592A">' +
                             '<input type="text" class="form-control variation-color-label" data-index="' + index + '" placeholder="Color name (e.g. Purple, Pink)">' +
                             '<button type="button" class="btn-secondary variation-color-add" data-index="' + index + '"><i class="fas fa-plus"></i> Add</button>' +
                         '</div>' +

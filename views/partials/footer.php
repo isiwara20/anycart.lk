@@ -8,7 +8,7 @@
                     <div class="footer-col footer-brand-col">
                         <div class="footer-brand-name">
                             <?php echo render_asset_image('assets/images/logobottom.png', [
-                                'alt' => 'Cinnamon Lanka',
+                                'alt' => store_display_name(),
                                 'class' => 'footer-logo-img',
                                 'loading' => 'lazy',
                                 'width' => '180',
@@ -16,7 +16,7 @@
                                 'style' => 'height:72px;max-height:76px;width:auto;object-fit:contain;'
                             ]); ?>
                         </div>
-                        <p class="brand-desc" style="text-align: justify;"><?php echo STORE_DOMAIN; ?> is your trusted destination for 100% pure, authentic Ceylon cinnamon. From exquisite Alba quills and organic cinnamon powder to essential oils and handcrafted spice products, we deliver the true taste and aroma of Sri Lanka worldwide.</p>
+                        <p class="brand-desc" style="text-align: justify;"><?php echo STORE_DOMAIN; ?> is your trusted online shopping destination. Delivering quality products right at your doorstep across Sri Lanka with fast, secure and reliable service.</p>
                         <div class="footer-contact">
                             <p class="footer-contact-line">
                                 <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
@@ -156,7 +156,7 @@
                     allowfullscreen=""
                     loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade"
-                    title="Cinnamon Lanka store location map"></iframe>
+                    title="<?php echo htmlspecialchars(store_display_name()); ?> store location map"></iframe>
             </div>
             <?php if (store_map_open_url() !== ''): ?>
             <a href="<?php echo htmlspecialchars(store_map_open_url()); ?>" target="_blank" rel="noopener noreferrer" class="footer-map-open-btn" data-turbo="false">
@@ -249,7 +249,7 @@
         align-items: center;
         gap: 8px;
     }
-    .footer-map-modal h3 i { color: #B37812; }
+    .footer-map-modal h3 i { color: #F1592A; }
     .footer-map-address {
         font-size: 13px;
         color: #666;
@@ -269,7 +269,7 @@
         align-items: center;
         gap: 8px;
         padding: 11px 18px;
-        background: linear-gradient(135deg, #96600A, #B37812);
+        background: linear-gradient(135deg, #D4471B, #F1592A);
         color: #fff;
         border-radius: 10px;
         font-size: 13px;
@@ -761,8 +761,8 @@
     .subscribe-modal-icon { font-size:48px; margin-bottom:16px; }
     .subscribe-modal h3 { font-size:20px; font-weight:700; color:#0d1137; margin-bottom:8px; }
     .subscribe-modal p { font-size:13px; color:#666; line-height:1.6; margin-bottom:24px; }
-    .subscribe-modal-btn { padding:12px 30px; background:linear-gradient(135deg,#96600A,#B37812); color:#fff; border:none; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; font-weight:600; cursor:pointer; transition:all 0.2s; }
-    .subscribe-modal-btn:hover { transform:translateY(-1px); box-shadow:0 4px 14px rgba(179,120,18,0.3); }
+    .subscribe-modal-btn { padding:12px 30px; background:linear-gradient(135deg,#D4471B,#F1592A); color:#fff; border:none; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; font-weight:600; cursor:pointer; transition:all 0.2s; }
+    .subscribe-modal-btn:hover { transform:translateY(-1px); box-shadow:0 4px 14px rgba(241,89,42,0.3); }
     </style>
 
     <?php 

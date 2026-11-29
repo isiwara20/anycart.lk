@@ -57,13 +57,13 @@ $pendingWithoutReceipt = (int)$pendingStmt->fetch()['cnt'];
     <link rel="apple-touch-icon" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Courier Receipts Verification - Admin | Cinnamon Lanka</title>
+    <title>Courier Receipts Verification - Admin | AnyCart</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        :root { --cl-gold: #B37812; --cl-dark: #1E1510; }
+        :root { --cl-gold: #F1592A; --cl-dark: #1E1510; }
         .cl-badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; display: inline-block; }
         .badge-success { background: #dcfce7; color: #15803d; }
         .badge-warning { background: #fef3c7; color: #b45309; }
@@ -122,14 +122,14 @@ $pendingWithoutReceipt = (int)$pendingStmt->fetch()['cnt'];
                                     <?php foreach ($ordersWithReceipts as $o): ?>
                                         <tr style="border-bottom:1px solid #f1f5f9;">
                                             <td style="padding:14px 18px;">
-                                                <a href="order-detail.php?id=<?php echo $o['id']; ?>" style="font-weight:700; color:var(--admin-btn-color, #B37812); text-decoration:none;">
+                                                <a href="order-detail.php?id=<?php echo $o['id']; ?>" style="font-weight:700; color:var(--admin-btn-color, #F1592A); text-decoration:none;">
                                                     #<?php echo htmlspecialchars($o['order_number']); ?>
                                                 </a>
                                                 <div style="font-size:11px; color:#64748b;"><?php echo date('M d, Y', strtotime($o['created_at'])); ?></div>
                                             </td>
                                             <td style="padding:14px 18px;">
-                                                <div style="font-weight:600; color:#1E1510;"><?php echo htmlspecialchars($o['business_name'] ?: $o['supplier_full_name'] ?: 'Cinnamon Lanka Estate'); ?></div>
-                                                <span style="font-size:11px; color:var(--admin-btn-color, #B37812); font-family:monospace;"><?php echo htmlspecialchars($o['supplier_code'] ?? 'SL-SUP-1001'); ?></span>
+                                                <div style="font-weight:600; color:#1E1510;"><?php echo htmlspecialchars($o['business_name'] ?: $o['supplier_full_name'] ?: 'AnyCart Estate'); ?></div>
+                                                <span style="font-size:11px; color:var(--admin-btn-color, #F1592A); font-family:monospace;"><?php echo htmlspecialchars($o['supplier_code'] ?? 'SL-SUP-1001'); ?></span>
                                             </td>
                                             <td style="padding:14px 18px;">
                                                 <strong style="color:#1E1510;"><?php echo htmlspecialchars($o['courier_company'] ?? 'DHL Express'); ?></strong>
@@ -141,7 +141,7 @@ $pendingWithoutReceipt = (int)$pendingStmt->fetch()['cnt'];
                                             </td>
                                             <td style="padding:14px 18px;">
                                                 <?php if (!empty($o['courier_receipt_path'])): ?>
-                                                    <a href="<?php echo BASE_URL . $o['courier_receipt_path']; ?>" target="_blank" style="color:var(--admin-btn-color, #B37812); font-weight:600; text-decoration:none; font-size:12.5px;">
+                                                    <a href="<?php echo BASE_URL . $o['courier_receipt_path']; ?>" target="_blank" style="color:var(--admin-btn-color, #F1592A); font-weight:600; text-decoration:none; font-size:12.5px;">
                                                         <i class="fas fa-file-pdf"></i> View Receipt File
                                                     </a>
                                                 <?php else: ?>
@@ -162,7 +162,7 @@ $pendingWithoutReceipt = (int)$pendingStmt->fetch()['cnt'];
                                                 </span>
                                             </td>
                                             <td style="padding:14px 18px; text-align:right;">
-                                                <button onclick="openVerifyModal(<?php echo htmlspecialchars(json_encode($o)); ?>)" style="background:var(--admin-btn-color, #B37812); color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:12px; cursor:pointer; font-weight:600;">
+                                                <button onclick="openVerifyModal(<?php echo htmlspecialchars(json_encode($o)); ?>)" style="background:var(--admin-btn-color, #F1592A); color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:12px; cursor:pointer; font-weight:600;">
                                                     <i class="fas fa-check-circle"></i> Verify / Update Status
                                                 </button>
                                             </td>
@@ -205,7 +205,7 @@ $pendingWithoutReceipt = (int)$pendingStmt->fetch()['cnt'];
 
                 <div style="display:flex; justify-content:flex-end; gap:10px;">
                     <button type="button" onclick="document.getElementById('verifyModal').style.display='none'" style="padding:10px 16px; border:1px solid #cbd5e1; background:#fff; border-radius:6px; cursor:pointer;">Cancel</button>
-                    <button type="submit" style="background:var(--admin-btn-color, #B37812); color:#fff; border:none; padding:10px 20px; border-radius:6px; font-weight:600; cursor:pointer;">Confirm Verification</button>
+                    <button type="submit" style="background:var(--admin-btn-color, #F1592A); color:#fff; border:none; padding:10px 20px; border-radius:6px; font-weight:600; cursor:pointer;">Confirm Verification</button>
                 </div>
             </form>
         </div>

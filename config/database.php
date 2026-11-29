@@ -7,7 +7,7 @@
 class Database {
     private $host = "127.0.0.1";
     private $port = "3306";
-    private $db_name = "cinnamon_db";
+    private $db_name = "anycart_db";
     private $username = "root";
     private $password = "";
     private $conn;
@@ -46,6 +46,16 @@ class Database {
         $this->conn = $this->connectToDatabase($this->db_name, $pdoOptions);
         if ($this->conn !== null) {
             return $this->conn;
+        }
+
+        // Try fallback database (cinnamon_db) if anycart_db not yet imported
+        if ($this->db_name !== 'cinnamon_db') {
+            $fallbackConn = $this->connectToDatabase('cinnamon_db', $pdoOptions);
+            if ($fallbackConn !== null) {
+                $this->db_name = 'cinnamon_db';
+                $this->conn = $fallbackConn;
+                return $this->conn;
+            }
         }
 
         // 2) If target DB does not exist yet, try to create it and reconnect.

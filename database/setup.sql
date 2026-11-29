@@ -1,10 +1,10 @@
 -- ==========================================
--- Cinnamon Lanka E-Commerce Database Setup
+-- AnyCart E-Commerce Database Setup
 -- Run this in phpMyAdmin (SQL tab) or: mysql -u root -p < database/setup.sql
 -- ==========================================
 
-CREATE DATABASE IF NOT EXISTS cinnamon_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE cinnamon_db;
+CREATE DATABASE IF NOT EXISTS anycart_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE anycart_db;
 
 -- ==========================================
 -- CORE TABLES
@@ -95,7 +95,7 @@ CREATE TABLE IF NOT EXISTS products (
     stock INT DEFAULT 0,
     image VARCHAR(255) NULL,
     images TEXT NULL,
-    author VARCHAR(100) DEFAULT 'Cinnamon Lanka',
+    author VARCHAR(100) DEFAULT 'AnyCart',
     status ENUM('active', 'inactive') DEFAULT 'active',
     featured TINYINT(1) DEFAULT 0,
     sort_order INT DEFAULT 0,
@@ -391,22 +391,22 @@ CREATE TABLE IF NOT EXISTS chat_messages (
 -- DEFAULT DATA
 -- ==========================================
 
--- Default admin (email: info@cinnamonlanka.com, password: Admin@123)
+-- Default admin (email: info@anycart.lk, password: Admin@123)
 INSERT INTO admins (name, email, password, role) VALUES
-('Cinnamon Lanka Admin', 'info@cinnamonlanka.com', '$2y$10$8WxYfKzR1t5J5rQXtHkVxOZ1xGfF5HXJN0q5v5PJZV9b0kFz5XQWK', 'super_admin')
+('AnyCart Admin', 'info@anycart.lk', '$2y$10$8WxYfKzR1t5J5rQXtHkVxOZ1xGfF5HXJN0q5v5PJZV9b0kFz5XQWK', 'super_admin')
 ON DUPLICATE KEY UPDATE name = VALUES(name);
 
 -- Store & system settings
 INSERT INTO site_settings (setting_key, value) VALUES
-('store_name', 'Cinnamon Lanka'),
-('store_tagline', 'Premium Ceylon Cinnamon'),
-('store_email', 'info@cinnamonlanka.com'),
-('public_site_url', 'https://cinnamonlanka.com'),
-('store_phone', '+94777776492'),
-('whatsapp_number', '+94777776492'),
-('store_address', 'No. 197/1, Pollawwa, Batapola'),
-('owner_name', 'Udaya Isantha'),
-('owner_company', 'Cinnamon Lanka (Pvt) Ltd'),
+('store_name', 'AnyCart'),
+('store_tagline', 'at your doorstep'),
+('store_email', 'info@anycart.lk'),
+('public_site_url', 'https://anycart.lk'),
+('store_phone', '0779642146'),
+('whatsapp_number', '0779642146'),
+('store_address', 'No:35, Jana udana Gammanaya, Viharahena RD, Deniyaya'),
+('owner_name', 'G Jonathan Dilukshan'),
+('owner_company', 'AnyCart'),
 ('owner_title', 'Owner'),
 ('low_stock_threshold', '5'),
 ('delivery_fee', '350'),
@@ -447,17 +447,17 @@ INSERT INTO subcategories (category_id, name, slug, status) VALUES
 (6, 'Luxury Gift Boxes', 'luxury-gift-boxes', 'active')
 ON DUPLICATE KEY UPDATE name = VALUES(name);
 
--- Featured Cinnamon Products
+-- Featured Products
 INSERT INTO products (category_id, name, slug, description, price, original_price, stock, author, status, featured, sort_order) VALUES
-(1, 'Alba Grade Pure Ceylon Cinnamon Quills (100g)', 'alba-grade-ceylon-cinnamon-quills-100g', 'The highest prize grade of Ceylon Cinnamon. Slender pencil-thin quills with smooth golden-brown layers, delicate sweet taste, and exceptionally low coumarin levels.', 1850.00, 2200.00, 50, 'Cinnamon Lanka', 'active', 1, 1),
-(1, 'C5 Special Ceylon Cinnamon Sticks (250g)', 'c5-special-ceylon-cinnamon-sticks-250g', 'Premium export-grade C5 Special cinnamon quills grown and hand-rolled in Batapola, Sri Lanka. Highly aromatic and ideal for culinary and daily wellness use.', 2400.00, 2800.00, 75, 'Cinnamon Lanka', 'active', 1, 2),
-(2, 'Pure Organic Ceylon Cinnamon Powder (200g)', 'pure-organic-ceylon-cinnamon-powder-200g', '100% pure authentic Ceylon cinnamon finely ground from freshly harvested bark. Free from cassia, artificial colors, and chemical additives.', 1250.00, 1500.00, 120, 'Cinnamon Lanka', 'active', 1, 3),
-(3, 'Pure Ceylon Cinnamon Bark Essential Oil (15ml)', 'pure-ceylon-cinnamon-bark-essential-oil-15ml', 'Concentrated steam-distilled essential oil from true Ceylon cinnamon bark. Powerful natural aroma, warm spicy notes, and therapeutic grade quality.', 3500.00, 4000.00, 30, 'Cinnamon Lanka', 'active', 1, 4),
-(4, 'Ceylon Cinnamon Wellness Herbal Tea (25 Bags)', 'ceylon-cinnamon-wellness-herbal-tea-25-bags', 'Naturally caffeine-free herbal infusion crafted with pure Ceylon cinnamon. A soothing brew offering digestive and metabolism support.', 950.00, 1150.00, 80, 'Cinnamon Lanka', 'active', 1, 5),
-(6, 'Ceylon Cinnamon Connoisseur Gift Hamper', 'ceylon-cinnamon-connoisseur-gift-hamper', 'A luxury handcrafted gift box featuring Alba cinnamon quills, pure ground cinnamon, cinnamon leaf oil, and cinnamon wellness tea.', 5800.00, 6500.00, 25, 'Cinnamon Lanka', 'active', 1, 6)
+(1, 'Alba Grade Pure Ceylon Cinnamon Quills (100g)', 'alba-grade-ceylon-cinnamon-quills-100g', 'The highest prize grade of Ceylon Cinnamon. Slender pencil-thin quills with smooth golden-brown layers, delicate sweet taste, and exceptionally low coumarin levels.', 1850.00, 2200.00, 50, 'AnyCart', 'active', 1, 1),
+(1, 'C5 Special Ceylon Cinnamon Sticks (250g)', 'c5-special-ceylon-cinnamon-sticks-250g', 'Premium export-grade C5 Special cinnamon quills grown and hand-rolled in Deniyaya, Sri Lanka. Highly aromatic and ideal for culinary and daily wellness use.', 2400.00, 2800.00, 75, 'AnyCart', 'active', 1, 2),
+(2, 'Pure Organic Ceylon Cinnamon Powder (200g)', 'pure-organic-ceylon-cinnamon-powder-200g', '100% pure authentic Ceylon cinnamon finely ground from freshly harvested bark. Free from cassia, artificial colors, and chemical additives.', 1250.00, 1500.00, 120, 'AnyCart', 'active', 1, 3),
+(3, 'Pure Ceylon Cinnamon Bark Essential Oil (15ml)', 'pure-ceylon-cinnamon-bark-essential-oil-15ml', 'Concentrated steam-distilled essential oil from true Ceylon cinnamon bark. Powerful natural aroma, warm spicy notes, and therapeutic grade quality.', 3500.00, 4000.00, 30, 'AnyCart', 'active', 1, 4),
+(4, 'Ceylon Cinnamon Wellness Herbal Tea (25 Bags)', 'ceylon-cinnamon-wellness-herbal-tea-25-bags', 'Naturally caffeine-free herbal infusion crafted with pure Ceylon cinnamon. A soothing brew offering digestive and metabolism support.', 950.00, 1150.00, 80, 'AnyCart', 'active', 1, 5),
+(6, 'Ceylon Cinnamon Connoisseur Gift Hamper', 'ceylon-cinnamon-connoisseur-gift-hamper', 'A luxury handcrafted gift box featuring Alba cinnamon quills, pure ground cinnamon, cinnamon leaf oil, and cinnamon wellness tea.', 5800.00, 6500.00, 25, 'AnyCart', 'active', 1, 6)
 ON DUPLICATE KEY UPDATE name = VALUES(name);
 
 -- Banners
 INSERT INTO banners (title, image, link, sort_order, status) VALUES
-('100% Pure Ceylon Cinnamon - Handcrafted in Batapola', 'assets/images/logo.png', 'shop.php', 1, 'active')
+('AnyCart - Quality Products at Your Doorstep', 'assets/images/logo.png', 'shop.php', 1, 'active')
 ON DUPLICATE KEY UPDATE title = VALUES(title);

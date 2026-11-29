@@ -26,7 +26,7 @@ require_once __DIR__ . '/views/partials/header.php';
 ?>
 
 <style>
-/* ===== Track Order — Cinnamon Lanka Theme ===== */
+/* ===== Track Order — AnyCart Theme ===== */
 .track-hero {
     position: relative;
     padding: clamp(40px, 6vw, 56px) 0 clamp(48px, 7vw, 64px);
@@ -49,7 +49,7 @@ require_once __DIR__ . '/views/partials/header.php';
 }
 .track-hero-overlay {
     background:
-        linear-gradient(120deg, rgba(30, 21, 16, 0.88) 0%, rgba(56, 32, 16, 0.78) 45%, rgba(179, 120, 18, 0.55) 100%),
+        linear-gradient(120deg, rgba(30, 21, 16, 0.88) 0%, rgba(56, 32, 16, 0.78) 45%, rgba(241, 89, 42, 0.55) 100%),
         linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.55) 100%);
 }
 .track-hero::before,
@@ -71,7 +71,7 @@ require_once __DIR__ . '/views/partials/header.php';
     height: min(300px, 60vw);
     bottom: -120px;
     left: -60px;
-    background: radial-gradient(circle, rgba(179,120,18,0.15) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(241,89,42,0.15) 0%, transparent 70%);
 }
 .track-hero-inner { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
 .track-hero-badge {
@@ -119,7 +119,7 @@ require_once __DIR__ . '/views/partials/header.php';
     border-radius: 16px;
     padding: 28px 30px;
     margin-bottom: 24px;
-    box-shadow: 0 10px 30px rgba(179, 120, 18, 0.08);
+    box-shadow: 0 10px 30px rgba(241, 89, 42, 0.08);
 }
 .track-search-form { display: flex; gap: 12px; }
 .track-search-form input {
@@ -135,14 +135,14 @@ require_once __DIR__ . '/views/partials/header.php';
     background: #FFFAF5;
 }
 .track-search-form input:focus {
-    border-color: #B37812;
+    border-color: #F1592A;
     background: #fff;
-    box-shadow: 0 0 0 3px rgba(179, 120, 18, 0.15);
+    box-shadow: 0 0 0 3px rgba(241, 89, 42, 0.15);
 }
 .track-search-form input::placeholder { text-transform: none; color: #aaa; }
 .track-search-form button {
     padding: 15px 32px;
-    background: linear-gradient(135deg, #B37812, #8C5B09);
+    background: linear-gradient(135deg, #F1592A, #8C5B09);
     color: #fff;
     border: none;
     border-radius: 12px;
@@ -154,12 +154,12 @@ require_once __DIR__ . '/views/partials/header.php';
     align-items: center;
     gap: 8px;
     transition: all 0.3s;
-    box-shadow: 0 4px 16px rgba(179, 120, 18, 0.28);
+    box-shadow: 0 4px 16px rgba(241, 89, 42, 0.28);
     white-space: nowrap;
 }
 .track-search-form button:hover {
-    background: linear-gradient(135deg, #8C5B09, #B37812);
-    box-shadow: 0 6px 22px rgba(179, 120, 18, 0.35);
+    background: linear-gradient(135deg, #8C5B09, #F1592A);
+    box-shadow: 0 6px 22px rgba(241, 89, 42, 0.35);
     transform: translateY(-1px);
 }
 
@@ -169,7 +169,7 @@ require_once __DIR__ . '/views/partials/header.php';
     border: 1px solid #FFE7D9;
     border-radius: 16px;
     padding: 32px;
-    box-shadow: 0 8px 24px rgba(179, 120, 18, 0.06);
+    box-shadow: 0 8px 24px rgba(241, 89, 42, 0.06);
 }
 .track-order-header {
     display: flex;
@@ -182,7 +182,7 @@ require_once __DIR__ . '/views/partials/header.php';
 .track-order-header h2 { font-size: 17px; font-weight: 700; color: #1E1510; }
 .track-order-header .order-date {
     font-size: 12px;
-    color: #B37812;
+    color: #F1592A;
     background: #FFF9F3;
     border: 1px solid #F1E2CE;
     padding: 6px 14px;
@@ -215,7 +215,7 @@ require_once __DIR__ . '/views/partials/header.php';
     top: 24px;
     left: 50px;
     height: 4px;
-    background: linear-gradient(90deg, #B37812, #D4AF37);
+    background: linear-gradient(90deg, #F1592A, #FF7A45);
     z-index: 2;
     border-radius: 4px;
     animation: progressGrow 1.2s ease-out forwards;
@@ -243,18 +243,18 @@ require_once __DIR__ . '/views/partials/header.php';
     justify-content: center;
     margin: 0 auto 12px;
     font-size: 16px;
-    color: #B37812;
+    color: #F1592A;
     transition: all 0.4s ease;
-    box-shadow: 0 2px 8px rgba(179, 120, 18, 0.08);
+    box-shadow: 0 2px 8px rgba(241, 89, 42, 0.08);
 }
 .timeline-step.active .timeline-dot {
-    background: linear-gradient(135deg, #B37812, #D4AF37);
-    border-color: #B37812;
+    background: linear-gradient(135deg, #F1592A, #FF7A45);
+    border-color: #F1592A;
     color: #fff;
-    box-shadow: 0 4px 16px rgba(179, 120, 18, 0.35);
+    box-shadow: 0 4px 16px rgba(241, 89, 42, 0.35);
     animation: dotPulse 0.6s ease-out;
 }
-.timeline-step.active .timeline-label { color: #B37812; font-weight: 600; }
+.timeline-step.active .timeline-label { color: #F1592A; font-weight: 600; }
 .timeline-step.cancelled .timeline-dot {
     background: #ef4444;
     border-color: #ef4444;
@@ -286,7 +286,7 @@ require_once __DIR__ . '/views/partials/header.php';
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #B37812;
+    color: #F1592A;
     margin-bottom: 12px;
     font-weight: 700;
 }
@@ -324,14 +324,14 @@ require_once __DIR__ . '/views/partials/header.php';
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #B37812;
+    color: #F1592A;
     font-size: 18px;
     flex-shrink: 0;
 }
 .track-item-info { flex: 1; }
 .track-item-info h4 { font-size: 13px; font-weight: 600; color: #1E1510; margin-bottom: 2px; }
 .track-item-info span { font-size: 11px; color: #888; }
-.track-item-price { font-size: 14px; font-weight: 700; color: #B37812; white-space: nowrap; }
+.track-item-price { font-size: 14px; font-weight: 700; color: #F1592A; white-space: nowrap; }
 
 /* Empty / Info State */
 .track-info-state { text-align: center; padding: 40px 28px; }
@@ -346,7 +346,7 @@ require_once __DIR__ . '/views/partials/header.php';
     margin: 0 auto 20px;
     border: 2px solid #F1E2CE;
 }
-.track-info-icon i { font-size: 28px; color: #B37812; }
+.track-info-icon i { font-size: 28px; color: #F1592A; }
 .track-info-state h3 { font-size: 16px; font-weight: 700; color: #1E1510; margin-bottom: 8px; }
 .track-info-state > p {
     font-size: 13px;
@@ -367,9 +367,9 @@ require_once __DIR__ . '/views/partials/header.php';
     margin: 0 auto 8px;
     font-size: 18px;
 }
-.track-info-step-icon.purple { background: #FFF9F3; color: #B37812; border: 1px solid #F1E2CE; }
+.track-info-step-icon.purple { background: #FFF9F3; color: #F1592A; border: 1px solid #F1E2CE; }
 .track-info-step-icon.violet { background: #FAF0E2; color: #8C5B09; border: 1px solid #F1E2CE; }
-.track-info-step-icon.lavender { background: #FFFDF9; color: #B37812; border: 1px solid #FFE7D9; }
+.track-info-step-icon.lavender { background: #FFFDF9; color: #F1592A; border: 1px solid #FFE7D9; }
 .track-info-step-icon.done { background: #ecfdf5; color: #16a34a; }
 .track-info-step span { font-size: 11px; color: #666; font-weight: 500; }
 
@@ -380,7 +380,7 @@ require_once __DIR__ . '/views/partials/header.php';
     margin-top: 24px;
     font-size: 12px;
     font-weight: 600;
-    color: #B37812;
+    color: #F1592A;
     text-decoration: none;
 }
 .track-help-link:hover { color: #8C5B09; }
@@ -396,7 +396,7 @@ require_once __DIR__ . '/views/partials/header.php';
     align-items: center;
     gap: 8px;
 }
-.track-testimonial h3 i { color: #B37812; }
+.track-testimonial h3 i { color: #F1592A; }
 .track-testimonial > p { font-size: 12px; color: #888; margin-bottom: 18px; }
 .track-testimonial textarea {
     width: 100%;
@@ -411,9 +411,9 @@ require_once __DIR__ . '/views/partials/header.php';
     transition: all 0.3s;
 }
 .track-testimonial textarea:focus {
-    border-color: #B37812;
+    border-color: #F1592A;
     background: #fff;
-    box-shadow: 0 0 0 3px rgba(179, 120, 18, 0.15);
+    box-shadow: 0 0 0 3px rgba(241, 89, 42, 0.15);
 }
 .track-testimonial label { font-size: 12px; font-weight: 600; color: #333; display: block; margin-bottom: 6px; }
 .btn-track-submit {
@@ -421,7 +421,7 @@ require_once __DIR__ . '/views/partials/header.php';
     align-items: center;
     gap: 8px;
     padding: 11px 24px;
-    background: linear-gradient(135deg, #B37812, #8C5B09);
+    background: linear-gradient(135deg, #F1592A, #8C5B09);
     color: #fff;
     border: none;
     border-radius: 10px;
@@ -430,11 +430,11 @@ require_once __DIR__ . '/views/partials/header.php';
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s;
-    box-shadow: 0 4px 14px rgba(179, 120, 18, 0.28);
+    box-shadow: 0 4px 14px rgba(241, 89, 42, 0.28);
 }
 .btn-track-submit:hover {
-    background: linear-gradient(135deg, #8C5B09, #B37812);
-    box-shadow: 0 6px 20px rgba(179, 120, 18, 0.35);
+    background: linear-gradient(135deg, #8C5B09, #F1592A);
+    box-shadow: 0 6px 20px rgba(241, 89, 42, 0.35);
     transform: translateY(-1px);
 }
 .track-success-msg {
@@ -452,11 +452,11 @@ require_once __DIR__ . '/views/partials/header.php';
 .testimonial-stars label { cursor: pointer; font-size: 1.4rem; color: #ddd; transition: color 0.15s; }
 .testimonial-stars input:checked ~ label,
 .testimonial-stars label:hover,
-.testimonial-stars label:hover ~ label { color: #D4AF37; }
+.testimonial-stars label:hover ~ label { color: #FF7A45; }
 
 /* Not Found */
 .track-not-found { text-align: center; padding: 40px; }
-.track-not-found i { font-size: 3rem; color: #D4AF37; margin-bottom: 14px; }
+.track-not-found i { font-size: 3rem; color: #FF7A45; margin-bottom: 14px; }
 .track-not-found h3 { font-size: 16px; color: #1E1510; margin-bottom: 6px; }
 .track-not-found p { font-size: 13px; color: #888; }
 

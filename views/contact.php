@@ -1,6 +1,6 @@
 <?php
-$pageTitle = "Contact Us - Cinnamon Lanka";
 require_once __DIR__ . '/../config/app.php';
+$pageTitle = "Contact Us - " . store_display_name();
 require_once __DIR__ . '/../helpers/sms.php';
 require_once __DIR__ . '/partials/header.php';
 
@@ -29,7 +29,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
 .etr-contact-hero {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, rgba(36, 23, 14, 0.95) 0%, rgba(179, 120, 18, 0.93) 55%, rgba(212, 175, 55, 0.92) 100%);
+    background: linear-gradient(135deg, rgba(36, 23, 14, 0.95) 0%, rgba(241, 89, 42, 0.93) 55%, rgba(212, 175, 55, 0.92) 100%);
     color: #fff;
     padding: clamp(56px, 8vw, 92px) 0;
 }
@@ -49,7 +49,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
 }
 .etr-contact-hero-overlay {
     background:
-        linear-gradient(120deg, rgba(40, 16, 3, 0.84) 0%, rgba(84, 31, 6, 0.7) 35%, rgba(179, 120, 18, 0.46) 100%),
+        linear-gradient(120deg, rgba(40, 16, 3, 0.84) 0%, rgba(84, 31, 6, 0.7) 35%, rgba(241, 89, 42, 0.46) 100%),
         linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.45));
 }
 .etr-contact-hero .container {
@@ -113,7 +113,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
 }
 .etr-contact-btn.primary {
     background: #fff;
-    color: #B37812;
+    color: #F1592A;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
 }
 .etr-contact-btn.secondary {
@@ -178,7 +178,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     background: #fff;
     border: 1px solid #EFE0CA;
     border-radius: 18px;
-    box-shadow: 0 14px 32px rgba(179, 120, 18, 0.08);
+    box-shadow: 0 14px 32px rgba(241, 89, 42, 0.08);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -190,8 +190,8 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
 }
 .etr-contact-quick-item:hover {
     transform: translateY(-2px);
-    border-color: #B37812;
-    box-shadow: 0 18px 36px rgba(179, 120, 18, 0.12);
+    border-color: #F1592A;
+    box-shadow: 0 18px 36px rgba(241, 89, 42, 0.12);
     color: inherit;
 }
 .etr-contact-quick-item > i {
@@ -199,7 +199,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     height: 46px;
     border-radius: 14px;
     background: #FFF1E9;
-    color: #B37812;
+    color: #F1592A;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -208,7 +208,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     transition: background 0.2s, color 0.2s, transform 0.2s;
 }
 .etr-contact-quick-item:hover > i {
-    background: #B37812;
+    background: #F1592A;
     color: #fff;
     transform: scale(1.05);
 }
@@ -247,7 +247,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
 .etr-contact-quick-item .lumak-contact-phone--compact {
     font-size: 12.5px;
     font-weight: 700;
-    color: #B37812;
+    color: #F1592A;
     text-decoration: none;
     display: inline-flex;
     flex-wrap: wrap;
@@ -256,7 +256,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
 .etr-contact-quick-item .etr-contact-quick-phones .hotline-num-seg {
     font-size: 12.5px;
     font-weight: 700;
-    color: #B37812;
+    color: #F1592A;
 }
 .etr-contact-body {
     padding: 56px 0 80px;
@@ -273,7 +273,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #B37812;
+    color: #F1592A;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -312,7 +312,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     border: 1px solid #FFE7D9;
     border-radius: 18px;
     padding: 22px 20px;
-    box-shadow: 0 12px 30px rgba(179, 120, 18, 0.06);
+    box-shadow: 0 12px 30px rgba(241, 89, 42, 0.06);
     transition: transform 0.2s ease, border-color 0.2s ease;
 }
 .etr-contact-info-card:hover {
@@ -325,7 +325,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     flex-shrink: 0;
     border-radius: 14px;
     background: #FFF1E9;
-    color: #B37812;
+    color: #F1592A;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -348,7 +348,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     margin: 0;
 }
 .etr-contact-info-content a {
-    color: #B37812;
+    color: #F1592A;
     font-weight: 600;
     text-decoration: none;
 }
@@ -368,7 +368,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     font-variant-numeric: tabular-nums;
     font-size: 14px;
     font-weight: 700;
-    color: #B37812;
+    color: #F1592A;
     text-decoration: none;
     line-height: 1.3;
     letter-spacing: 0.01em;
@@ -379,16 +379,16 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     padding: 2px 0;
 }
 .etr-contact-phone:hover {
-    color: #96600A;
+    color: #D4471B;
     text-decoration: none;
 }
 .etr-contact-phone:hover .hotline-num-seg {
-    color: #96600A;
+    color: #D4471B;
 }
 .etr-contact-phone .hotline-num-seg {
     display: block;
     font-weight: 700;
-    color: #B37812;
+    color: #F1592A;
 }
 .etr-contact-social {
     display: flex;
@@ -402,7 +402,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     border-radius: 50%;
     background: #FFF1E9;
     border: 1px solid #EFE0CA;
-    color: #B37812;
+    color: #F1592A;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -411,8 +411,8 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     transition: all 0.2s;
 }
 .etr-contact-social a:hover {
-    background: #B37812;
-    border-color: #B37812;
+    background: #F1592A;
+    border-color: #F1592A;
     color: #fff;
     transform: translateY(-2px);
 }
@@ -421,12 +421,12 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     border: 1px solid #FFE7D9;
     border-radius: 24px;
     overflow: hidden;
-    box-shadow: 0 18px 40px rgba(179, 120, 18, 0.08);
+    box-shadow: 0 18px 40px rgba(241, 89, 42, 0.08);
     font-family: 'Poppins', system-ui, -apple-system, sans-serif;
 }
 .etr-contact-form-header {
     padding: clamp(24px, 4vw, 32px) clamp(24px, 4vw, 36px);
-    background: linear-gradient(135deg, #1E1510 0%, #B37812 100%);
+    background: linear-gradient(135deg, #1E1510 0%, #F1592A 100%);
     color: #fff;
     position: relative;
     overflow: hidden;
@@ -528,7 +528,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
 .etr-contact-form .form-group input:focus,
 .etr-contact-form .form-group textarea:focus,
 .etr-contact-form .form-group select:focus {
-    border-color: #B37812;
+    border-color: #F1592A;
     background: #fff;
     box-shadow: 0 0 0 3px rgba(0, 82, 212, 0.08);
 }
@@ -551,7 +551,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     left: 15px;
     top: 50%;
     transform: translateY(-50%);
-    color: #B37812;
+    color: #F1592A;
     font-size: 14px;
     pointer-events: none;
     opacity: 0.85;
@@ -561,7 +561,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
 }
 .etr-contact-form .input-wrap:focus-within .input-icon,
 .etr-contact-form .form-group:focus-within .input-icon {
-    color: #96600A;
+    color: #D4471B;
     opacity: 1;
 }
 .etr-contact-form-actions {
@@ -588,7 +588,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     width: 100%;
     flex: none;
     min-width: 0;
-    background: linear-gradient(135deg, #96600A, #B37812);
+    background: linear-gradient(135deg, #D4471B, #F1592A);
     color: #fff;
     box-shadow: 0 8px 22px rgba(0, 82, 212, 0.28);
     cursor: pointer;
@@ -664,7 +664,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
 .etr-contact-success-head {
     padding: 28px 28px 20px;
     text-align: center;
-    background: linear-gradient(135deg, #1E1510 0%, #B37812 100%);
+    background: linear-gradient(135deg, #1E1510 0%, #F1592A 100%);
     color: #fff;
 }
 .etr-contact-success-icon {
@@ -706,11 +706,11 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     padding: 12px 20px;
     margin-bottom: 18px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #FDFBF8, #fff);
+    background: linear-gradient(135deg, #FFFCFA, #fff);
     border: 2px dashed #b8d4ff;
     font-size: 1.35rem;
     font-weight: 800;
-    color: #96600A;
+    color: #D4471B;
     letter-spacing: 0.06em;
 }
 .etr-contact-success-note {
@@ -737,7 +737,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     padding: 14px 22px;
     border: none;
     border-radius: 12px;
-    background: linear-gradient(135deg, #96600A, #B37812);
+    background: linear-gradient(135deg, #D4471B, #F1592A);
     color: #fff;
     font-family: 'Poppins', system-ui, sans-serif;
     font-size: 14px;
@@ -761,16 +761,16 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     padding: 22px;
     text-decoration: none;
     color: inherit;
-    box-shadow: 0 12px 30px rgba(179, 120, 18, 0.06);
+    box-shadow: 0 12px 30px rgba(241, 89, 42, 0.06);
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
 }
 .etr-contact-help-card:hover {
-    border-color: #B37812;
+    border-color: #F1592A;
     transform: translateY(-2px);
-    box-shadow: 0 16px 36px rgba(179, 120, 18, 0.12);
+    box-shadow: 0 16px 36px rgba(241, 89, 42, 0.12);
     color: inherit;
 }
 .etr-contact-help-icon {
@@ -782,13 +782,13 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     align-items: center;
     justify-content: center;
     background: #FFF1E9;
-    color: #B37812;
+    color: #F1592A;
     font-size: 18px;
     margin-bottom: 16px;
     transition: background 0.2s, color 0.2s, transform 0.2s;
 }
 .etr-contact-help-card:hover .etr-contact-help-icon {
-    background: #B37812;
+    background: #F1592A;
     color: #fff;
     transform: scale(1.05);
 }
@@ -816,7 +816,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     border-radius: 24px;
     overflow: hidden;
     border: 1px solid #FFE7D9;
-    box-shadow: 0 18px 40px rgba(179, 120, 18, 0.08);
+    box-shadow: 0 18px 40px rgba(241, 89, 42, 0.08);
     background: #fff;
 }
 .etr-contact-map-wrap iframe {
@@ -838,7 +838,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     height: 46px;
     border-radius: 14px;
     background: #FFF1E9;
-    color: #B37812;
+    color: #F1592A;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -857,15 +857,15 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     margin: 0;
     line-height: 1.5;
 }
-.etr-contact-map-footer a { color: #B37812; font-weight: 600; text-decoration: none; }
+.etr-contact-map-footer a { color: #F1592A; font-weight: 600; text-decoration: none; }
 .etr-contact-map-footer a:hover { text-decoration: underline; }
 .etr-contact-cta {
-    background: linear-gradient(135deg, #1E1510 0%, #B37812 55%, #D4AF37 100%);
+    background: linear-gradient(135deg, #1E1510 0%, #F1592A 55%, #FF7A45 100%);
     border-radius: 24px;
     padding: 38px 28px;
     text-align: center;
     color: #fff;
-    box-shadow: 0 18px 42px rgba(179, 120, 18, 0.2);
+    box-shadow: 0 18px 42px rgba(241, 89, 42, 0.2);
 }
 .etr-contact-cta h3 {
     font-size: clamp(1.6rem, 3vw, 2.2rem);
@@ -898,12 +898,12 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
 }
 .etr-contact-cta-btn.primary {
     background: #fff;
-    color: #B37812;
+    color: #F1592A;
     box-shadow: 0 6px 20px rgba(0,0,0,0.12);
 }
 .etr-contact-cta-btn.primary:hover {
     transform: translateY(-2px);
-    color: #96600A;
+    color: #D4471B;
 }
 .etr-contact-cta-btn.secondary {
     background: rgba(255,255,255,0.12);
@@ -968,7 +968,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
         padding: 14px 12px !important;
         border-radius: 14px !important;
         min-height: 102px;
-        box-shadow: 0 6px 18px rgba(179, 120, 18, 0.06) !important;
+        box-shadow: 0 6px 18px rgba(241, 89, 42, 0.06) !important;
     }
     .etr-contact-quick-item > i {
         width: 38px !important;
@@ -1069,14 +1069,14 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
         border-radius: 14px !important;
         background: #fff !important;
         border: 1px solid #FFE7D9 !important;
-        box-shadow: 0 4px 14px rgba(179, 120, 18, 0.05) !important;
+        box-shadow: 0 4px 14px rgba(241, 89, 42, 0.05) !important;
         text-decoration: none !important;
         transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease !important;
     }
     .etr-contact-help-card:hover,
     .etr-contact-help-card:active {
         transform: translateY(-1px) !important;
-        border-color: #B37812 !important;
+        border-color: #F1592A !important;
         background: #FDFAF6 !important;
     }
     .etr-contact-help-icon {
@@ -1085,7 +1085,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
         min-width: 42px !important;
         border-radius: 12px !important;
         background: #FFF1E9 !important;
-        color: #B37812 !important;
+        color: #F1592A !important;
         font-size: 17px !important;
         display: flex !important;
         align-items: center !important;
@@ -1119,8 +1119,8 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
         height: 28px !important;
         min-width: 28px !important;
         border-radius: 50% !important;
-        background: #FAF6EE !important;
-        color: #B37812 !important;
+        background: #FFF6F2 !important;
+        color: #F1592A !important;
         font-size: 11px !important;
         flex-shrink: 0 !important;
         transition: transform 0.2s, background 0.2s, color 0.2s !important;
@@ -1128,7 +1128,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
     .etr-contact-help-card:hover .etr-contact-help-arrow,
     .etr-contact-help-card:active .etr-contact-help-arrow {
         transform: translateX(2px) !important;
-        background: #B37812 !important;
+        background: #F1592A !important;
         color: #fff !important;
     }
     .etr-contact-cta h2 {
@@ -1374,7 +1374,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
                     <div class="etr-contact-info-icon"><i class="fas fa-clock"></i></div>
                     <div class="etr-contact-info-content">
                         <h3>Working Hours</h3>
-                        <p>Monday – Saturday: 8:00 AM – 6:00 PM<br>Sunday: Closed<br><span style="font-size:12px;color:#B37812;">24/7 online ordering available</span></p>
+                        <p>Monday – Saturday: 8:00 AM – 6:00 PM<br>Sunday: Closed<br><span style="font-size:12px;color:#F1592A;">24/7 online ordering available</span></p>
                     </div>
                 </div>
 
@@ -1548,7 +1548,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
             <p>Explore our store, learn more about the brand, or connect with our support team whenever you need assistance.</p>
             <div class="etr-contact-cta-btns">
                 <a href="<?php echo BASE_URL; ?>shop.php" class="etr-contact-cta-btn primary"><i class="fas fa-shopping-bag"></i> Shop Now</a>
-                <a href="<?php echo BASE_URL; ?>about.php" class="etr-contact-cta-btn secondary"><i class="fas fa-store"></i> About Cinnamon Lanka</a>
+                <a href="<?php echo BASE_URL; ?>about.php" class="etr-contact-cta-btn secondary"><i class="fas fa-store"></i> About <?php echo htmlspecialchars(store_display_name()); ?></a>
             </div>
         </div>
         </section>

@@ -2,7 +2,7 @@
 /**
  * Shop Page - Browse all products
  */
-$pageTitle = "Shop - Cinnamon Lanka";
+$pageTitle = "Shop - AnyCart";
 require_once __DIR__ . '/partials/header.php';
 require_once __DIR__ . '/../dal/ProductDAL.php';
 require_once __DIR__ . '/../dal/CategoryDAL.php';
@@ -47,11 +47,11 @@ try {
         $products = $megaDealDAL->getActiveDealProducts();
         $catInfo = null;
         $isHotDealsView = true;
-        $pageTitle = 'Hot Deals - Cinnamon Lanka';
+        $pageTitle = 'Hot Deals - AnyCart';
     } elseif ($searchQuery) {
         $products = $productDAL->search($searchQuery);
         $catInfo = null;
-        $pageTitle = 'Search: ' . htmlspecialchars($searchQuery) . ' - Cinnamon Lanka';
+        $pageTitle = 'Search: ' . htmlspecialchars($searchQuery) . ' - AnyCart';
     } elseif ($selectedCategory) {
         $catInfo = $categoryDAL->getBySlug($selectedCategory);
         if ($catInfo) {
@@ -62,14 +62,14 @@ try {
                 $subInfo = $subDAL->getBySlug($selectedSubcategory);
                 if ($subInfo) {
                     $products = $productDAL->getBySubcategory($subInfo['id']);
-                    $pageTitle = htmlspecialchars($subInfo['name']) . ' - ' . htmlspecialchars($catInfo['name']) . ' - Cinnamon Lanka';
+                    $pageTitle = htmlspecialchars($subInfo['name']) . ' - ' . htmlspecialchars($catInfo['name']) . ' - AnyCart';
                 } else {
                     $products = $productDAL->getByCategory($catInfo['id']);
-                    $pageTitle = htmlspecialchars($catInfo['name']) . ' - Cinnamon Lanka';
+                    $pageTitle = htmlspecialchars($catInfo['name']) . ' - AnyCart';
                 }
             } else {
                 $products = $productDAL->getByCategory($catInfo['id']);
-                $pageTitle = htmlspecialchars($catInfo['name']) . ' - Cinnamon Lanka';
+                $pageTitle = htmlspecialchars($catInfo['name']) . ' - AnyCart';
             }
         } else {
             $products = $productDAL->getActive();
@@ -78,7 +78,7 @@ try {
         $products = $productDAL->getActive();
         $catInfo = null;
         if ($viewAllProducts) {
-            $pageTitle = 'All Products - Cinnamon Lanka';
+            $pageTitle = 'All Products - AnyCart';
         }
     }
 } catch (Exception $e) {
@@ -134,7 +134,7 @@ $isAllProductsView = $viewAllProducts && empty($selectedCategory) && empty($sear
     color: #0d1137;
     margin-bottom: 14px;
     padding-bottom: 10px;
-    border-bottom: 2px solid #B37812;
+    border-bottom: 2px solid #F1592A;
 }
 
 .sidebar-cat-list {
@@ -158,15 +158,15 @@ $isAllProductsView = $viewAllProducts && empty($selectedCategory) && empty($sear
 
 .sidebar-cat-list li a:hover {
     background: #fafafa;
-    color: #B37812;
-    border-left-color: #B37812;
+    color: #F1592A;
+    border-left-color: #F1592A;
 }
 
 .sidebar-cat-list li a.active {
     background: #fff7f0;
-    color: #B37812;
+    color: #F1592A;
     font-weight: 600;
-    border-left-color: #B37812;
+    border-left-color: #F1592A;
 }
 
 .sidebar-cat-list li a.hot-deals-link {

@@ -67,16 +67,16 @@ $adjustments = $settlementDAL->getAdjustments($supplierId);
     </div>
 
     <!-- Marketplace Fee (1%) -->
-    <div class="stat-card" style="border-left:4px solid var(--cl-gold, #B37812);">
+    <div class="stat-card" style="border-left:4px solid var(--cl-gold, #F1592A);">
         <div class="stat-card-inner" style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
             <div class="stat-card-content" style="min-width:0; flex:1;">
                 <p style="font-size:11.5px; color:#64748b; font-weight:600; text-transform:uppercase; letter-spacing:0.4px; margin:0 0 6px 0;">Marketplace Fee (1%)</p>
-                <h3 style="font-size:clamp(20px, 4vw, 24px); font-weight:700; color:var(--cl-gold, #B37812); margin:0 0 6px 0; word-break:break-word;">
+                <h3 style="font-size:clamp(20px, 4vw, 24px); font-weight:700; color:var(--cl-gold, #F1592A); margin:0 0 6px 0; word-break:break-word;">
                     -LKR <?php echo number_format($unsettled['marketplace_commission'] ?? 0, 2); ?>
                 </h3>
                 <span style="font-size:11.5px; color:#64748b; display:block; line-height:1.3;">Platform facilitation fee</span>
             </div>
-            <div class="stat-card-icon-box" style="width:40px; height:40px; min-width:40px; border-radius:10px; background:#fef3c7; color:var(--cl-gold, #B37812); display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0;">
+            <div class="stat-card-icon-box" style="width:40px; height:40px; min-width:40px; border-radius:10px; background:#fef3c7; color:var(--cl-gold, #F1592A); display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0;">
                 <i class="fas fa-percentage"></i>
             </div>
         </div>

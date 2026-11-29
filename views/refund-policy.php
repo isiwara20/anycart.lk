@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../config/app.php';
-$policyPageTitle = 'Refund Policy - Cinnamon Lanka';
+$policyPageTitle = 'Refund Policy - ' . (function_exists('store_display_name') ? store_display_name() : 'AnyCart');
 $policyHeroBadge = 'Returns & Refunds';
 $policyHeroTitle = 'Refund Policy';
 $policyHeroLead = 'How returns, exchanges, and refunds work at ' . store_display_name() . '.';

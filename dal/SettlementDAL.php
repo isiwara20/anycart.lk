@@ -1,6 +1,6 @@
 <?php
 /**
- * Cinnamon Lanka Multi-Vendor Marketplace — Settlement & Financial DAL
+ * AnyCart Multi-Vendor Marketplace — Settlement & Financial DAL
  * Implements SRS Section 9, 10 and Scope of Work Addendum Section 9.3
  * 
  * Formula:

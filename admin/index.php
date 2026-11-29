@@ -200,14 +200,14 @@ foreach ($filteredOrders as $o) {
     <link rel="apple-touch-icon" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - Cinnamon Lanka Export Marketplace</title>
+    <title>Admin Dashboard - AnyCart Export Marketplace</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root { --cl-gold: #B37812; --cl-dark: #1E1510; }
+        :root { --cl-gold: #F1592A; --cl-dark: #1E1510; }
         .cl-badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; display: inline-block; }
         .badge-success { background: #dcfce7; color: #15803d; }
         .badge-warning { background: #fef3c7; color: #b45309; }
@@ -233,7 +233,7 @@ foreach ($filteredOrders as $o) {
             font-family: 'Poppins', sans-serif;
         }
         .date-filter-btn:hover {
-            border-color: var(--admin-btn-color, #B37812);
+            border-color: var(--admin-btn-color, #F1592A);
             box-shadow: 0 3px 8px rgba(0,0,0,0.08);
         }
         .date-filter-dropdown {
@@ -278,9 +278,9 @@ foreach ($filteredOrders as $o) {
             border-color: #cbd5e1;
         }
         .date-preset-pill.active {
-            background: var(--admin-btn-color, #B37812) !important;
+            background: var(--admin-btn-color, #F1592A) !important;
             color: #ffffff !important;
-            border-color: var(--admin-btn-color, #B37812) !important;
+            border-color: var(--admin-btn-color, #F1592A) !important;
             font-weight: 600;
         }
         .flatpickr-calendar {
@@ -291,8 +291,8 @@ foreach ($filteredOrders as $o) {
             z-index: 10000 !important;
         }
         .flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange {
-            background: var(--admin-btn-color, #B37812) !important;
-            border-color: var(--admin-btn-color, #B37812) !important;
+            background: var(--admin-btn-color, #F1592A) !important;
+            border-color: var(--admin-btn-color, #F1592A) !important;
         }
         @media (max-width: 768px) {
             .date-filter-dropdown {
@@ -317,12 +317,12 @@ foreach ($filteredOrders as $o) {
                     <div>
                         <p class="welcome-text" style="font-size:13px; color:#64748b; margin:0;">Welcome back,</p>
                         <h1 class="welcome-name" style="font-size:24px; font-weight:700; color:#1E1510; margin:4px 0 0;">
-                            <?php echo htmlspecialchars($adminName); ?> <span class="admin-badge" style="font-size:11px; background:var(--admin-btn-color, #B37812); color:#fff; padding:3px 8px; border-radius:12px;">Admin</span>
+                            <?php echo htmlspecialchars($adminName); ?> <span class="admin-badge" style="font-size:11px; background:var(--admin-btn-color, #F1592A); color:#fff; padding:3px 8px; border-radius:12px;">Admin</span>
                         </h1>
                     </div>
                     <div class="date-filter-wrapper">
                         <button type="button" id="dateFilterDropdownBtn" class="date-filter-btn" onclick="toggleDashboardDateDropdown(event)" title="Click to filter by date range">
-                            <i class="far fa-calendar-alt" style="color:var(--admin-btn-color, #B37812); font-size:14px;"></i>
+                            <i class="far fa-calendar-alt" style="color:var(--admin-btn-color, #F1592A); font-size:14px;"></i>
                             <span id="dateFilterCurrentText"><?php echo htmlspecialchars($rangeLabel); ?></span>
                             <i class="fas fa-chevron-down" style="font-size:10px; color:#94a3b8; margin-left:4px; transition:transform 0.2s;" id="dateFilterCaret"></i>
                         </button>
@@ -332,7 +332,7 @@ foreach ($filteredOrders as $o) {
                             <!-- Header -->
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #f1f5f9;">
                                 <span style="font-size:12px; font-weight:700; color:#1e293b; text-transform:uppercase; letter-spacing:0.5px;">
-                                    <i class="fas fa-calendar-check" style="color:var(--admin-btn-color, #B37812); margin-right:5px;"></i> Filter by Date
+                                    <i class="fas fa-calendar-check" style="color:var(--admin-btn-color, #F1592A); margin-right:5px;"></i> Filter by Date
                                 </span>
                                 <?php if ($selectedRange !== 'all'): ?>
                                     <a href="index.php?range=all" style="font-size:11px; color:#ef4444; text-decoration:none; font-weight:600;"><i class="fas fa-undo"></i> Show All Time</a>
@@ -361,7 +361,7 @@ foreach ($filteredOrders as $o) {
                                     <input type="text" name="date_to" id="dashDateTo" placeholder="YYYY-MM-DD" value="<?php echo htmlspecialchars($endDate ?? ''); ?>" required style="width:100%; padding:8px 10px; border:1.5px solid #e2e8f0; border-radius:8px; font-size:12.5px; color:#1e293b; outline:none; font-family:'Poppins',sans-serif; box-sizing:border-box; background:#fff;">
                                 </div>
                                 <div style="display:flex; gap:8px;">
-                                    <button type="submit" style="flex:1; background:var(--admin-btn-color, #B37812); color:#fff; border:none; padding:8px 12px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif; display:flex; align-items:center; justify-content:center; gap:6px; transition:opacity 0.2s;">
+                                    <button type="submit" style="flex:1; background:var(--admin-btn-color, #F1592A); color:#fff; border:none; padding:8px 12px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif; display:flex; align-items:center; justify-content:center; gap:6px; transition:opacity 0.2s;">
                                         <i class="fas fa-check"></i> Apply Range
                                     </button>
                                     <button type="button" onclick="closeDashboardDateDropdown()" style="background:#f1f5f9; color:#475569; border:none; padding:8px 12px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif;">
@@ -376,12 +376,12 @@ foreach ($filteredOrders as $o) {
                 <!-- Export Marketplace Overview Strip -->
                 <div class="export-strip" style="margin-bottom:24px; padding:20px 24px; background:linear-gradient(135deg,#1E1510,#2D1E16); border-radius:14px; border:1px solid #3E291F; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; color:#fff;">
                     <div>
-                        <span style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color:#D6C8B4; font-weight:600;"><i class="fas fa-globe-americas" style="color:var(--admin-btn-color, #B37812);"></i> Multi-Vendor Export Marketplace</span>
+                        <span style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color:#D6C8B4; font-weight:600;"><i class="fas fa-globe-americas" style="color:var(--admin-btn-color, #F1592A);"></i> Multi-Vendor Export Marketplace</span>
                         <h4 style="font-size:16px; font-weight:700; margin:4px 0 0; color:#fff;">Export Compliance & Operations Desk</h4>
                     </div>
                     <div class="export-strip-links" style="display:flex; gap:24px; align-items:center; flex-wrap:wrap;">
                         <a href="suppliers.php" style="text-decoration:none; color:#fff; display:flex; align-items:center; gap:8px;">
-                            <span style="font-size:20px; font-weight:700; color:var(--admin-btn-color, #B37812);"><?php echo $totalSuppliers; ?></span>
+                            <span style="font-size:20px; font-weight:700; color:var(--admin-btn-color, #F1592A);"><?php echo $totalSuppliers; ?></span>
                             <span style="font-size:12px; color:#D6C8B4;">Verified Suppliers</span>
                         </a>
                         <span class="export-strip-divider" style="color:rgba(255,255,255,0.2);">|</span>
@@ -429,7 +429,7 @@ foreach ($filteredOrders as $o) {
                     </div>
                     <div class="stat-card" style="background:#fff; border-radius:12px; padding:20px; box-shadow:0 1px 3px rgba(0,0,0,0.06);">
                         <p style="font-size:12px; color:#64748b; font-weight:500; text-transform:uppercase;">Live Products</p>
-                        <h3 style="font-size:24px; font-weight:700; color:var(--admin-btn-color, #B37812); margin-top:4px;"><?php echo number_format($totalProducts); ?></h3>
+                        <h3 style="font-size:24px; font-weight:700; color:var(--admin-btn-color, #F1592A); margin-top:4px;"><?php echo number_format($totalProducts); ?></h3>
                     </div>
                 </div>
 
@@ -438,12 +438,12 @@ foreach ($filteredOrders as $o) {
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
                         <div>
                             <h3 style="font-size:15px; font-weight:700; color:#0d1137; margin:0; display:flex; align-items:center; gap:8px;">
-                                <i class="fas fa-tasks" style="color:var(--admin-btn-color, #B37812);"></i> 
+                                <i class="fas fa-tasks" style="color:var(--admin-btn-color, #F1592A);"></i> 
                                 Order Status Overview (SRS 8.5 - All 12 Canonical Statuses)
                             </h3>
                             <p style="font-size:12px; color:#64748b; margin:2px 0 0;">Real-time breakdown of all customer orders in the selected period (<?php echo htmlspecialchars($rangeLabel); ?>)</p>
                         </div>
-                        <a href="orders.php" style="font-size:12.5px; font-weight:600; color:var(--admin-btn-color, #B37812); text-decoration:none;">
+                        <a href="orders.php" style="font-size:12.5px; font-weight:600; color:var(--admin-btn-color, #F1592A); text-decoration:none;">
                             View Orders Desk &rarr;
                         </a>
                     </div>
@@ -470,13 +470,13 @@ foreach ($filteredOrders as $o) {
                 <div class="table-card" style="background:#fff; border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,0.06); overflow:hidden; margin-bottom:28px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; padding:18px 24px; border-bottom:1px solid #f1f5f9; flex-wrap:wrap; gap:12px;">
                         <h3 style="font-size:16px; font-weight:700; color:#1E1510; margin:0;">
-                            <i class="fas fa-shopping-bag" style="color:var(--admin-btn-color, #B37812); margin-right:8px;"></i> Orders (<?php echo htmlspecialchars($rangeLabel); ?>)
+                            <i class="fas fa-shopping-bag" style="color:var(--admin-btn-color, #F1592A); margin-right:8px;"></i> Orders (<?php echo htmlspecialchars($rangeLabel); ?>)
                         </h3>
                         <div style="display:flex; align-items:center; gap:16px;">
                             <?php if ($selectedRange !== 'all'): ?>
                                 <a href="index.php?range=all" style="color:#64748b; font-size:12.5px; text-decoration:none; font-weight:500;"><i class="fas fa-list"></i> Show All Time</a>
                             <?php endif; ?>
-                            <a href="orders.php" style="color:var(--admin-btn-color, #B37812); font-size:13px; text-decoration:none; font-weight:600;">Manage All Orders &rarr;</a>
+                            <a href="orders.php" style="color:var(--admin-btn-color, #F1592A); font-size:13px; text-decoration:none; font-weight:600;">Manage All Orders &rarr;</a>
                         </div>
                     </div>
                     <div style="overflow-x:auto;">
@@ -498,14 +498,14 @@ foreach ($filteredOrders as $o) {
                                         <td colspan="7" style="text-align:center; padding:35px 20px; color:#94a3b8;">
                                             <i class="far fa-calendar-times" style="font-size:30px; color:#cbd5e1; display:block; margin-bottom:8px;"></i>
                                             No customer orders found for the selected period (<strong><?php echo htmlspecialchars($rangeLabel); ?></strong>).<br>
-                                            <a href="index.php?range=all" style="color:var(--admin-btn-color, #B37812); font-weight:600; text-decoration:none; display:inline-block; margin-top:8px;">Show All Time Orders &rarr;</a>
+                                            <a href="index.php?range=all" style="color:var(--admin-btn-color, #F1592A); font-weight:600; text-decoration:none; display:inline-block; margin-top:8px;">Show All Time Orders &rarr;</a>
                                         </td>
                                     </tr>
                                 <?php else: ?>
                                     <?php foreach ($recentOrders as $o): ?>
                                         <tr style="border-bottom:1px solid #f1f5f9;">
                                             <td style="padding:14px 18px;">
-                                                <a href="order-detail.php?id=<?php echo $o['id']; ?>" style="font-weight:700; color:var(--admin-btn-color, #B37812); text-decoration:none;">
+                                                <a href="order-detail.php?id=<?php echo $o['id']; ?>" style="font-weight:700; color:var(--admin-btn-color, #F1592A); text-decoration:none;">
                                                     #<?php echo htmlspecialchars($o['order_number']); ?>
                                                 </a>
                                             </td>
@@ -533,7 +533,7 @@ foreach ($filteredOrders as $o) {
                                                 </span>
                                             </td>
                                             <td style="padding:14px 18px; text-align:right;">
-                                                <a href="order-detail.php?id=<?php echo $o['id']; ?>" style="color:var(--admin-btn-color, #B37812); font-size:12.5px; text-decoration:none; font-weight:600;">
+                                                <a href="order-detail.php?id=<?php echo $o['id']; ?>" style="color:var(--admin-btn-color, #F1592A); font-size:12.5px; text-decoration:none; font-weight:600;">
                                                     Inspect &rarr;
                                                 </a>
                                             </td>

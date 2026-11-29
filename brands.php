@@ -2,7 +2,7 @@
 /**
  * Verified Sri Lankan Brands & Suppliers Directory
  */
-$pageTitle = 'Verified Sri Lankan Brands & Suppliers - Cinnamon Lanka';
+$pageTitle = 'Verified Sri Lankan Brands & Suppliers - AnyCart';
 require_once __DIR__ . '/config/app.php';
 require_once __DIR__ . '/dal/SupplierDAL.php';
 require_once __DIR__ . '/dal/ProductDAL.php';
@@ -23,7 +23,7 @@ $suppliers = $supplierDAL->getAll('verified');
             Verified Sri Lankan Suppliers & Brands
         </h1>
         <p style="font-size:15px; color:#D6C8B4; line-height:1.6;">
-            Every seller on Cinnamon Lanka is verified with valid business credentials, estate origin, and Ceylon quality guarantees. Every purchase supports a Sri Lankan entrepreneur.
+            Every seller on AnyCart is verified with valid business credentials, estate origin, and Ceylon quality guarantees. Every purchase supports a Sri Lankan entrepreneur.
         </p>
     </div>
 </div>
@@ -63,7 +63,7 @@ $suppliers = $supplierDAL->getAll('verified');
 
                         <div style="background:#f8fafc; border-radius:8px; padding:12px; font-size:12.5px; color:#475569; margin-bottom:16px;">
                             <div><strong>Products in Catalog:</strong> <?php echo count($approvedProducts); ?> items</div>
-                            <div style="margin-top:2px;"><strong>Specialty:</strong> Pure Ceylon Alba & Continental Cinnamon, Spices</div>
+                            <div style="margin-top:2px;"><strong>Specialty:</strong> Verified Merchant &bull; Quality Assured</div>
                         </div>
                     </div>
 

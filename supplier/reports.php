@@ -163,9 +163,9 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
     transition: all 0.2s;
 }
 .cl-input:focus {
-    border-color: #B37812;
+    border-color: #F1592A;
     background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(179, 120, 18, 0.12);
+    box-shadow: 0 0 0 3px rgba(241, 89, 42, 0.12);
 }
 .date-presets-strip {
     display: flex;
@@ -187,9 +187,9 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
     transition: all 0.15s;
 }
 .btn-date-preset:hover {
-    background: #B37812;
+    background: #F1592A;
     color: #ffffff;
-    border-color: #B37812;
+    border-color: #F1592A;
 }
 .filter-button-bar {
     display: flex;
@@ -198,7 +198,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
     flex-wrap: wrap;
 }
 .btn-filter-apply {
-    background: #B37812;
+    background: #F1592A;
     color: #ffffff;
     border: none;
     padding: 10px 20px;
@@ -281,7 +281,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
     font-size: 20px;
     flex-shrink: 0;
 }
-.metric-box.gold .icon { background: #fef7ed; color: #B37812; }
+.metric-box.gold .icon { background: #fef7ed; color: #F1592A; }
 .metric-box.green .icon { background: #ecfdf5; color: #059669; }
 .metric-box.blue .icon { background: #eff6ff; color: #2563eb; }
 .metric-box.purple .icon { background: #faf5ff; color: #7c3aed; }
@@ -389,7 +389,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
     <div class="statement-print-head">
         <div style="display:flex; justify-content:space-between; align-items:flex-start;">
             <div>
-                <h1>CINNAMON LANKA EXPORT MARKETPLACE</h1>
+                <h1>ANYCART EXPORT MARKETPLACE</h1>
                 <p><strong>Official Supplier Statement & Performance Report</strong></p>
                 <p><strong>Supplier:</strong> <?php echo htmlspecialchars($supplierName); ?> (<?php echo htmlspecialchars($supplierCode); ?>)</p>
                 <p>Generated On: <?php echo date('Y-m-d H:i:s'); ?></p>
@@ -494,7 +494,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
             <!-- Quick Presets -->
             <div class="date-presets-strip">
                 <span style="font-size:11px; font-weight:600; color:#64748b; margin-right:4px; display:inline-flex; align-items:center;">
-                    <i class="fas fa-bolt" style="color:#B37812; margin-right:4px;"></i> Date Shortcuts:
+                    <i class="fas fa-bolt" style="color:#F1592A; margin-right:4px;"></i> Date Shortcuts:
                 </span>
                 <button type="button" class="btn-date-preset" onclick="setPreset('today')">Today</button>
                 <button type="button" class="btn-date-preset" onclick="setPreset('last7')">Last 7 Days</button>
@@ -603,7 +603,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
     <div class="report-content-panel">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
             <h4 style="font-size:16px; font-weight:700; color:#0f172a; margin:0;">
-                <i class="fas fa-table" style="color:#B37812; margin-right:6px;"></i>
+                <i class="fas fa-table" style="color:#F1592A; margin-right:6px;"></i>
                 <?php echo $reportType === 'orders' ? 'Sales & Order Items Statement' : 'Product Inventory & Stock Records'; ?>
                 <span style="font-size:12px; font-weight:normal; color:#64748b;">(<?php echo count($reportData); ?> records)</span>
             </h4>
@@ -725,7 +725,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
                                 </td>
                                 <td style="text-align:center; font-weight:600;"><?php echo (int)($p['total_units_sold'] ?? 0); ?></td>
                                 <td style="color:#059669; font-weight:600;">LKR <?php echo number_format((float)($p['lifetime_net_earnings'] ?? 0), 2); ?></td>
-                                <td style="color:#B37812; font-weight:700;">LKR <?php echo number_format($val, 2); ?></td>
+                                <td style="color:#F1592A; font-weight:700;">LKR <?php echo number_format($val, 2); ?></td>
                                 <td>
                                     <?php 
                                     $app = strtolower($p['approval_status'] ?? 'approved');

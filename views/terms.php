@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../config/app.php';
-$policyPageTitle = 'Terms & Conditions - Cinnamon Lanka';
+$policyPageTitle = 'Terms & Conditions - ' . (function_exists('store_display_name') ? store_display_name() : 'AnyCart');
 $policyHeroBadge = 'Legal Information';
 $policyHeroTitle = 'Terms & Conditions';
 $policyHeroLead = 'The terms governing your use of ' . store_display_name() . ' and our online store services.';
@@ -32,7 +32,7 @@ $businessReg = store_business_reg();
 <p>To add items to your cart and complete checkout, you <strong>must register and maintain an active customer account</strong>. You are responsible for keeping your login credentials secure and for all activity under your account.</p>
 
 <h2>5. Products and Services</h2>
-<p><?php echo htmlspecialchars($storeName); ?> is a specialized online store and exporter of authentic True Ceylon Cinnamon (<em>Cinnamomum Verum</em>), organic spices, essential oils, artisan Ceylon teas, and Sri Lankan heritage products. We serve both global retail customers and commercial wholesale importers.</p>
+<p><?php echo htmlspecialchars($storeName); ?> is an online shopping and delivery destination in Sri Lanka, providing customers with genuine, quality products delivered right at their doorstep.</p>
 
 <h2>6. Pricing</h2>
 <ul>

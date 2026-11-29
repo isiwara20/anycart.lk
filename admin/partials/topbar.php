@@ -50,8 +50,8 @@ if ($adminPopupMsg === '') {
 }
 
 $topbarThemeDAL = new SiteSettingsDAL();
-$currentBtnColor = $topbarThemeDAL->get('admin_button_color', '#B37812');
-$currentSidebarColor = $topbarThemeDAL->get('admin_sidebar_color', 'linear-gradient(180deg, #992E00 0%, #B37812 100%)');
+$currentBtnColor = $topbarThemeDAL->get('admin_button_color', '#F1592A');
+$currentSidebarColor = $topbarThemeDAL->get('admin_sidebar_color', 'linear-gradient(180deg, #B8380F 0%, #F1592A 100%)');
 ?>
 <!-- Dynamic Theme Styles Injection -->
 <style id="adminDynamicThemeStyles">
@@ -155,11 +155,11 @@ $currentSidebarColor = $topbarThemeDAL->get('admin_sidebar_color', 'linear-gradi
 }
 /* Info */
 .cl-popup-toast.info {
-    border-left: 5px solid var(--admin-btn-color, #B37812);
+    border-left: 5px solid var(--admin-btn-color, #F1592A);
 }
 .cl-popup-toast.info .cl-popup-icon-box {
     background: #fef7ed;
-    color: var(--admin-btn-color, #B37812);
+    color: var(--admin-btn-color, #F1592A);
     border: 1px solid #fed7aa;
 }
 .cl-popup-toast.info .cl-popup-badge {
@@ -236,7 +236,7 @@ $currentSidebarColor = $topbarThemeDAL->get('admin_sidebar_color', 'linear-gradi
 .cl-popup-toast.success .cl-popup-progress-fill { background: #10b981; }
 .cl-popup-toast.error .cl-popup-progress-fill { background: #ef4444; }
 .cl-popup-toast.warning .cl-popup-progress-fill { background: #f59e0b; }
-.cl-popup-toast.info .cl-popup-progress-fill { background: var(--admin-btn-color, #B37812); }
+.cl-popup-toast.info .cl-popup-progress-fill { background: var(--admin-btn-color, #F1592A); }
 
 /* Dark mode support */
 body.dark-theme .cl-popup-toast {
@@ -335,12 +335,12 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
                                 <!-- Theme Customization: Button & Sidebar Colors -->
                                 <div class="theme-customize-box" style="padding:12px; margin:8px 0; background:#f8fafc; border-radius:10px; border:1px solid #e2e8f0;">
                                     <div style="font-size:11px; font-weight:700; color:#475569; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between;">
-                                        <span><i class="fas fa-palette" style="color:var(--admin-btn-color, #B37812); margin-right:5px;"></i> Button Color</span>
+                                        <span><i class="fas fa-palette" style="color:var(--admin-btn-color, #F1592A); margin-right:5px;"></i> Button Color</span>
                                         <input type="color" id="customBtnColorInput" value="<?php echo htmlspecialchars($currentBtnColor); ?>" onchange="setAdminButtonColor(this.value)" style="width:24px; height:24px; border:none; padding:0; cursor:pointer; border-radius:4px; background:none;">
                                     </div>
                                     <div class="theme-color-palette" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
-                                        <button type="button" class="color-preset-dot" title="Cinnamon Gold" onclick="setAdminButtonColor('#B37812')" style="width:22px; height:22px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; background:#B37812; cursor:pointer;"></button>
-                                        <button type="button" class="color-preset-dot" title="Cinnamon Rust" onclick="setAdminButtonColor('#992E00')" style="width:22px; height:22px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; background:#992E00; cursor:pointer;"></button>
+                                        <button type="button" class="color-preset-dot" title="AnyCart Orange" onclick="setAdminButtonColor('#F1592A')" style="width:22px; height:22px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; background:#F1592A; cursor:pointer;"></button>
+                                        <button type="button" class="color-preset-dot" title="Deep Orange" onclick="setAdminButtonColor('#B8380F')" style="width:22px; height:22px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; background:#B8380F; cursor:pointer;"></button>
                                         <button type="button" class="color-preset-dot" title="Royal Blue" onclick="setAdminButtonColor('#2563eb')" style="width:22px; height:22px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; background:#2563eb; cursor:pointer;"></button>
                                         <button type="button" class="color-preset-dot" title="Emerald Green" onclick="setAdminButtonColor('#059669')" style="width:22px; height:22px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; background:#059669; cursor:pointer;"></button>
                                         <button type="button" class="color-preset-dot" title="Ruby Crimson" onclick="setAdminButtonColor('#dc2626')" style="width:22px; height:22px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; background:#dc2626; cursor:pointer;"></button>
@@ -349,11 +349,11 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
                                     </div>
 
                                     <div style="font-size:11px; font-weight:700; color:#475569; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between;">
-                                        <span><i class="fas fa-bars" style="color:var(--admin-btn-color, #B37812); margin-right:5px;"></i> Side Menu Color</span>
-                                        <input type="color" id="customSidebarColorInput" value="#B37812" onchange="setAdminSidebarColor(this.value)" style="width:24px; height:24px; border:none; padding:0; cursor:pointer; border-radius:4px; background:none;">
+                                        <span><i class="fas fa-bars" style="color:var(--admin-btn-color, #F1592A); margin-right:5px;"></i> Side Menu Color</span>
+                                        <input type="color" id="customSidebarColorInput" value="#F1592A" onchange="setAdminSidebarColor(this.value)" style="width:24px; height:24px; border:none; padding:0; cursor:pointer; border-radius:4px; background:none;">
                                     </div>
                                     <div class="theme-sidebar-palette" style="display:flex; gap:6px; flex-wrap:wrap;">
-                                        <button type="button" title="Cinnamon Heritage" onclick="setAdminSidebarColor('linear-gradient(180deg, #992E00 0%, #B37812 100%)')" style="flex:1 1 28%; height:22px; border-radius:6px; border:1px solid #cbd5e1; background:linear-gradient(180deg, #992E00 0%, #B37812 100%); cursor:pointer;"></button>
+                                        <button type="button" title="AnyCart Heritage" onclick="setAdminSidebarColor('linear-gradient(180deg, #B8380F 0%, #F1592A 100%)')" style="flex:1 1 28%; height:22px; border-radius:6px; border:1px solid #cbd5e1; background:linear-gradient(180deg, #B8380F 0%, #F1592A 100%); cursor:pointer;"></button>
                                         <button type="button" title="Executive Navy" onclick="setAdminSidebarColor('linear-gradient(180deg, #1e2235 0%, #16192b 100%)')" style="flex:1 1 28%; height:22px; border-radius:6px; border:1px solid #cbd5e1; background:linear-gradient(180deg, #1e2235 0%, #16192b 100%); cursor:pointer;"></button>
                                         <button type="button" title="Forest Green" onclick="setAdminSidebarColor('linear-gradient(180deg, #0f2b1d 0%, #1e4a33 100%)')" style="flex:1 1 28%; height:22px; border-radius:6px; border:1px solid #cbd5e1; background:linear-gradient(180deg, #0f2b1d 0%, #1e4a33 100%); cursor:pointer;"></button>
                                         <button type="button" title="Royal Purple" onclick="setAdminSidebarColor('linear-gradient(180deg, #1e1b4b 0%, #312e81 100%)')" style="flex:1 1 28%; height:22px; border-radius:6px; border:1px solid #cbd5e1; background:linear-gradient(180deg, #1e1b4b 0%, #312e81 100%); cursor:pointer;"></button>
@@ -423,11 +423,11 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
                         <div class="topbar-dropdown admin-profile-dropdown" id="adminProfileDropdown" style="width:250px; right:0;">
                             <div class="topbar-dropdown-header" style="padding:14px 16px; border-bottom:1px solid #f1f5f9; background:#fafafa;">
                                 <div style="font-weight:700; color:#1e293b; font-size:13.5px;" id="dropdownAdminName"><?php echo htmlspecialchars($adminName); ?></div>
-                                <div style="font-size:11.5px; color:#64748b;" id="dropdownAdminEmail"><?php echo htmlspecialchars($_SESSION['user_email'] ?? 'admin@cinnamonlanka.com'); ?></div>
+                                <div style="font-size:11.5px; color:#64748b;" id="dropdownAdminEmail"><?php echo htmlspecialchars($_SESSION['user_email'] ?? 'admin@anycart.lk'); ?></div>
                             </div>
                             <div class="topbar-dropdown-body" style="padding:6px 0;">
                                 <a href="#" onclick="openAdminProfileOverlay(event)" class="topbar-dropdown-item" style="padding:10px 16px; display:flex; align-items:center; gap:10px; color:#334155; text-decoration:none; font-size:13px; font-weight:500;">
-                                    <i class="fas fa-user-cog" style="color:var(--admin-btn-color, #B37812); width:18px;"></i>
+                                    <i class="fas fa-user-cog" style="color:var(--admin-btn-color, #F1592A); width:18px;"></i>
                                     <span>Admin Profile Settings</span>
                                 </a>
                                 <div style="height:1px; background:#f1f5f9; margin:4px 0;"></div>
@@ -447,7 +447,7 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
                     <!-- Modal Header -->
                     <div style="display:flex; justify-content:space-between; align-items:center; padding:20px 24px; border-bottom:1px solid #f1f5f9;">
                         <div style="display:flex; align-items:center; gap:12px;">
-                            <div style="width:40px; height:40px; border-radius:10px; background:rgba(179,120,18,0.12); color:var(--admin-btn-color, #B37812); display:flex; align-items:center; justify-content:center; font-size:18px;">
+                            <div style="width:40px; height:40px; border-radius:10px; background:rgba(241,89,42,0.12); color:var(--admin-btn-color, #F1592A); display:flex; align-items:center; justify-content:center; font-size:18px;">
                                 <i class="fas fa-user-shield"></i>
                             </div>
                             <div>
@@ -529,7 +529,7 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
                         <!-- Footer Buttons -->
                         <div style="display:flex; justify-content:flex-end; gap:10px; padding-top:14px; border-top:1px solid #f1f5f9;">
                             <button type="button" onclick="closeAdminProfileOverlay()" style="padding:10px 18px; border:1.5px solid #e2e8f0; background:#fff; color:#475569; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif;">Cancel</button>
-                            <button type="submit" id="adminProfileSubmitBtn" style="padding:10px 22px; background:var(--admin-btn-color, #B37812); color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif; display:flex; align-items:center; gap:8px;">
+                            <button type="submit" id="adminProfileSubmitBtn" style="padding:10px 22px; background:var(--admin-btn-color, #F1592A); color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif; display:flex; align-items:center; gap:8px;">
                                 <i class="fas fa-check"></i> <span>Save Profile Changes</span>
                             </button>
                         </div>
@@ -718,7 +718,7 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
                 color: #ffffff !important;
             }
             body.dark-theme .sidebar-nav .nav-item.active {
-                background: var(--admin-btn-color, #B37812) !important;
+                background: var(--admin-btn-color, #F1592A) !important;
                 color: #ffffff !important;
             }
             body.dark-theme .nav-section-title {
@@ -788,8 +788,8 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
             body.dark-theme div[style*="background: #f8fafc"],
             body.dark-theme div[style*="background:#FFFBF5"],
             body.dark-theme div[style*="background: #FFFBF5"],
-            body.dark-theme div[style*="background:#FAF6EE"],
-            body.dark-theme div[style*="background: #FAF6EE"],
+            body.dark-theme div[style*="background:#FFF6F2"],
+            body.dark-theme div[style*="background: #FFF6F2"],
             body.dark-theme div[style*="background:#f0f2f8"],
             body.dark-theme div[style*="background: #f0f2f8"],
             body.dark-theme section[style*="background:#fff"],
@@ -873,8 +873,8 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
             body.dark-theme input:focus,
             body.dark-theme select:focus,
             body.dark-theme textarea:focus {
-                border-color: var(--admin-btn-color, #B37812) !important;
-                box-shadow: 0 0 0 3px rgba(179, 120, 18, 0.25) !important;
+                border-color: var(--admin-btn-color, #F1592A) !important;
+                box-shadow: 0 0 0 3px rgba(241, 89, 42, 0.25) !important;
                 outline: none !important;
             }
             body.dark-theme input::placeholder,
@@ -985,8 +985,8 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
             }
             body.dark-theme .dataTables_wrapper .dataTables_paginate .paginate_button.current,
             body.dark-theme .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
-                background: var(--admin-btn-color, #B37812) !important;
-                border-color: var(--admin-btn-color, #B37812) !important;
+                background: var(--admin-btn-color, #F1592A) !important;
+                border-color: var(--admin-btn-color, #F1592A) !important;
                 color: #ffffff !important;
             }
             body.dark-theme .dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
@@ -1076,7 +1076,7 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
                 color: #ffffff !important;
             }
             body.dark-theme .date-preset-pill.active {
-                background: var(--admin-btn-color, #B37812) !important;
+                background: var(--admin-btn-color, #F1592A) !important;
                 color: #ffffff !important;
             }
 
@@ -1171,7 +1171,7 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
             }
             body.dark-theme .chat-item.active {
                 background-color: #2d3452 !important;
-                border-left-color: var(--admin-btn-color, #B37812) !important;
+                border-left-color: var(--admin-btn-color, #F1592A) !important;
             }
             body.dark-theme .chat-item-name {
                 color: #ffffff !important;
@@ -1227,12 +1227,12 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
             body.dark-theme .flatpickr-calendar .flatpickr-day.selected,
             body.dark-theme .flatpickr-calendar .flatpickr-day.startRange,
             body.dark-theme .flatpickr-calendar .flatpickr-day.endRange {
-                background: var(--admin-btn-color, #B37812) !important;
-                border-color: var(--admin-btn-color, #B37812) !important;
+                background: var(--admin-btn-color, #F1592A) !important;
+                border-color: var(--admin-btn-color, #F1592A) !important;
                 color: #ffffff !important;
             }
             body.dark-theme .flatpickr-calendar .flatpickr-day.inRange {
-                background: rgba(179, 120, 18, 0.25) !important;
+                background: rgba(241, 89, 42, 0.25) !important;
                 border-color: transparent !important;
                 color: #f8fafc !important;
             }
@@ -1272,7 +1272,7 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
                 color: #94a3b8 !important;
             }
             body.dark-theme .admin-footer a {
-                color: var(--admin-btn-color, #B37812) !important;
+                color: var(--admin-btn-color, #F1592A) !important;
             }
 
             /* ==========================================================================
@@ -1303,9 +1303,9 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
                 color: #f8fafc !important;
             }
             body.dark-theme .form-control-cl:focus {
-                border-color: var(--admin-btn-color, #B37812) !important;
+                border-color: var(--admin-btn-color, #F1592A) !important;
                 background-color: #252b44 !important;
-                box-shadow: 0 0 0 3px rgba(179, 120, 18, 0.25) !important;
+                box-shadow: 0 0 0 3px rgba(241, 89, 42, 0.25) !important;
             }
             body.dark-theme .filter-presets {
                 border-top-color: #282e48 !important;
@@ -1316,9 +1316,9 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
                 color: #cbd5e1 !important;
             }
             body.dark-theme .preset-btn:hover {
-                background-color: var(--admin-btn-color, #B37812) !important;
+                background-color: var(--admin-btn-color, #F1592A) !important;
                 color: #ffffff !important;
-                border-color: var(--admin-btn-color, #B37812) !important;
+                border-color: var(--admin-btn-color, #F1592A) !important;
             }
             body.dark-theme .btn-reset {
                 background-color: #252b44 !important;
@@ -1330,7 +1330,7 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
                 color: #ffffff !important;
             }
             body.dark-theme .summary-card.gold .icon-box {
-                background: rgba(179, 120, 18, 0.22) !important;
+                background: rgba(241, 89, 42, 0.22) !important;
                 color: #f59e0b !important;
             }
             body.dark-theme .summary-card.green .icon-box {
@@ -1360,7 +1360,7 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
             }
             body.dark-theme .payment-card:hover,
             body.dark-theme .gateway-panel:hover {
-                border-color: var(--admin-btn-color, #B37812) !important;
+                border-color: var(--admin-btn-color, #F1592A) !important;
             }
             body.dark-theme .payment-card-info h3,
             body.dark-theme .gateway-panel h3,
@@ -1412,7 +1412,7 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
                 box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25) !important;
             }
             body.dark-theme .ordering-card:hover {
-                border-color: var(--admin-btn-color, #B37812) !important;
+                border-color: var(--admin-btn-color, #F1592A) !important;
             }
             body.dark-theme .ordering-card-info h3,
             body.dark-theme .shipping-rates-card h3 {
@@ -1469,11 +1469,11 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
             }
             body.dark-theme .btn-preview {
                 background-color: #252b44 !important;
-                color: var(--admin-btn-color, #B37812) !important;
+                color: var(--admin-btn-color, #F1592A) !important;
                 border: 1px solid #363d5e !important;
             }
             body.dark-theme .btn-preview:hover {
-                background-color: var(--admin-btn-color, #B37812) !important;
+                background-color: var(--admin-btn-color, #F1592A) !important;
                 color: #ffffff !important;
             }
             body.dark-theme .toggle-row {
@@ -1486,7 +1486,7 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
                 background-color: #363d5e !important;
             }
             body.dark-theme .switch input:checked + .slider {
-                background-color: var(--admin-btn-color, #B37812) !important;
+                background-color: var(--admin-btn-color, #F1592A) !important;
             }
             body.dark-theme .token-hint {
                 color: #94a3b8 !important;
@@ -1501,7 +1501,7 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
                 box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25) !important;
             }
             body.dark-theme .admin-card:hover {
-                border-color: var(--admin-btn-color, #B37812) !important;
+                border-color: var(--admin-btn-color, #F1592A) !important;
             }
             body.dark-theme .admin-card-avatar {
                 background: linear-gradient(135deg, #252b44, #363d5e) !important;
@@ -1539,14 +1539,14 @@ body.dark-theme .cl-popup-close-btn:hover { color: #f8fafc; background: #334155;
                 color: #f8fafc !important;
             }
             body.dark-theme .form-grid .form-group input:focus {
-                border-color: var(--admin-btn-color, #B37812) !important;
+                border-color: var(--admin-btn-color, #F1592A) !important;
             }
             body.dark-theme .btn-add-admin {
-                background: var(--admin-btn-color, #B37812) !important;
+                background: var(--admin-btn-color, #F1592A) !important;
                 color: #ffffff !important;
             }
             body.dark-theme .btn-add-admin:hover {
-                background: var(--admin-btn-hover, #96600A) !important;
+                background: var(--admin-btn-hover, #D4471B) !important;
             }
             </style>
 

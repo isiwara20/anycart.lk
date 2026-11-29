@@ -1,6 +1,6 @@
 <?php
 /**
- * Cinnamon Lanka — SEO meta description helpers
+ * AnyCart — SEO meta description helpers
  */
 
 function ezymart_truncate_meta_description(string $text, int $max = 160): string
@@ -18,7 +18,7 @@ function ezymart_truncate_meta_description(string $text, int $max = 160): string
 function ezymart_product_meta_description(string $productName): string
 {
     $name = trim($productName);
-    $domain = defined('STORE_DOMAIN') ? STORE_DOMAIN : 'cinnamonlanka.com';
+    $domain = defined('STORE_DOMAIN') ? STORE_DOMAIN : 'anycart.lk';
 
     $full = sprintf(
         '%s Price in Sri Lanka. Buy 100%% original %s at the best price in Sri Lanka with islandwide delivery. Shop at %s.',
@@ -46,5 +46,5 @@ function ezymart_product_meta_description(string $productName): string
 
 function ezymart_product_page_title(string $productName): string
 {
-    return trim($productName) . ' Price in Sri Lanka - Cinnamon Lanka';
+    return trim($productName) . ' Price in Sri Lanka - AnyCart';
 }

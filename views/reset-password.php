@@ -1,5 +1,5 @@
 <?php
-$pageTitle = "Reset Password - Cinnamon Lanka";
+$pageTitle = "Reset Password - AnyCart";
 require_once __DIR__ . '/../config/app.php';
 $pagePreloadImages = [asset_image_url('assets/images/login-couple3.png')];
 require_once __DIR__ . '/partials/header.php';

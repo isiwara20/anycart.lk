@@ -1,6 +1,6 @@
 <?php
 /**
- * Cinnamon Lanka — professional PDF invoice generator (FPDF).
+ * AnyCart — professional PDF invoice generator (FPDF).
  * Layout matches helpers/invoice.php HTML preview (admin template).
  */
 
@@ -20,9 +20,9 @@ class InvoicePdfGenerator extends FPDF
     {
         parent::__construct('P', 'mm', 'A4');
         $this->settings = $settings;
-        $this->accentRgb = lumak_invoice_hex_to_rgb($settings['accent_color'] ?? '#96600A');
-        $this->secondaryRgb = lumak_invoice_hex_to_rgb($settings['secondary_color'] ?? '#B37812');
-        $this->tableHeaderRgb = lumak_invoice_hex_to_rgb($settings['table_header_bg'] ?? '#FAF6EE');
+        $this->accentRgb = lumak_invoice_hex_to_rgb($settings['accent_color'] ?? '#D4471B');
+        $this->secondaryRgb = lumak_invoice_hex_to_rgb($settings['secondary_color'] ?? '#F1592A');
+        $this->tableHeaderRgb = lumak_invoice_hex_to_rgb($settings['table_header_bg'] ?? '#FFF6F2');
         $this->paidSealRgb = lumak_invoice_hex_to_rgb($settings['paid_seal_color'] ?? '#16a34a');
         $this->currency = $settings['currency_symbol'] ?? 'LKR';
         $this->SetAutoPageBreak(true, 22);
@@ -133,7 +133,7 @@ class InvoicePdfGenerator extends FPDF
         $this->SetXY(15, 9);
         $this->SetFont('Arial', 'B', 18);
         $this->SetTextColor(255, 255, 255);
-        $this->Cell(120, 7, $this->encode($this->settings['company_name'] ?? 'Cinnamon Lanka'), 0, 1);
+        $this->Cell(120, 7, $this->encode($this->settings['company_name'] ?? 'AnyCart'), 0, 1);
 
         $this->SetX(15);
         $this->SetFont('Arial', '', 8);
@@ -508,7 +508,7 @@ class InvoicePdfGenerator extends FPDF
         if (($this->settings['show_signature'] ?? '0') === '1') {
             $this->Ln(3);
             $sigTitle = $this->settings['signature_title'] ?? 'Authorized Signatory';
-            $sigSub = $this->settings['signature_subtext'] ?? 'Cinnamon Lanka (Pvt) Ltd';
+            $sigSub = $this->settings['signature_subtext'] ?? 'AnyCart';
             $this->SetX(130);
             $this->SetDrawColor(180, 180, 180);
             $this->Line(135, $this->GetY() + 8, 195, $this->GetY() + 8);

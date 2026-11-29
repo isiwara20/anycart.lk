@@ -100,19 +100,21 @@ if ($currentNavScript === 'shop.php' || strpos($currentNavPath, '/shop.php') !==
     <!-- Critical CSS inline for above-the-fold content -->
     <style>
         :root {
-            --cl-gold: #B37812;
-            --cl-gold-hover: #96600A;
+            --cl-gold: #F1592A;
+            --cl-gold-hover: #D4471B;
             --cl-dark: #1E1510;
         }
         html{scrollbar-gutter:stable}
         body{margin:0;padding:0;font-family:'Poppins',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;background:#fff;line-height:1.6}
         #page-wrapper{background:#fff}
-        #site-chrome{--lumak-topbar-real:38px;--lumak-topbar-h:var(--lumak-topbar-real);--lumak-navbar-h:86px;--lumak-catnav-h:42px;--lumak-header-total-h:calc(var(--lumak-topbar-h) + var(--lumak-navbar-h) + var(--lumak-catnav-h));position:-webkit-sticky;position:sticky;top:0;left:0;right:0;z-index:1000;width:100%;background:#fff;box-shadow:0 2px 12px rgba(179,120,18,0.08)}
+        #site-chrome{--lumak-topbar-real:38px;--lumak-topbar-h:var(--lumak-topbar-real);--lumak-navbar-h:86px;--lumak-catnav-h:42px;--lumak-header-total-h:calc(var(--lumak-topbar-h) + var(--lumak-navbar-h) + var(--lumak-catnav-h));position:-webkit-sticky;position:sticky;top:0;left:0;right:0;z-index:1000;width:100%;background:#fff;box-shadow:0 2px 12px rgba(241,89,42,0.08)}
         #main-content{overflow-x:clip}
         .top-bar-slot{height:var(--lumak-topbar-real);overflow:visible;transition:height .26s cubic-bezier(.4,0,.2,1);will-change:height}
+        .top-bar-slot{height:var(--lumak-topbar-real);position:relative;z-index:500;overflow:visible;transition:height .26s cubic-bezier(.4,0,.2,1);will-change:height}
         #site-chrome.is-scrolled .top-bar-slot{height:0;overflow:hidden}
         #site-chrome.is-scrolled{--lumak-topbar-h:0px}
-        .top-bar{background:#B37812;color:#fff;font-size:11.5px;padding:8px 0;height:var(--lumak-topbar-real);box-sizing:border-box;display:flex;align-items:center;position:relative;z-index:30;overflow:visible!important}
+        .top-bar{background:#F1592A;color:#fff;font-size:11.5px;padding:8px 0;height:var(--lumak-topbar-real);box-sizing:border-box;display:flex;align-items:center;position:relative;z-index:30;overflow:visible!important}
+        .top-bar{background:#F1592A;color:#fff;font-size:11.5px;padding:8px 0;height:var(--lumak-topbar-real);box-sizing:border-box;display:flex;align-items:center;position:relative;z-index:500;overflow:visible!important}
         .top-bar-content{display:flex;justify-content:space-between;align-items:center;min-height:18px;width:100%;flex-wrap:nowrap!important;white-space:nowrap!important;position:relative;overflow:visible;gap:20px}
         .top-bar-left,.top-bar-right{display:flex;align-items:center;flex-wrap:nowrap!important;white-space:nowrap!important;gap:0;overflow:visible}
         .top-bar-left span,.top-bar-right a,.top-bar-right .top-link,.top-bar-right .language-indicator,.top-bar-right .currency-selector{display:flex;align-items:center;gap:5px;color:rgba(255,255,255,0.95);font-weight:500;text-decoration:none;white-space:nowrap!important;font-size:11.5px}
@@ -128,33 +130,34 @@ if ($currentNavScript === 'shop.php' || strpos($currentNavPath, '/shop.php') !==
         .currency-selector{position:relative;flex-shrink:0;white-space:nowrap;cursor:pointer}
         #currentCurrency{display:inline-block;min-width:2.5em;text-align:left}
         .currency-dropdown{display:none!important;position:absolute;top:calc(100% + 6px);right:0;z-index:10005!important;min-width:190px;padding:6px;background:#ffffff!important;border:1px solid rgba(0,0,0,0.12);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.18)}
+        .currency-dropdown{display:none!important;position:absolute;top:calc(100% + 6px);right:0;z-index:99999!important;min-width:190px;padding:6px;background:#ffffff!important;border:1px solid rgba(0,0,0,0.15);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.22)}
         .currency-dropdown.show{display:block!important}
         .currency-dropdown a{display:block;padding:8px 12px;font-size:12px;color:#222222!important;text-decoration:none!important;white-space:nowrap;border-radius:6px;transition:background .15s,color .15s;font-weight:500}
-        .currency-dropdown a:hover,.currency-dropdown a.active{background:#B37812!important;color:#ffffff!important}
+        .currency-dropdown a:hover,.currency-dropdown a.active{background:#F1592A!important;color:#ffffff!important}
         /* Category Navigation Bar Base & Responsive Customization */
         .category-nav{background:#fff;margin:0;border-top:1px solid #E8EEF5;border-bottom:1px solid #E8EEF5;height:var(--lumak-catnav-h);max-height:var(--lumak-catnav-h);position:relative;z-index:10;overflow:visible}
         .category-nav .category-nav-content{display:flex!important;align-items:stretch!important;height:var(--lumak-catnav-h)!important;flex-wrap:nowrap!important;white-space:nowrap!important;overflow:visible!important;gap:12px!important;width:100%!important;max-width:1240px!important;margin:0 auto!important;padding:0 15px!important;box-sizing:border-box}
         .category-nav .all-categories-wrapper{position:relative;height:100%;display:flex;align-items:stretch;flex-shrink:0!important}
-        .category-nav .all-categories-btn{background:#B37812;color:#fff;border:none;display:flex;align-items:center;gap:8px;padding:0 16px!important;height:100%;min-height:var(--lumak-catnav-h);font-size:13px!important;font-weight:600;white-space:nowrap!important;cursor:pointer;font-family:inherit;flex-shrink:0;border-radius:4px 4px 0 0}
+        .category-nav .all-categories-btn{background:#F1592A;color:#fff;border:none;display:flex;align-items:center;gap:8px;padding:0 16px!important;height:100%;min-height:var(--lumak-catnav-h);font-size:13px!important;font-weight:600;white-space:nowrap!important;cursor:pointer;font-family:inherit;flex-shrink:0;border-radius:4px 4px 0 0}
         .all-categories-dropdown{position:absolute;top:100%;left:0;max-height:0;overflow:hidden;opacity:0;z-index:100}
         .category-nav .category-links{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;white-space:nowrap!important;flex:1 1 auto!important;min-width:0!important;overflow-x:auto!important;scrollbar-width:none;-ms-overflow-style:none;height:100%!important;margin:0!important;padding:0 4px!important;gap:6px!important}
         .category-nav .category-links::-webkit-scrollbar{display:none}
         .category-nav .cat-link{display:inline-flex!important;align-items:center!important;gap:6px!important;padding:0 14px!important;height:var(--lumak-catnav-h)!important;font-size:13px!important;font-weight:500!important;color:#333!important;text-decoration:none!important;white-space:nowrap!important;flex-shrink:0!important;transition:background .15s,color .15s,border-color .15s;border-bottom:3px solid transparent;box-sizing:border-box;border-radius:4px 4px 0 0}
-        .category-nav .cat-link:hover{color:#B37812!important;background:rgba(179,120,18,0.06)!important}
-        .category-nav .cat-link.active{color:#B37812!important;font-weight:700!important;border-bottom:3px solid #B37812!important;background:rgba(179,120,18,0.08)!important}
-        .category-nav .cat-link.active i{color:#B37812!important}
+        .category-nav .cat-link:hover{color:#F1592A!important;background:rgba(241,89,42,0.06)!important}
+        .category-nav .cat-link.active{color:#F1592A!important;font-weight:700!important;border-bottom:3px solid #F1592A!important;background:rgba(241,89,42,0.08)!important}
+        .category-nav .cat-link.active i{color:#F1592A!important}
         .category-nav .cat-link i{font-size:11px;margin-right:2px}
-        .mobile-menu-item.active{background:rgba(179,120,18,0.12)!important;color:#B37812!important;font-weight:700!important;border-left:3px solid #B37812!important}
-        .mobile-menu-item.active i{color:#B37812!important}
+        .mobile-menu-item.active{background:rgba(241,89,42,0.12)!important;color:#F1592A!important;font-weight:700!important;border-left:3px solid #F1592A!important}
+        .mobile-menu-item.active i{color:#F1592A!important}
         .container{max-width:1200px;margin:0 auto;padding:0 20px}
         .header-hotline{display:flex;align-items:center;gap:10px;white-space:nowrap;flex-shrink:0}
-        .header-hotline-icon{width:38px;height:38px;min-width:38px;background:#FAF6EE;border:1px solid #F1E5CF;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#B37812;font-size:15px;transition:all .2s}
-        .header-hotline:hover .header-hotline-icon{background:#B37812;color:#fff;border-color:#B37812}
+        .header-hotline-icon{width:38px;height:38px;min-width:38px;background:#FFF6F2;border:1px solid #FFE5D8;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#F1592A;font-size:15px;transition:all .2s}
+        .header-hotline:hover .header-hotline-icon{background:#F1592A;color:#fff;border-color:#F1592A}
         .header-hotline-text{display:flex;flex-direction:column}
         .header-hotline .hotline-label{display:block;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:#8c827a;line-height:1.2}
         .header-hotline .hotline-numbers{display:flex;flex-direction:column;gap:1px}
         .header-hotline .hotline-number{font-size:14px;font-weight:700;color:#1E1510;font-family:'Poppins',sans-serif;letter-spacing:0.2px;line-height:1.3;text-decoration:none;transition:color .15s;display:block}
-        .header-hotline .hotline-number:hover{color:#B37812}
+        .header-hotline .hotline-number:hover{color:#F1592A}
         @media (max-width:1100px){.header-hotline{display:none!important}}
         @media (max-width:1399px){
             .top-bar-hide-laptop{display:none!important}
@@ -229,7 +232,7 @@ if (!$isCurrentHomePage) {
     $isCurrentHomePage = ($curScript === 'index.php' || $curScript === '')
         && strpos($curPath, '/admin') === false
         && strpos($curPath, '/supplier') === false
-        && (rtrim($curPath, '/') === '' || substr($curPath, -10) === '/index.php' || rtrim($curPath, '/') === '/cinnamonlanka.com');
+        && (rtrim($curPath, '/') === '' || substr($curPath, -10) === '/index.php' || rtrim($curPath, '/') === '/anycart.lk');
 }
 if ($isCurrentHomePage):
 ?>
@@ -240,7 +243,7 @@ if ($isCurrentHomePage):
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: radial-gradient(circle at center, #FFFFFF 0%, #FAF6EE 100%);
+            background: radial-gradient(circle at center, #FFFFFF 0%, #FFF6F2 100%);
             z-index: 99999999;
             display: flex;
             align-items: center;
@@ -279,15 +282,15 @@ if ($isCurrentHomePage):
             height: auto;
             object-fit: contain;
             z-index: 2;
-            filter: drop-shadow(0 4px 14px rgba(179, 120, 18, 0.16));
+            filter: drop-shadow(0 4px 14px rgba(241, 89, 42, 0.16));
             animation: preloaderLogoPulse 2s ease-in-out infinite;
         }
         .preloader-spinner-ring {
             position: absolute;
             inset: 0;
             border-radius: 50%;
-            border: 2.5px solid rgba(179, 120, 18, 0.12);
-            border-top-color: #B37812;
+            border: 2.5px solid rgba(241, 89, 42, 0.12);
+            border-top-color: #F1592A;
             border-right-color: #D4A359;
             animation: preloaderSpin 1.1s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
         }
@@ -295,7 +298,7 @@ if ($isCurrentHomePage):
             position: absolute;
             inset: -8px;
             border-radius: 50%;
-            border: 1.5px dashed rgba(179, 120, 18, 0.22);
+            border: 1.5px dashed rgba(241, 89, 42, 0.22);
             animation: preloaderSpinReverse 8s linear infinite;
         }
         .preloader-brand {
@@ -324,7 +327,7 @@ if ($isCurrentHomePage):
         .preloader-progress-track {
             width: 180px;
             height: 3px;
-            background: rgba(179, 120, 18, 0.15);
+            background: rgba(241, 89, 42, 0.15);
             border-radius: 10px;
             overflow: hidden;
             position: relative;
@@ -335,7 +338,7 @@ if ($isCurrentHomePage):
             left: 0;
             bottom: 0;
             width: 100%;
-            background: linear-gradient(90deg, #96600A, #B37812, #E8C170, #B37812);
+            background: linear-gradient(90deg, #D4471B, #F1592A, #E8C170, #F1592A);
             background-size: 200% 100%;
             border-radius: 10px;
             animation: preloaderShimmer 1.5s linear infinite;
@@ -398,7 +401,7 @@ if ($isCurrentHomePage):
             </div>
             <div class="preloader-brand">
                 <span class="preloader-brand-title"><?php echo htmlspecialchars(strtoupper(store_display_name())); ?></span>
-                <span class="preloader-brand-tagline">100% PURE CEYLON CINNAMON &bull; BATAPOLA, SRI LANKA</span>
+                <span class="preloader-brand-tagline">AT YOUR DOORSTEP &bull; ANYCART.LK</span>
             </div>
             <div class="preloader-progress-track">
                 <div class="preloader-progress-bar"></div>
@@ -447,7 +450,7 @@ if ($isCurrentHomePage):
     <div class="top-bar">
         <div class="container top-bar-content">
             <div class="top-bar-left">
-                <span class="top-bar-hide-tablet"><i class="fas fa-leaf"></i> <span>Premium Ceylon Cinnamon</span></span>
+                <span class="top-bar-hide-tablet"><i class="fas fa-truck-fast"></i> <span>At your doorstep &bull; Islandwide Delivery</span></span>
                 <span class="top-bar-divider top-bar-hide-tablet"></span>
                 <span><i class="fas fa-truck"></i> <span>Worldwide Delivery</span></span>
                 <span class="top-bar-divider top-bar-hide-laptop"></span>
@@ -494,7 +497,7 @@ if ($isCurrentHomePage):
         <div class="container nav-content">
             <!-- Logo -->
             <a href="<?php echo BASE_URL; ?>" class="logo">
-                <img src="<?php echo asset_image_url('assets/images/logo.png'); ?>" alt="Cinnamon Lanka Logo" width="180" height="76" decoding="async" fetchpriority="high" style="height:76px;max-height:80px;width:auto;object-fit:contain;">
+                <img src="<?php echo asset_image_url('assets/images/logo.png'); ?>" alt="<?php echo htmlspecialchars(store_display_name()); ?> Logo" width="180" height="76" decoding="async" fetchpriority="high" style="height:76px;max-height:80px;width:auto;object-fit:contain;">
             </a>
 
             <?php if ($headerPhone1 !== '' || $headerPhone2 !== ''): 
@@ -654,26 +657,26 @@ if ($isCurrentHomePage):
                         <span>Export Catalog</span>
                     </a>
                     <a href="<?php echo BASE_URL; ?>about.php" class="mobile-menu-item <?php echo ($activeNav ?? '') === 'about' ? 'active' : ''; ?>">
-                        <i class="fas fa-info-circle" style="color:#B37812;"></i>
+                        <i class="fas fa-info-circle" style="color:#F1592A;"></i>
                         <span>About Us</span>
                     </a>
                     <a href="<?php echo BASE_URL; ?>contact.php" class="mobile-menu-item <?php echo ($activeNav ?? '') === 'contact' ? 'active' : ''; ?>">
-                        <i class="fas fa-envelope" style="color:#B37812;"></i>
+                        <i class="fas fa-envelope" style="color:#F1592A;"></i>
                         <span>Contact Us</span>
                     </a>
                     <a href="<?php echo BASE_URL; ?>faq.php" class="mobile-menu-item <?php echo ($activeNav ?? '') === 'faq' ? 'active' : ''; ?>">
-                        <i class="fas fa-question-circle" style="color:#B37812;"></i>
+                        <i class="fas fa-question-circle" style="color:#F1592A;"></i>
                         <span>FAQ</span>
                     </a>
                     <?php if (function_exists('is_feature_rfq_enabled') ? is_feature_rfq_enabled() : true): ?>
                     <a href="<?php echo BASE_URL; ?>rfq.php" class="mobile-menu-item <?php echo ($activeNav ?? '') === 'rfq' ? 'active' : ''; ?>">
-                        <i class="fas fa-file-contract" style="color:#B37812;"></i>
+                        <i class="fas fa-file-contract" style="color:#F1592A;"></i>
                         <span>Wholesale RFQ</span>
                     </a>
                     <?php endif; ?>
                     <?php if (function_exists('is_feature_become_supplier_enabled') ? is_feature_become_supplier_enabled() : true): ?>
                     <a href="<?php echo BASE_URL; ?>become-a-supplier.php" class="mobile-menu-item <?php echo ($activeNav ?? '') === 'become-supplier' ? 'active' : ''; ?>">
-                        <i class="fas fa-handshake" style="color:#B37812;"></i>
+                        <i class="fas fa-handshake" style="color:#F1592A;"></i>
                         <span>Become a Supplier</span>
                     </a>
                     <?php endif; ?>
@@ -981,10 +984,11 @@ if ($isCurrentHomePage):
         transition: background 0.15s, color 0.15s;
         font-weight: 500;
     }
-    .lang-dropdown a:hover { background: #B37812 !important; color: #fff !important; }
+    .lang-dropdown a:hover { background: #F1592A !important; color: #fff !important; }
 
     /* Currency Selector Dropdown */
     .currency-selector { position: relative; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+    .currency-selector { position: relative; cursor: pointer; display: flex; align-items: center; gap: 5px; z-index: 501; }
     .currency-dropdown {
         display: none !important;
         position: absolute;
@@ -992,9 +996,12 @@ if ($isCurrentHomePage):
         right: 0;
         background: #ffffff !important;
         border: 1px solid rgba(0,0,0,0.12);
+        border: 1px solid rgba(0,0,0,0.15);
         border-radius: 8px;
         box-shadow: 0 8px 24px rgba(0,0,0,0.18);
         z-index: 10005 !important;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+        z-index: 99999 !important;
         min-width: 195px;
         padding: 6px;
     }
@@ -1011,17 +1018,26 @@ if ($isCurrentHomePage):
         white-space: nowrap;
     }
     .currency-dropdown a:hover,
-    .currency-dropdown a.active { background: #B37812 !important; color: #ffffff !important; }
+    .currency-dropdown a.active { background: #F1592A !important; color: #ffffff !important; }
 
     @media (max-width: 768px) {
         .top-bar-hide-mobile { display: none !important; }
+        .top-bar-left { display: none !important; }
         .top-bar-right {
             display: flex !important;
             width: 100%;
             justify-content: space-between;
+            align-items: center;
+            flex-wrap: nowrap !important;
         }
         .top-bar-utils { display: flex; align-items: center; margin-left: auto; }
         .top-bar-track-link { font-size: 11px; }
+        .top-bar-utils { display: flex; align-items: center; margin-left: auto; flex-shrink: 0; white-space: nowrap !important; }
+        .top-bar-track-link { font-size: 11px; flex-shrink: 0; }
+    }
+    @media (max-width: 480px) {
+        .top-bar-track-link { display: none !important; }
+        .top-bar-right { justify-content: flex-end; }
     }
     </style>
 

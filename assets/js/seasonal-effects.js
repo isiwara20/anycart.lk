@@ -1,5 +1,5 @@
 /**
- * Cinnamon Lanka - Lightweight Seasonal Effects Engine
+ * AnyCart - Lightweight Seasonal Effects Engine
  * Renders non-intrusive holiday & seasonal animations (Christmas snow, New Year confetti, Cinnamon leaves, etc.)
  * Fully responsive on mobile & desktop, pointer-events none, 60fps canvas particle system.
  */

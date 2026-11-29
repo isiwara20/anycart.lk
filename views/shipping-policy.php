@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../config/app.php';
-$policyPageTitle = 'Shipping & Delivery Policy - Cinnamon Lanka';
+$policyPageTitle = 'Shipping & Delivery Policy - ' . (function_exists('store_display_name') ? store_display_name() : 'AnyCart');
 $policyHeroBadge = 'Delivery Information';
 $policyHeroTitle = 'Shipping & Delivery Policy';
 $policyHeroLead = 'How we process, pack, and deliver your orders across Sri Lanka.';
@@ -34,7 +34,7 @@ $businessReg = store_business_reg();
 <p>Delivery times are estimates. International deliveries are subject to standard customs clearance in the destination country.</p>
 
 <h2>4. Customs, Duties &amp; Phytosanitary Documentation</h2>
-<p>All agricultural exports (Cinnamon quills, ground powder, and spices) are dispatched with required export documentation and declared under appropriate international HS codes. International customers are responsible for any applicable local import duties or VAT levied by their home country's customs authority.</p>
+<p>All overseas shipments are dispatched with required export documentation and declared under appropriate international HS codes. International customers are responsible for any applicable local import duties or VAT levied by their home country's customs authority.</p>
 
 <h2>5. Payment &amp; Currencies</h2>
 <p>We accept international Visa, MasterCard, and online payment methods in major global currencies including <strong>USD ($), EUR (€), GBP (£), AUD (A$), and LKR</strong>. Cash on Delivery (COD) is available exclusively for domestic orders within Sri Lanka.</p>

@@ -1,6 +1,6 @@
 <?php
 /**
- * Cinnamon Lanka — invoice settings, HTML preview, PDF generation, and email delivery.
+ * AnyCart — invoice settings, HTML preview, PDF generation, and email delivery.
  */
 
 require_once __DIR__ . '/../dal/SiteSettingsDAL.php';
@@ -11,7 +11,7 @@ function lumak_invoice_log(string $message): void
     $dir = lumak_invoice_storage_dir();
     $line = date('Y-m-d H:i:s') . ' ' . $message . PHP_EOL;
     @file_put_contents($dir . '/invoice.log', $line, FILE_APPEND | LOCK_EX);
-    error_log('Cinnamon Lanka invoice: ' . $message);
+    error_log('AnyCart invoice: ' . $message);
 }
 
 function lumak_invoice_load_fpdf(): void
@@ -39,16 +39,16 @@ function lumak_invoice_defaults(): array
         'auto_send_paid' => '1',
         'invoice_title' => 'TAX INVOICE',
         'invoice_prefix' => 'INV',
-        'accent_color' => '#B37812',
-        'secondary_color' => '#96600A',
-        'table_header_bg' => '#FAF6EE',
-        'table_header_text' => '#96600A',
+        'accent_color' => '#F1592A',
+        'secondary_color' => '#D4471B',
+        'table_header_bg' => '#FFF6F2',
+        'table_header_text' => '#D4471B',
         'paid_seal_color' => '#16a34a',
         'invoice_bg_color' => '#ffffff',
         'header_style' => 'gradient',
         'font_family' => 'Poppins',
         'currency_symbol' => 'LKR',
-        'company_name' => defined('ADMIN_BRAND') ? ADMIN_BRAND : 'Cinnamon Lanka',
+        'company_name' => defined('ADMIN_BRAND') ? ADMIN_BRAND : 'AnyCart',
         'company_tagline' => 'Quality Products & Reliable Delivery',
         'company_address' => defined('STORE_LOCATION') ? STORE_LOCATION : '',
         'company_phone' => defined('STORE_PHONE_1') ? STORE_PHONE_1 : '',
@@ -63,13 +63,13 @@ function lumak_invoice_defaults(): array
         'bank_branch' => '',
         'show_signature' => '0',
         'signature_title' => 'Authorized Signatory',
-        'signature_subtext' => 'Cinnamon Lanka (Pvt) Ltd',
+        'signature_subtext' => 'AnyCart',
         'tax_label' => 'Tax',
         'tax_rate' => '0',
-        'footer_note' => 'Thank you for shopping with Cinnamon Lanka!',
+        'footer_note' => 'Thank you for shopping with AnyCart!',
         'payment_note' => 'Please retain this invoice for your records. For payment queries, contact us using the details above.',
         'terms_text' => 'All sales are final unless otherwise stated. Delivery timelines may vary for international orders.',
-        'email_subject' => 'Your Invoice #{invoice_number} - Cinnamon Lanka',
+        'email_subject' => 'Your Invoice #{invoice_number} - AnyCart',
         'email_message' => 'Hi {customer_name}, thank you for your order #{order_number}. Please find your invoice attached as a PDF.',
         'paid_seal_position' => 'over_totals',
         'paid_seal_offset_x' => '0',
@@ -357,9 +357,9 @@ function lumak_invoice_sample_items(): array
 function lumak_invoice_render_html(array $order, array $items, ?array $settings = null): string
 {
     $settings = $settings ?: lumak_invoice_get_settings();
-    $accent = htmlspecialchars($settings['accent_color'] ?? '#B37812');
-    $secondary = htmlspecialchars($settings['secondary_color'] ?? '#96600A');
-    $tableHeaderBg = htmlspecialchars($settings['table_header_bg'] ?? '#FAF6EE');
+    $accent = htmlspecialchars($settings['accent_color'] ?? '#F1592A');
+    $secondary = htmlspecialchars($settings['secondary_color'] ?? '#D4471B');
+    $tableHeaderBg = htmlspecialchars($settings['table_header_bg'] ?? '#FFF6F2');
     $tableHeaderText = htmlspecialchars($settings['table_header_text'] ?? $accent);
     $sealColor = htmlspecialchars($settings['paid_seal_color'] ?? '#16a34a');
     $invoiceBg = htmlspecialchars($settings['invoice_bg_color'] ?? '#ffffff');
@@ -385,7 +385,7 @@ function lumak_invoice_render_html(array $order, array $items, ?array $settings 
         if (!empty($item['variation_label'])) {
             $name .= ' <span style="color:#888;font-size:11px;">(' . htmlspecialchars($item['variation_label']) . ')</span>';
         }
-        $bg = ($i % 2 === 0) ? '#FDFBF8' : '#ffffff';
+        $bg = ($i % 2 === 0) ? '#FFFCFA' : '#ffffff';
         $itemRows .= '<tr style="background:' . $bg . ';">'
             . '<td style="padding:10px 12px;border-bottom:1px solid #f0e8ff;text-align:center;color:#888;">' . $i . '</td>'
             . '<td style="padding:10px 12px;border-bottom:1px solid #f0e8ff;">' . $name . '</td>'
@@ -443,7 +443,7 @@ function lumak_invoice_render_html(array $order, array $items, ?array $settings 
     $signatureHtml = '';
     if (($settings['show_signature'] ?? '0') === '1') {
         $sigTitle = htmlspecialchars($settings['signature_title'] ?? 'Authorized Signatory');
-        $sigSub = htmlspecialchars($settings['signature_subtext'] ?? 'Cinnamon Lanka (Pvt) Ltd');
+        $sigSub = htmlspecialchars($settings['signature_subtext'] ?? 'AnyCart');
         $signatureHtml = '<div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:24px; padding-top:14px; border-top:1px dashed #e2e8f0;">'
             . '<div style="font-size:11px; color:#888;">System generated commercial export invoice. Authentic without physical signature.</div>'
             . '<div style="text-align:center; min-width:180px;">'
@@ -457,7 +457,7 @@ function lumak_invoice_render_html(array $order, array $items, ?array $settings 
         . '<style>
         *{box-sizing:border-box;margin:0;padding:0}
         body{font-family:' . $fontFamily . ',Arial,sans-serif;background:#eef1f8;color:#333;padding:24px}
-        .invoice{max-width:820px;margin:0 auto;background:' . $invoiceBg . ';border-radius:14px;overflow:hidden;box-shadow:0 12px 40px rgba(179,120,18,.12)}
+        .invoice{max-width:820px;margin:0 auto;background:' . $invoiceBg . ';border-radius:14px;overflow:hidden;box-shadow:0 12px 40px rgba(241,89,42,.12)}
         .header{' . $headerCss . 'padding:28px 32px;display:flex;justify-content:space-between;gap:20px;align-items:center}
         .brand h1{font-size:24px;font-weight:800;margin-bottom:4px}
         .brand p{font-size:12px;opacity:.92;line-height:1.6}
@@ -467,7 +467,7 @@ function lumak_invoice_render_html(array $order, array $items, ?array $settings 
         .title-row h2{font-size:28px;color:' . $accent . ';letter-spacing:.04em}
         .meta{font-size:12px;color:#666;line-height:1.9;text-align:right}
         .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
-        .card{background:#FDFBF8;border:1px solid #e8dcf8;border-radius:12px;padding:16px 18px}
+        .card{background:#FFFCFA;border:1px solid #e8dcf8;border-radius:12px;padding:16px 18px}
         .card h4{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:' . $accent . ';margin-bottom:8px}
         .card p{font-size:13px;line-height:1.7;color:#555}
         .card strong{color:#222;font-size:14px}
@@ -775,7 +775,7 @@ function lumak_invoice_signing_secret(): string
     }
 
     $sms = function_exists('ezymart_sms_settings') ? ezymart_sms_settings() : [];
-    $secret = hash('sha256', ($sms['api_key'] ?? 'ezymart') . '|invoice|' . (defined('SITE_NAME') ? SITE_NAME : 'Cinnamon Lanka'));
+    $secret = hash('sha256', ($sms['api_key'] ?? 'ezymart') . '|invoice|' . (defined('SITE_NAME') ? SITE_NAME : 'AnyCart'));
 
     return $secret;
 }
@@ -845,17 +845,17 @@ function lumak_invoice_send_for_order(int $orderId, string $trigger = 'manual'):
         $linkNote = '';
         if ($invoiceUrl !== '') {
             $linkNote = '<p style="margin:0 0 14px;font-size:13px;line-height:1.7;color:#555;">'
-                . 'Online copy: <a href="' . htmlspecialchars($invoiceUrl) . '" style="color:#96600A;">Download invoice PDF</a>'
+                . 'Online copy: <a href="' . htmlspecialchars($invoiceUrl) . '" style="color:#D4471B;">Download invoice PDF</a>'
                 . '</p>';
         }
 
-        $emailBody = lumak_email_wrap('Invoice', '<h2 style="margin:0 0 12px;font-size:22px;color:#96600A;">Your Invoice</h2>'
+        $emailBody = lumak_email_wrap('Invoice', '<h2 style="margin:0 0 12px;font-size:22px;color:#D4471B;">Your Invoice</h2>'
             . '<p style="margin:0 0 14px;font-size:14px;line-height:1.7;color:#555;">' . nl2br(htmlspecialchars($messageText)) . '</p>'
             . $linkNote
             . lumak_email_info_box([
                 ['Invoice Number', $invoiceNo],
                 ['Order Number', '#' . ($order['order_number'] ?? '')],
-                ['Total', 'LKR ' . number_format((float)($order['total'] ?? 0), 0), '#96600A'],
+                ['Total', 'LKR ' . number_format((float)($order['total'] ?? 0), 0), '#D4471B'],
             ]));
 
         $emailSent = lumak_send_mail_with_attachment(

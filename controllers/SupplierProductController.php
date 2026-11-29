@@ -1,6 +1,6 @@
 <?php
 /**
- * Cinnamon Lanka Multi-Vendor Marketplace — Supplier Product Controller
+ * AnyCart Multi-Vendor Marketplace — Supplier Product Controller
  */
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../dal/ProductDAL.php';
@@ -113,7 +113,7 @@ switch ($action) {
             'stock' => $stock,
             'image' => $mainImage,
             'images' => '',
-            'author' => $supplier['business_name'] ?: 'Cinnamon Lanka Supplier',
+            'author' => $supplier['business_name'] ?: 'AnyCart Supplier',
             'made_in_sri_lanka' => !empty($_POST['made_in_sri_lanka']) ? 1 : 0,
             'verified_supplier_badge' => 1,
             'export_ready' => !empty($_POST['export_ready']) ? 1 : 0,

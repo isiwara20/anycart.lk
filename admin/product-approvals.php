@@ -58,13 +58,13 @@ $pendingProducts = $productDAL->getPendingApprovals();
     <link rel="apple-touch-icon" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Approvals - Admin | Cinnamon Lanka</title>
+    <title>Product Approvals - Admin | AnyCart</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        :root { --cl-gold: #B37812; --cl-dark: #1E1510; }
+        :root { --cl-gold: #F1592A; --cl-dark: #1E1510; }
         .btn-approve { background: #16a34a; color: #fff; padding: 6px 12px; border-radius: 6px; border: none; font-size: 12px; cursor: pointer; font-weight: 600; }
         .btn-reject { background: #dc2626; color: #fff; padding: 6px 12px; border-radius: 6px; border: none; font-size: 12px; cursor: pointer; font-weight: 600; }
     </style>
@@ -128,7 +128,7 @@ $pendingProducts = $productDAL->getPendingApprovals();
                                                 </div>
                                             </td>
                                             <td style="padding:14px 18px;">
-                                                <div style="font-weight:600; color:var(--admin-btn-color, #B37812);"><?php echo htmlspecialchars($p['supplier_store_name'] ?? $p['business_name'] ?? 'Supplier #' . $p['supplier_id']); ?></div>
+                                                <div style="font-weight:600; color:var(--admin-btn-color, #F1592A);"><?php echo htmlspecialchars($p['supplier_store_name'] ?? $p['business_name'] ?? 'Supplier #' . $p['supplier_id']); ?></div>
                                                 <span style="font-size:11px; color:#64748b; font-family:monospace;"><?php echo htmlspecialchars($p['supplier_code'] ?? ''); ?></span>
                                             </td>
                                             <td style="padding:14px 18px;">
@@ -149,7 +149,7 @@ $pendingProducts = $productDAL->getPendingApprovals();
                                                         <span><strong>Weight:</strong> <?php echo number_format($p['weight_kg'], 2); ?> kg</span>
                                                     <?php endif; ?>
                                                     <?php if (!empty($p['certifications'])): ?>
-                                                        <span style="color:var(--admin-btn-color, #B37812);"><strong>Cert:</strong> <?php echo htmlspecialchars($p['certifications']); ?></span>
+                                                        <span style="color:var(--admin-btn-color, #F1592A);"><strong>Cert:</strong> <?php echo htmlspecialchars($p['certifications']); ?></span>
                                                     <?php endif; ?>
                                                 </div>
                                             </td>

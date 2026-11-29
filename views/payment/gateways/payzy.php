@@ -9,5 +9,5 @@
 </div>
 <?php else: ?>
 <p style="font-size:13px; color:#666;">Redirecting to Payzy...</p>
-<div style="text-align:center; padding:40px 0;"><i class="fas fa-spinner fa-spin" style="font-size:2rem; color:#B37812;"></i></div>
+<div style="text-align:center; padding:40px 0;"><i class="fas fa-spinner fa-spin" style="font-size:2rem; color:#F1592A;"></i></div>
 <?php endif; ?>
