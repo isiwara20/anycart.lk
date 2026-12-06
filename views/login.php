@@ -188,7 +188,7 @@ unset($_SESSION['login_error'], $_SESSION['login_email']);
             <!-- Right: Branding Panel -->
             <div class="login-brand-panel">
                 <?php echo render_asset_image('assets/images/login-couple.png', [
-                    'alt' => 'Style That Defines You',
+                    'alt' => 'Welcome to AnyCart — shop with confidence',
                     'class' => 'brand-panel-img',
                     'fetchpriority' => 'high',
                     'loading' => 'eager',

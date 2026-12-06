@@ -15,7 +15,7 @@ if (function_exists('is_feature_supplier_portal_enabled') && !is_feature_supplie
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Supplier Portal Offline - AnyCart</title>
+        <title>Partner Portal Offline - AnyCart</title>
         <link rel="icon" type="image/png" sizes="64x64" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -88,9 +88,9 @@ if (function_exists('is_feature_supplier_portal_enabled') && !is_feature_supplie
             <div class="icon-bubble">
                 <i class="fas fa-store-slash"></i>
             </div>
-            <h1>Supplier Portal Offline</h1>
+            <h1>Partner Portal Offline</h1>
             <p>
-                The Supplier Management Workspace is currently disabled for maintenance or administrative review. Please check back later or contact administrator support for assistance.
+                The Partner Portal is currently disabled for maintenance or administrative review. Please check back later or contact administrator support for assistance.
             </p>
             <a href="<?php echo BASE_URL; ?>" class="btn-home">
                 <i class="fas fa-home"></i> Return to Homepage
@@ -130,7 +130,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Supplier Login - AnyCart Export Marketplace</title>
+    <title>Partner Login - AnyCart</title>
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="64x64" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
     <link rel="shortcut icon" href="<?php echo BASE_URL; ?>assets/images/favicon.png" type="image/png">
@@ -588,7 +588,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php if (!empty($statusModal)): ?>
     <?php
     $sStatus = $statusModal['status'] ?? 'pending_review';
-    $sName = $statusModal['name'] ?? 'Supplier';
+    $sName = $statusModal['name'] ?? 'Partner';
     $sCode = $statusModal['code'] ?? 'SL-SUP-0000';
     $sEmail = $statusModal['email'] ?? '';
     $sDate = !empty($statusModal['created_at']) ? date('M d, Y', strtotime($statusModal['created_at'])) : date('M d, Y');
@@ -597,7 +597,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $bannerTheme = 'pending';
     $iconName = 'fa-hourglass-half';
     $statusTitle = 'Application Pending Admin Review';
-    $statusDesc = 'Your credentials are valid, but your supplier account has not been approved by the Admin yet.';
+    $statusDesc = 'Your credentials are valid, but your partner account has not been approved by the Admin yet.';
     $badgeClass = 'badge-pending';
     $badgeLabel = 'Pending Admin Review';
 
@@ -605,21 +605,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $bannerTheme = 'review';
         $iconName = 'fa-search';
         $statusTitle = 'Application Under Active Review';
-        $statusDesc = 'The Export Compliance desk is currently checking your submitted business and identity documents.';
+        $statusDesc = 'The partner verification team is currently checking your submitted business and identity documents.';
         $badgeClass = 'badge-review';
         $badgeLabel = 'Under Active Review';
     } elseif ($sStatus === 'rejected') {
         $bannerTheme = 'rejected';
         $iconName = 'fa-times-circle';
         $statusTitle = 'Application Not Approved';
-        $statusDesc = 'The Admin team reviewed your application and was unable to approve it for the export marketplace.';
+        $statusDesc = 'The Admin team reviewed your application and was unable to approve it for the AnyCart marketplace.';
         $badgeClass = 'badge-rejected';
         $badgeLabel = 'Application Rejected';
     } elseif ($sStatus === 'suspended') {
         $bannerTheme = 'suspended';
         $iconName = 'fa-ban';
         $statusTitle = 'Account Suspended';
-        $statusDesc = 'Your supplier account is temporarily suspended. Please reach out to AnyCart support.';
+        $statusDesc = 'Your partner account is temporarily suspended. Please reach out to AnyCart support.';
         $badgeClass = 'badge-suspended';
         $badgeLabel = 'Suspended';
     }
@@ -648,7 +648,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </span>
                     </div>
                     <div style="text-align:right;">
-                        <span style="font-size:11px; color:#64748b; text-transform:uppercase; font-weight:600; display:block;">Supplier Code</span>
+                        <span style="font-size:11px; color:#64748b; text-transform:uppercase; font-weight:600; display:block;">Partner Code</span>
                         <strong style="font-size:14px; color:#1E1510;"><?php echo htmlspecialchars($sCode); ?></strong>
                     </div>
                 </div>
@@ -711,7 +711,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="cl-status-notice">
                     <i class="fas fa-info-circle"></i>
                     <div>
-                        Per marketplace policy, all supplier registrations must be verified by the Admin team before products can be listed or export orders processed.
+                        Per marketplace policy, all partner registrations must be verified by the Admin team before products can be listed or orders processed.
                         You will receive an email once your verification is completed.
                     </div>
                 </div>
@@ -720,8 +720,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <button type="button" class="cl-btn-secondary" onclick="closeStatusOverlay()">
                         <i class="fas fa-arrow-left"></i> Close &amp; Sign In Another Account
                     </button>
-                    <a href="mailto:support@anycart.lk?subject=Supplier%20Application%20Inquiry%20<?php echo urlencode($sCode); ?>" class="cl-btn-primary">
-                        <i class="fas fa-envelope"></i> Contact Export Desk
+                    <a href="mailto:support@anycart.lk?subject=Partner%20Application%20Inquiry%20<?php echo urlencode($sCode); ?>" class="cl-btn-primary">
+                        <i class="fas fa-envelope"></i> Contact Partner Support
                     </a>
                 </div>
             </div>
@@ -745,8 +745,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <a href="<?php echo BASE_URL; ?>">
                 <img src="<?php echo BASE_URL; ?>assets/images/logo.png" alt="AnyCart">
             </a>
-            <h2>Supplier Portal Login</h2>
-            <p>Access your products, orders & export payouts</p>
+            <h2>Partner Portal Login</h2>
+            <p>Access your store, products, and orders</p>
         </div>
 
         <?php if (isset($_SESSION['error'])): ?>
@@ -773,8 +773,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <form method="POST" action="<?php echo BASE_URL; ?>supplier/login.php">
             <div class="form-group">
-                <label class="form-label">Email Address or Supplier Code</label>
-                <input type="text" name="email" class="form-input <?php echo $hasError ? 'is-invalid' : ''; ?>" placeholder="e.g. supplier@anycart.lk or SL-SUP-1001" value="<?php echo htmlspecialchars($savedLoginEmail ?: ($_GET['email'] ?? ($statusModal['email'] ?? ''))); ?>" required autofocus>
+                <label class="form-label">Email Address or Partner Code</label>
+                <input type="text" name="email" class="form-input <?php echo $hasError ? 'is-invalid' : ''; ?>" placeholder="e.g. partner@anycart.lk or SL-SUP-1001" value="<?php echo htmlspecialchars($savedLoginEmail ?: ($_GET['email'] ?? ($statusModal['email'] ?? ''))); ?>" required autofocus>
             </div>
 
             <div class="form-group" style="margin-bottom: 12px;">
@@ -795,13 +795,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <button type="submit" class="btn-submit">
                 <i class="fas fa-sign-in-alt"></i>
-                <span>Sign In to Supplier Portal</span>
+                <span>Sign In to Partner Portal</span>
             </button>
         </form>
 
         <div style="margin-top:24px; text-align:center; font-size:13px; color:#64748b;">
-            Not a registered supplier yet? 
-            <a href="<?php echo BASE_URL; ?>supplier/register.php" style="color:var(--cl-gold); font-weight:600; text-decoration:none;">Apply to Become a Supplier</a>
+            Not a registered partner yet? 
+            <a href="<?php echo BASE_URL; ?>supplier/register.php" style="color:var(--cl-gold); font-weight:600; text-decoration:none;">Apply to Become a Partner</a>
         </div>
 
         <div style="margin-top:16px; text-align:center; font-size:12px;">

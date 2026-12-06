@@ -6,6 +6,7 @@ $policyHeroTitle = 'Frequently Asked Questions';
 $policyHeroLead = 'Quick answers about shopping, orders, delivery, payments, and support at ' . store_display_name() . '.';
 $policyUpdated = 'Last updated: July 2026';
 $policyIcon = 'question-circle';
+$policyCustomBanner = 'assets/images/faq/anycart-faq-banner.webp';
 require_once __DIR__ . '/partials/etr-policy-layout.php';
 
 $storeName = store_display_name();

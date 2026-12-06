@@ -33,6 +33,18 @@ class SupplierDAL
         return $row ?: null;
     }
 
+    public function getBySubdomain(string $slug): ?array
+    {
+        $slug = strtolower(trim($slug));
+        if ($slug === '') {
+            return null;
+        }
+        $stmt = $this->db->prepare("SELECT * FROM suppliers WHERE subdomain = :slug LIMIT 1");
+        $stmt->execute([':slug' => $slug]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $row ?: null;
+    }
+
     public function getByCode(string $code): ?array
     {
         $stmt = $this->db->prepare("SELECT * FROM suppliers WHERE supplier_code = :code");
@@ -76,6 +88,54 @@ class SupplierDAL
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    /**
+     * Public partner directory cards (no sensitive fields).
+     */
+    public function getPublicVerifiedPartners(int $limit = 200): array
+    {
+        $stmt = $this->db->prepare(
+            "SELECT id, supplier_code, business_name, full_name, district, address, logo, header_logo,
+                    subdomain, subdomain_status, opening_hours, verified_at, created_at,
+                    (SELECT COUNT(*) FROM products p
+                     WHERE p.supplier_id = suppliers.id
+                       AND p.status = 'active'
+                       AND (p.approval_status = 'approved' OR p.approval_status IS NULL OR p.approval_status = '')
+                    ) AS active_products
+             FROM suppliers
+             WHERE status = 'verified'
+             ORDER BY
+                CASE WHEN subdomain IS NOT NULL AND subdomain <> '' AND subdomain_status = 'active' THEN 0 ELSE 1 END,
+                business_name ASC,
+                id DESC
+             LIMIT :limit"
+        );
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /**
+     * Public partner profile (verified only, no sensitive fields).
+     */
+    public function getPublicPartnerProfile(int $id): ?array
+    {
+        $stmt = $this->db->prepare(
+            "SELECT id, supplier_code, business_name, full_name, district, address, logo, header_logo,
+                    subdomain, subdomain_status, opening_hours, verified_at, created_at, phone,
+                    (SELECT COUNT(*) FROM products p
+                     WHERE p.supplier_id = suppliers.id
+                       AND p.status = 'active'
+                       AND (p.approval_status = 'approved' OR p.approval_status IS NULL OR p.approval_status = '')
+                    ) AS active_products
+             FROM suppliers
+             WHERE id = :id AND status = 'verified'
+             LIMIT 1"
+        );
+        $stmt->execute([':id' => $id]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $row ?: null;
+    }
+
     public function generateSupplierCode(): string
     {
         $stmt = $this->db->query("SELECT MAX(id) as max_id FROM suppliers");
@@ -91,13 +151,17 @@ class SupplierDAL
             nic_passport, business_reg_no, tin_no, address, district, logo,
             bank_name, bank_branch, bank_account_holder, bank_account_number,
             bank_document_path, nic_doc_front, nic_doc_back, br_certificate_path, export_license_path,
-            status
+            subdomain, subdomain_status, theme_primary, theme_accent, theme_dark,
+            theme_soft, theme_text, theme_surface, theme_header, theme_button_text, theme_border,
+            opening_hours, status
         ) VALUES (
             :code, :type, :full_name, :business_name, :email, :phone, :password,
             :nic_passport, :business_reg_no, :tin_no, :address, :district, :logo,
             :bank_name, :bank_branch, :bank_account_holder, :bank_account_number,
             :bank_document_path, :nic_doc_front, :nic_doc_back, :br_certificate_path, :export_license_path,
-            'pending_review'
+            :subdomain, :subdomain_status, :theme_primary, :theme_accent, :theme_dark,
+            :theme_soft, :theme_text, :theme_surface, :theme_header, :theme_button_text, :theme_border,
+            :opening_hours, 'pending_review'
         )";
 
         $stmt = $this->db->prepare($sql);
@@ -124,9 +188,27 @@ class SupplierDAL
             ':nic_doc_back' => $data['nic_doc_back'] ?? null,
             ':br_certificate_path' => $data['br_certificate_path'] ?? null,
             ':export_license_path' => $data['export_license_path'] ?? null,
+            ':subdomain' => !empty($data['subdomain']) ? $data['subdomain'] : null,
+            ':subdomain_status' => !empty($data['subdomain']) ? 'requested' : null,
+            ':theme_primary' => $data['theme_primary'] ?? null,
+            ':theme_accent' => $data['theme_accent'] ?? null,
+            ':theme_dark' => $data['theme_dark'] ?? null,
+            ':theme_soft' => $data['theme_soft'] ?? null,
+            ':theme_text' => $data['theme_text'] ?? null,
+            ':theme_surface' => $data['theme_surface'] ?? null,
+            ':theme_header' => $data['theme_header'] ?? null,
+            ':theme_button_text' => $data['theme_button_text'] ?? null,
+            ':theme_border' => $data['theme_border'] ?? null,
+            ':opening_hours' => $data['opening_hours'] ?? null,
         ]);
 
         return (int)$this->db->lastInsertId();
+    }
+
+    public function activateSubdomain(int $id): bool
+    {
+        $stmt = $this->db->prepare("UPDATE suppliers SET subdomain_status = 'active' WHERE id = :id AND subdomain IS NOT NULL AND subdomain <> ''");
+        return $stmt->execute([':id' => $id]);
     }
 
     public function updateStatus(int $id, string $status, ?string $notes = null, ?float $commissionRate = null): bool
@@ -160,7 +242,11 @@ class SupplierDAL
         $fields = [];
         $params = [':id' => $id];
         $allowed = ['full_name', 'business_name', 'phone', 'address', 'district', 'logo',
-                    'bank_name', 'bank_branch', 'bank_account_holder', 'bank_account_number'];
+                    'header_logo', 'footer_logo',
+                    'bank_name', 'bank_branch', 'bank_account_holder', 'bank_account_number',
+                    'subdomain', 'theme_primary', 'theme_accent', 'theme_dark',
+                    'theme_soft', 'theme_text', 'theme_surface', 'theme_header',
+                    'theme_button_text', 'theme_border', 'opening_hours'];
         foreach ($allowed as $f) {
             if (array_key_exists($f, $data)) {
                 $fields[] = "`$f` = :$f";

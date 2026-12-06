@@ -1,13 +1,17 @@
 <?php
 require_once __DIR__ . '/../config/app.php';
-$pageTitle = "About Us - " . store_display_name();
-require_once __DIR__ . '/partials/header.php';
 
 $aboutBannerPath = '';
 $aboutStoryImagePath = '';
 $aboutBannerRoot = dirname(__DIR__);
 
-foreach (['assets/images/about/ezymart-about-banner.webp', 'assets/images/about/ezymart-about-banner.jpg', 'assets/images/about/ezymart-about-banner.png'] as $candidate) {
+foreach ([
+    'assets/images/about/anycart-about-banner.webp',
+    'assets/images/about/anycart-about-banner.jpg',
+    'assets/images/about/ezymart-about-banner.webp',
+    'assets/images/about/ezymart-about-banner.jpg',
+    'assets/images/about/ezymart-about-banner.png',
+] as $candidate) {
     if (is_file($aboutBannerRoot . '/' . $candidate)) {
         $aboutBannerPath = $candidate;
         break;
@@ -21,16 +25,51 @@ foreach (['assets/images/about/ezymart-skincare-collection.webp', 'assets/images
     }
 }
 
-$storeName = store_display_name();
-$tagline = store_tagline();
-$ownerCompany = store_owner_company();
-$ownerName = store_owner_name();
-$ownerTitle = store_owner_title();
-$address = store_address();
-$email = store_email();
-$whatsapp = store_whatsapp();
-$phones = store_phones();
-$businessReg = store_business_reg();
+$partnerIdentity = (function_exists('partner_store_display_identity') ? partner_store_display_identity() : null);
+$isPartnerStore = is_array($partnerIdentity);
+
+if ($isPartnerStore) {
+    $storeName = $partnerIdentity['name'];
+    $tagline = $partnerIdentity['tagline'];
+    $ownerCompany = $partnerIdentity['owner_company'];
+    $ownerName = '';
+    $ownerTitle = '';
+    $address = $partnerIdentity['address'];
+    $email = $partnerIdentity['email'];
+    $whatsapp = $partnerIdentity['whatsapp'];
+    $phones = $partnerIdentity['phones'];
+    $businessReg = '';
+    $partnerHours = $partnerIdentity['opening_hours'];
+    $partnerContactName = $partnerIdentity['owner_name'];
+    $partnerDistrict = $partnerIdentity['district'];
+    $aboutHeroLead = $storeName . ' is a verified partner store on AnyCart. Shop their products online and get them delivered through the AnyCart network across Sri Lanka.';
+    $aboutStoryLead = $storeName . ' serves local shoppers with quality products and reliable fulfilment through AnyCart.';
+    $aboutStoryBody = ($partnerContactName !== '' ? ('Led by ' . $partnerContactName . ', ') : '')
+        . $storeName
+        . ($partnerDistrict !== '' ? (' in ' . $partnerDistrict) : '')
+        . ' offers a curated selection for everyday shopping. Orders placed on this storefront are handled with partner care and AnyCart delivery support.';
+} else {
+    $storeName = store_display_name();
+    $tagline = store_tagline();
+    $ownerCompany = store_owner_company();
+    $ownerName = store_owner_name();
+    $ownerTitle = store_owner_title();
+    $address = store_address();
+    $email = store_email();
+    $whatsapp = store_whatsapp();
+    $phones = store_phones();
+    $businessReg = store_business_reg();
+    $partnerHours = '';
+    $partnerContactName = '';
+    $partnerDistrict = '';
+    $aboutHeroLead = $storeName . ' is your reliable e-commerce destination, bringing a diverse range of top-quality products directly to you across Sri Lanka. We serve shoppers with guaranteed authenticity, exceptional customer support, and fast, dependable doorstep delivery.';
+    $aboutStoryLead = $storeName . ' was built to serve shoppers who want more than just products. We focus on a reliable buying experience, clear product presentation, and a store that keeps up with what customers actually need today.';
+    $aboutStoryBody = ($ownerCompany !== '' ? ('Operated by ' . $ownerCompany . ', ') : '')
+        . 'our store brings you an extensive selection of trusted essentials and premium goods directly to your doorstep. We are committed to uncompromised quality, competitive prices, and delightful shopping from start to finish.';
+}
+
+$pageTitle = 'About Us - ' . $storeName;
+require_once __DIR__ . '/partials/header.php';
 ?>
 
 <style>
@@ -1273,36 +1312,36 @@ $businessReg = store_business_reg();
         <div class="container">
             <div class="etr-about-hero-grid">
                 <div>
-                    <span class="etr-about-badge"><i class="fas fa-truck-fast"></i> <?php echo htmlspecialchars($tagline); ?></span>
-                    <h1>Quality Shopping Delivered <span>Right at Your Doorstep</span></h1>
-                    <p><?php echo htmlspecialchars($storeName); ?> is your reliable e-commerce destination, bringing a diverse range of top-quality products directly to you across Sri Lanka. We serve shoppers with guaranteed authenticity, exceptional customer support, and fast, dependable doorstep delivery.</p>
+                    <span class="etr-about-badge"><i class="fas fa-<?php echo $isPartnerStore ? 'store' : 'truck-fast'; ?>"></i> <?php echo htmlspecialchars($tagline); ?></span>
+                    <h1><?php echo $isPartnerStore ? 'About <span>' . htmlspecialchars($storeName) . '</span>' : 'Quality Shopping Delivered <span>Right at Your Doorstep</span>'; ?></h1>
+                    <p><?php echo htmlspecialchars($aboutHeroLead); ?></p>
                     <div class="etr-about-hero-actions">
                         <a href="<?php echo BASE_URL; ?>shop.php" class="etr-about-btn primary"><i class="fas fa-shopping-bag"></i> Explore Products</a>
                         <a href="<?php echo BASE_URL; ?>contact.php" class="etr-about-btn secondary"><i class="fas fa-envelope"></i> Contact Our Team</a>
                     </div>
                 </div>
                 <div class="etr-about-highlight">
-                    <h3>Why Shoppers Choose <?php echo htmlspecialchars($storeName); ?></h3>
+                    <h3><?php echo $isPartnerStore ? 'Why shop ' . htmlspecialchars($storeName) : 'Why Shoppers Choose ' . htmlspecialchars($storeName); ?></h3>
                     <div class="etr-about-highlight-list">
                         <div class="etr-about-highlight-item">
                             <i class="fas fa-check-circle"></i>
                             <div>
-                                <strong>100% Genuine Quality</strong>
-                                <span>Curated products meeting high quality and satisfaction standards.</span>
+                                <strong><?php echo $isPartnerStore ? 'Verified Partner Store' : '100% Genuine Quality'; ?></strong>
+                                <span><?php echo $isPartnerStore ? 'Approved on AnyCart with trusted local store products.' : 'Curated products meeting high quality and satisfaction standards.'; ?></span>
                             </div>
                         </div>
                         <div class="etr-about-highlight-item">
                             <i class="fas fa-shipping-fast"></i>
                             <div>
-                                <strong>Islandwide Doorstep Delivery</strong>
-                                <span>Prompt delivery straight to your location anywhere in Sri Lanka.</span>
+                                <strong><?php echo $isPartnerStore ? 'AnyCart Delivery' : 'Islandwide Doorstep Delivery'; ?></strong>
+                                <span><?php echo $isPartnerStore ? 'Orders delivered through the AnyCart fulfilment network.' : 'Prompt delivery straight to your location anywhere in Sri Lanka.'; ?></span>
                             </div>
                         </div>
                         <div class="etr-about-highlight-item">
                             <i class="fas fa-headset"></i>
                             <div>
-                                <strong>Dedicated Customer Support</strong>
-                                <span>Friendly hotline and WhatsApp assistance for all your shopping needs.</span>
+                                <strong><?php echo $isPartnerStore ? 'Direct Store Contact' : 'Dedicated Customer Support'; ?></strong>
+                                <span><?php echo $isPartnerStore ? 'Reach this partner easily by phone, email, or message.' : 'Friendly hotline and WhatsApp assistance for all your shopping needs.'; ?></span>
                             </div>
                         </div>
                     </div>
@@ -1368,8 +1407,8 @@ $businessReg = store_business_reg();
                     <div class="etr-about-story-body">
                         <span class="etr-about-eyebrow"><i class="fas fa-bullseye"></i> Our Purpose &amp; Promise</span>
                         <h2><?php echo htmlspecialchars($storeName); ?> is designed around convenience, speed, and trust</h2>
-                        <p><?php echo htmlspecialchars($storeName); ?> was built to serve shoppers who want more than just products. We focus on a reliable buying experience, clear product presentation, and a store that keeps up with what customers actually need today.</p>
-                        <p><?php if ($ownerCompany !== ''): ?>Operated by <?php echo htmlspecialchars($ownerCompany); ?>, <?php endif; ?>our store brings you an extensive selection of trusted essentials and premium goods directly to your doorstep. We are committed to uncompromised quality, competitive prices, and delightful shopping from start to finish.</p>
+                        <p><?php echo htmlspecialchars($aboutStoryLead); ?></p>
+                        <p><?php echo htmlspecialchars($aboutStoryBody); ?></p>
                         <div class="etr-about-story-points">
                             <div class="etr-about-story-point">
                                 <div class="etr-about-point-icon"><i class="fas fa-check-circle"></i></div>
@@ -1419,39 +1458,104 @@ $businessReg = store_business_reg();
                 </div>
             </section>
 
+            <?php if ($isPartnerStore): ?>
+            <section class="etr-about-section">
+                <div class="etr-about-center-head">
+                    <span class="etr-about-eyebrow"><i class="fas fa-star"></i> Store Promise</span>
+                    <h2>What you can expect from <?php echo htmlspecialchars($storeName); ?></h2>
+                    <p>This verified AnyCart partner focuses on quality products, clear communication, and dependable order handling.</p>
+                </div>
+                <div class="etr-about-values">
+                    <div class="etr-about-value-card">
+                        <div class="etr-about-value-icon"><i class="fas fa-store"></i></div>
+                        <div class="etr-about-value-body">
+                            <h3>Local Partner Store</h3>
+                            <p><?php echo htmlspecialchars($storeName); ?><?php echo $partnerDistrict !== '' ? ' based in ' . htmlspecialchars($partnerDistrict) : ''; ?> serves shoppers through a dedicated AnyCart storefront.</p>
+                        </div>
+                    </div>
+                    <div class="etr-about-value-card">
+                        <div class="etr-about-value-icon"><i class="fas fa-box-open"></i></div>
+                        <div class="etr-about-value-body">
+                            <h3>Fresh Product Range</h3>
+                            <p>Browse this partner’s live catalogue for everyday essentials and specialty items prepared for online orders.</p>
+                        </div>
+                    </div>
+                    <div class="etr-about-value-card">
+                        <div class="etr-about-value-icon"><i class="fas fa-truck"></i></div>
+                        <div class="etr-about-value-body">
+                            <h3>Doorstep Delivery</h3>
+                            <p>Orders are fulfilled with AnyCart delivery support so you can shop this store from home.</p>
+                        </div>
+                    </div>
+                    <div class="etr-about-value-card">
+                        <div class="etr-about-value-icon"><i class="fas fa-clock"></i></div>
+                        <div class="etr-about-value-body">
+                            <h3>Opening Hours</h3>
+                            <p><?php echo htmlspecialchars($partnerHours !== '' ? $partnerHours : 'Contact the store for current opening hours.'); ?></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="etr-about-section">
+                <div class="etr-about-center-head">
+                    <span class="etr-about-eyebrow"><i class="fas fa-shopping-bag"></i> Shop This Store</span>
+                    <h2>Explore products from <?php echo htmlspecialchars($storeName); ?></h2>
+                    <p>Everything listed on this storefront comes from <?php echo htmlspecialchars($storeName); ?> and can be ordered online through AnyCart.</p>
+                </div>
+                <div class="etr-about-categories">
+                    <a href="<?php echo BASE_URL; ?>shop.php" class="etr-about-category">
+                        <div class="etr-about-category-icon"><i class="fas fa-store"></i></div>
+                        <div class="etr-about-category-body">
+                            <h3>Browse Store Products</h3>
+                            <p>See the full live catalogue available from this partner right now.</p>
+                        </div>
+                        <div class="etr-about-category-arrow"><i class="fas fa-arrow-right"></i></div>
+                    </a>
+                    <a href="<?php echo BASE_URL; ?>contact.php" class="etr-about-category">
+                        <div class="etr-about-category-icon"><i class="fas fa-headset"></i></div>
+                        <div class="etr-about-category-body">
+                            <h3>Ask the Store</h3>
+                            <p>Contact <?php echo htmlspecialchars($storeName); ?> for product availability, timing, or special requests.</p>
+                        </div>
+                        <div class="etr-about-category-arrow"><i class="fas fa-arrow-right"></i></div>
+                    </a>
+                </div>
+            </section>
+            <?php else: ?>
             <section class="etr-about-section">
                 <div class="etr-about-center-head">
                     <span class="etr-about-eyebrow"><i class="fas fa-star"></i> Our Values</span>
-                    <h2>The principles behind every export shipment</h2>
-                    <p>These values define how <?php echo htmlspecialchars($storeName); ?> sources, grades, packages, and supports international customers and trade partners.</p>
+                    <h2>The principles behind every order</h2>
+                    <p>These values define how <?php echo htmlspecialchars($storeName); ?> sources products, supports shoppers, and delivers across Sri Lanka.</p>
                 </div>
                 <div class="etr-about-values">
                     <div class="etr-about-value-card">
                         <div class="etr-about-value-icon"><i class="fas fa-shield-alt"></i></div>
                         <div class="etr-about-value-body">
-                            <h3>Purity &amp; Transparency</h3>
-                            <p>100% pure botanical species (Cinnamomum Verum) with verifiable lab testing and transparent origin trace back to Deniyaya, Sri Lanka.</p>
+                            <h3>Quality &amp; Trust</h3>
+                            <p>Verified partners and carefully listed products so shoppers get reliable everyday essentials.</p>
                         </div>
                     </div>
                     <div class="etr-about-value-card">
-                        <div class="etr-about-value-icon"><i class="fas fa-layer-group"></i></div>
+                        <div class="etr-about-value-icon"><i class="fas fa-store"></i></div>
                         <div class="etr-about-value-body">
-                            <h3>Artisanal Grading</h3>
-                            <p>Expert hand-rolled Alba, C5 Special quills, fine mesh organic powders, and distilled pure essential oils tailored for discerning buyers.</p>
+                            <h3>Many Stores, One Cart</h3>
+                            <p>Shop groceries, produce, meat, spices, and bakery items from multiple local partners in one order.</p>
                         </div>
                     </div>
                     <div class="etr-about-value-card">
                         <div class="etr-about-value-icon"><i class="fas fa-bolt"></i></div>
                         <div class="etr-about-value-body">
-                            <h3>Global Convenience</h3>
-                            <p>Smooth international checkout in multiple currencies, secure customs documentation, and fast air courier delivery right to your door.</p>
+                            <h3>Fast Doorstep Delivery</h3>
+                            <p>Islandwide fulfilment with clear order tracking from confirmation to delivery.</p>
                         </div>
                     </div>
                     <div class="etr-about-value-card">
                         <div class="etr-about-value-icon"><i class="fas fa-users"></i></div>
                         <div class="etr-about-value-body">
                             <h3>Dedicated Customer Care</h3>
-                            <p>Attentive support for retail connoisseurs and wholesale partners alike, from harvest inquiries to tracking and aftercare.</p>
+                            <p>Friendly support for orders, delivery questions, and partner store enquiries.</p>
                         </div>
                     </div>
                 </div>
@@ -1460,60 +1564,61 @@ $businessReg = store_business_reg();
             <section class="etr-about-section">
                 <div class="etr-about-center-head">
                     <span class="etr-about-eyebrow"><i class="fas fa-shopping-bag"></i> Quality Products at Your Doorstep</span>
-                    <h2>From Trusted Sourcing to Your Doorstep</h2>
-                    <p><?php echo htmlspecialchars($storeName); ?> delivers a diverse collection of quality essentials, authentic Ceylon spices, wellness items, and lifestyle goods directly to your doorstep across Sri Lanka.</p>
+                    <h2>From Trusted Stores to Your Doorstep</h2>
+                    <p><?php echo htmlspecialchars($storeName); ?> delivers groceries, vegetables, fruits, meat &amp; fish, spices, and bakery items from verified local partners across Sri Lanka.</p>
                 </div>
                 <div class="etr-about-categories">
-                    <a href="<?php echo BASE_URL; ?>shop.php?category=ceylon-cinnamon-quills" class="etr-about-category">
+                    <a href="<?php echo BASE_URL; ?>shop.php?category=groceries" class="etr-about-category">
+                        <div class="etr-about-category-icon"><i class="fas fa-basket-shopping"></i></div>
+                        <div class="etr-about-category-body">
+                            <h3>Groceries</h3>
+                            <p>Rice, oils, pantry staples, and everyday household essentials.</p>
+                        </div>
+                        <div class="etr-about-category-arrow"><i class="fas fa-arrow-right"></i></div>
+                    </a>
+                    <a href="<?php echo BASE_URL; ?>shop.php?category=vegetables" class="etr-about-category">
                         <div class="etr-about-category-icon"><i class="fas fa-leaf"></i></div>
                         <div class="etr-about-category-body">
-                            <h3>Ceylon Cinnamon Quills</h3>
-                            <p>Hand-rolled Alba, C5 Special, and M4 grades directly from our Deniyaya plantations.</p>
+                            <h3>Vegetables</h3>
+                            <p>Fresh leafy greens and root vegetables from local partner stores.</p>
                         </div>
                         <div class="etr-about-category-arrow"><i class="fas fa-arrow-right"></i></div>
                     </a>
-                    <a href="<?php echo BASE_URL; ?>shop.php?category=pure-cinnamon-powder" class="etr-about-category">
-                        <div class="etr-about-category-icon"><i class="fas fa-seedling"></i></div>
+                    <a href="<?php echo BASE_URL; ?>shop.php?category=fruits" class="etr-about-category">
+                        <div class="etr-about-category-icon"><i class="fas fa-apple-whole"></i></div>
                         <div class="etr-about-category-body">
-                            <h3>Pure Cinnamon Powder</h3>
-                            <p>100% organic Cinnamomum Verum ground powder with ultra-low, health-safe coumarin.</p>
+                            <h3>Fruits</h3>
+                            <p>Seasonal and everyday fresh fruit packed for home delivery.</p>
                         </div>
                         <div class="etr-about-category-arrow"><i class="fas fa-arrow-right"></i></div>
                     </a>
-                    <a href="<?php echo BASE_URL; ?>shop.php?category=cinnamon-essential-oils" class="etr-about-category">
-                        <div class="etr-about-category-icon"><i class="fas fa-flask"></i></div>
+                    <a href="<?php echo BASE_URL; ?>shop.php?category=meat-fish" class="etr-about-category">
+                        <div class="etr-about-category-icon"><i class="fas fa-fish"></i></div>
                         <div class="etr-about-category-body">
-                            <h3>Cinnamon Essential Oils</h3>
-                            <p>Pure steam-distilled bark and leaf oils with concentrated natural cinnamaldehyde.</p>
+                            <h3>Meat &amp; Fish</h3>
+                            <p>Fresh meat, chicken, and seafood from trusted partners.</p>
                         </div>
                         <div class="etr-about-category-arrow"><i class="fas fa-arrow-right"></i></div>
                     </a>
-                    <a href="<?php echo BASE_URL; ?>shop.php?category=cinnamon-tea-infusions" class="etr-about-category">
-                        <div class="etr-about-category-icon"><i class="fas fa-mug-hot"></i></div>
-                        <div class="etr-about-category-body">
-                            <h3>Ceylon Tea &amp; Infusions</h3>
-                            <p>Single-estate Ceylon black tea and herbal infusions blended with authentic cinnamon.</p>
-                        </div>
-                        <div class="etr-about-category-arrow"><i class="fas fa-arrow-right"></i></div>
-                    </a>
-                    <a href="<?php echo BASE_URL; ?>shop.php?category=ceylon-spices-blends" class="etr-about-category">
+                    <a href="<?php echo BASE_URL; ?>shop.php?category=spices" class="etr-about-category">
                         <div class="etr-about-category-icon"><i class="fas fa-pepper-hot"></i></div>
                         <div class="etr-about-category-body">
-                            <h3>Ceylon Spices &amp; Blends</h3>
-                            <p>Sun-dried green cardamom, cloves, black pepper, and artisanal Sri Lankan spice blends.</p>
+                            <h3>Spices</h3>
+                            <p>Ceylon spices, powders, and blends for everyday cooking.</p>
                         </div>
                         <div class="etr-about-category-arrow"><i class="fas fa-arrow-right"></i></div>
                     </a>
-                    <a href="<?php echo BASE_URL; ?>shop.php?category=gift-packs-hampers" class="etr-about-category">
-                        <div class="etr-about-category-icon"><i class="fas fa-gift"></i></div>
+                    <a href="<?php echo BASE_URL; ?>shop.php?category=bakery" class="etr-about-category">
+                        <div class="etr-about-category-icon"><i class="fas fa-bread-slice"></i></div>
                         <div class="etr-about-category-body">
-                            <h3>Export Hampers &amp; Bulk RFQ</h3>
-                            <p>Curated luxury gift hampers and commercial wholesale export packages for global buyers.</p>
+                            <h3>Bakery</h3>
+                            <p>Bread, buns, cakes, and bakery-fresh favourites.</p>
                         </div>
                         <div class="etr-about-category-arrow"><i class="fas fa-arrow-right"></i></div>
                     </a>
                 </div>
             </section>
+            <?php endif; ?>
 
             <?php if ($ownerName !== ''): ?>
             <section class="etr-about-section">
@@ -1563,7 +1668,7 @@ $businessReg = store_business_reg();
                         <div class="etr-about-contact-icon"><i class="fas fa-map-marker-alt"></i></div>
                         <div class="etr-about-contact-body">
                             <h3>Location</h3>
-                            <p><?php echo htmlspecialchars($address !== '' ? $address : 'No:35, Jana udana Gammanaya, Viharahena RD, Deniyaya, Sri Lanka'); ?></p>
+                            <p><?php echo htmlspecialchars($address !== '' ? $address : ($isPartnerStore ? 'Address will be updated soon.' : 'Add your address in Admin → Site Settings')); ?></p>
                         </div>
                     </div>
                     <div class="etr-about-contact">
@@ -1590,9 +1695,21 @@ $businessReg = store_business_reg();
                                 <?php if ($whatsapp !== ''): ?>
                                     <a href="https://wa.me/<?php echo preg_replace('/\D+/', '', $whatsapp); ?>" target="_blank" rel="noopener" class="etr-about-wa-link"><i class="fab fa-whatsapp"></i> <?php echo htmlspecialchars($whatsapp); ?></a>
                                 <?php endif; ?>
+                                <?php if ($email === '' && $whatsapp === ''): ?>
+                                    <span>Contact details will be updated soon.</span>
+                                <?php endif; ?>
                             </div>
                         </div>
                     </div>
+                    <?php if ($isPartnerStore && $partnerHours !== ''): ?>
+                    <div class="etr-about-contact">
+                        <div class="etr-about-contact-icon"><i class="fas fa-clock"></i></div>
+                        <div class="etr-about-contact-body">
+                            <h3>Opening Hours</h3>
+                            <p><?php echo htmlspecialchars($partnerHours); ?></p>
+                        </div>
+                    </div>
+                    <?php endif; ?>
                 </div>
             </section>
 

@@ -390,8 +390,8 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
         <div style="display:flex; justify-content:space-between; align-items:flex-start;">
             <div>
                 <h1>ANYCART EXPORT MARKETPLACE</h1>
-                <p><strong>Official Supplier Statement & Performance Report</strong></p>
-                <p><strong>Supplier:</strong> <?php echo htmlspecialchars($supplierName); ?> (<?php echo htmlspecialchars($supplierCode); ?>)</p>
+                <p><strong>Official Partner Statement & Performance Report</strong></p>
+                <p><strong>Partner:</strong> <?php echo htmlspecialchars($supplierName); ?> (<?php echo htmlspecialchars($supplierCode); ?>)</p>
                 <p>Generated On: <?php echo date('Y-m-d H:i:s'); ?></p>
             </div>
             <div style="text-align:right;">
@@ -407,7 +407,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
     <!-- Header Section -->
     <div class="supplier-report-header">
         <div>
-            <h3 style="font-size:20px; font-weight:700; color:#1E1510; margin:0 0 4px;">Supplier Reports & Financial Statements</h3>
+            <h3 style="font-size:20px; font-weight:700; color:#1E1510; margin:0 0 4px;">Partner Reports & Financial Statements</h3>
             <p style="font-size:13px; color:#64748b; margin:0;">
                 Detailed analytics for <strong><?php echo htmlspecialchars($supplierName); ?></strong> (<?php echo htmlspecialchars($supplierCode); ?>).
             </p>

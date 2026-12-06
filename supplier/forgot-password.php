@@ -18,7 +18,7 @@ unset($_SESSION['fp_error'], $_SESSION['fp_success'], $_SESSION['fp_email']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Supplier Password Assistance - AnyCart Export Marketplace</title>
+    <title>Partner Password Assistance - AnyCart</title>
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="64x64" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
     <link rel="shortcut icon" href="<?php echo BASE_URL; ?>assets/images/favicon.png" type="image/png">
@@ -202,8 +202,8 @@ unset($_SESSION['fp_error'], $_SESSION['fp_success'], $_SESSION['fp_email']);
                     <img src="<?php echo BASE_URL; ?>assets/images/logo.png" alt="AnyCart">
                 </a>
             </div>
-            <h2>Supplier Password Assistance</h2>
-            <p>Enter your registered email address or Supplier Code to receive a secure password reset link.</p>
+            <h2>Partner Password Assistance</h2>
+            <p>Enter your registered email address or Partner Code to receive a secure password reset link.</p>
         </div>
 
         <?php if ($fpError): ?>
@@ -227,7 +227,7 @@ unset($_SESSION['fp_error'], $_SESSION['fp_success'], $_SESSION['fp_email']);
         <div class="policy-notice">
             <i class="fas fa-shield-alt"></i>
             <div>
-                <strong>Export Verification Policy:</strong> Password reset is available for <strong>reviewed &amp; approved</strong> suppliers only. If your application is pending review, your account is gated until Admin approval.
+                <strong>Partner Verification Policy:</strong> Password reset is available for <strong>reviewed &amp; approved</strong> partners only. If your application is pending review, your account is gated until Admin approval.
             </div>
         </div>
 
@@ -235,7 +235,7 @@ unset($_SESSION['fp_error'], $_SESSION['fp_success'], $_SESSION['fp_email']);
             <input type="hidden" name="action" value="forgot_password">
 
             <div class="form-group">
-                <label class="form-label" for="supplierEmail">Email Address or Supplier Code</label>
+                <label class="form-label" for="supplierEmail">Email Address or Partner Code</label>
                 <input type="text" id="supplierEmail" name="email" class="form-input" placeholder="e.g. supplier@anycart.lk or SL-SUP-1001" value="<?php echo htmlspecialchars($fpEmail); ?>" required autofocus>
             </div>
 
@@ -246,7 +246,7 @@ unset($_SESSION['fp_error'], $_SESSION['fp_success'], $_SESSION['fp_email']);
 
         <div class="back-link">
             <a href="<?php echo BASE_URL; ?>supplier/login.php">
-                <i class="fas fa-arrow-left"></i> Back to Supplier Login
+                <i class="fas fa-arrow-left"></i> Back to Partner Login
             </a>
         </div>
     </div>

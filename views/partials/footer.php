@@ -7,16 +7,43 @@
                     <!-- Brand Column -->
                     <div class="footer-col footer-brand-col">
                         <div class="footer-brand-name">
-                            <?php echo render_asset_image('assets/images/logobottom.png', [
-                                'alt' => store_display_name(),
-                                'class' => 'footer-logo-img',
-                                'loading' => 'lazy',
-                                'width' => '180',
-                                'height' => '72',
-                                'style' => 'height:72px;max-height:76px;width:auto;object-fit:contain;'
-                            ]); ?>
+                            <?php
+                            $partnerStoreFooter = (function_exists('partner_store_current') ? partner_store_current() : null);
+                            $partnerFooterLogo = ($partnerStoreFooter && function_exists('partner_store_logo_path'))
+                                ? partner_store_logo_path($partnerStoreFooter, 'footer')
+                                : '';
+                            if ($partnerStoreFooter && $partnerFooterLogo !== ''):
+                            ?>
+                                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+                                    <img src="<?php echo htmlspecialchars(BASE_URL . ltrim($partnerFooterLogo, '/')); ?>" alt="<?php echo htmlspecialchars($partnerStoreFooter['business_name'] ?: 'Partner'); ?>" class="footer-logo-img" loading="lazy" width="160" height="72" style="height:56px;max-height:64px;width:auto;object-fit:contain;">
+                                    <span style="font-size:11px;color:#94a3b8;font-weight:600;">Powered by</span>
+                                    <?php echo render_asset_image('assets/images/logobottom.png', [
+                                        'alt' => 'AnyCart',
+                                        'class' => 'footer-logo-img',
+                                        'loading' => 'lazy',
+                                        'width' => '110',
+                                        'height' => '44',
+                                        'style' => 'height:36px;max-height:40px;width:auto;object-fit:contain;'
+                                    ]); ?>
+                                </div>
+                            <?php else: ?>
+                                <?php echo render_asset_image('assets/images/logobottom.png', [
+                                    'alt' => store_display_name(),
+                                    'class' => 'footer-logo-img',
+                                    'loading' => 'lazy',
+                                    'width' => '180',
+                                    'height' => '72',
+                                    'style' => 'height:72px;max-height:76px;width:auto;object-fit:contain;'
+                                ]); ?>
+                            <?php endif; ?>
                         </div>
-                        <p class="brand-desc" style="text-align: justify;"><?php echo STORE_DOMAIN; ?> is your trusted online shopping destination. Delivering quality products right at your doorstep across Sri Lanka with fast, secure and reliable service.</p>
+                        <p class="brand-desc" style="text-align: justify;"><?php
+                            if ($partnerStoreFooter) {
+                                echo htmlspecialchars(($partnerStoreFooter['business_name'] ?: 'This partner') . ' store on AnyCart — cart, checkout and delivery stay with ' . STORE_DOMAIN . '.');
+                            } else {
+                                echo STORE_DOMAIN . ' is your trusted online shopping destination. Delivering quality products right at your doorstep across Sri Lanka with fast, secure and reliable service.';
+                            }
+                        ?></p>
                         <div class="footer-contact">
                             <p class="footer-contact-line">
                                 <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
@@ -72,7 +99,9 @@
                             <ul>
                             <li><a href="<?php echo BASE_URL; ?>about.php">About Us</a></li>
                             <li><a href="<?php echo BASE_URL; ?>contact.php">Contact Us</a></li>
-                            <li><a href="<?php echo BASE_URL; ?>faq.php">FAQ</a></li>
+                            <?php if (!(function_exists('partner_store_current') && partner_store_current())): ?>
+                            <li><a href="<?php echo BASE_URL; ?>partners.php">Partners</a></li>
+                            <?php endif; ?>
                             <li><a href="<?php echo BASE_URL; ?>shipping-policy.php">Shipping Policy</a></li>
                             <li><a href="<?php echo BASE_URL; ?>refund-policy.php">Refund Policy</a></li>
                             <li><a href="<?php echo BASE_URL; ?>track-order.php">Track Order</a></li>
@@ -249,7 +278,7 @@
         align-items: center;
         gap: 8px;
     }
-    .footer-map-modal h3 i { color: #F1592A; }
+    .footer-map-modal h3 i { color: var(--cl-gold); }
     .footer-map-address {
         font-size: 13px;
         color: #666;
@@ -269,7 +298,7 @@
         align-items: center;
         gap: 8px;
         padding: 11px 18px;
-        background: linear-gradient(135deg, #D4471B, #F1592A);
+        background: linear-gradient(135deg, var(--cl-gold-hover), var(--cl-gold));
         color: #fff;
         border-radius: 10px;
         font-size: 13px;
@@ -761,8 +790,8 @@
     .subscribe-modal-icon { font-size:48px; margin-bottom:16px; }
     .subscribe-modal h3 { font-size:20px; font-weight:700; color:#0d1137; margin-bottom:8px; }
     .subscribe-modal p { font-size:13px; color:#666; line-height:1.6; margin-bottom:24px; }
-    .subscribe-modal-btn { padding:12px 30px; background:linear-gradient(135deg,#D4471B,#F1592A); color:#fff; border:none; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; font-weight:600; cursor:pointer; transition:all 0.2s; }
-    .subscribe-modal-btn:hover { transform:translateY(-1px); box-shadow:0 4px 14px rgba(241,89,42,0.3); }
+    .subscribe-modal-btn { padding:12px 30px; background:linear-gradient(135deg,var(--cl-gold-hover),var(--cl-gold)); color:#fff; border:none; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; font-weight:600; cursor:pointer; transition:all 0.2s; }
+    .subscribe-modal-btn:hover { transform:translateY(-1px); box-shadow:0 4px 14px color-mix(in srgb, var(--cl-gold) 30%, transparent); }
     </style>
 
     <?php 

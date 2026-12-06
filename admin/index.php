@@ -157,7 +157,6 @@ $totalSuppliers = 0;
 $pendingProductApprovals = 0;
 $pendingCourierReceipts = 0;
 $activeDisputes = 0;
-$activeRfqs = 0;
 try {
     $stmt = $conn->query("SELECT COUNT(*) as cnt FROM suppliers WHERE status = 'verified'");
     $totalSuppliers = (int)$stmt->fetch()['cnt'];
@@ -170,9 +169,6 @@ try {
 
     $stmt = $conn->query("SELECT COUNT(*) as cnt FROM complaints WHERE status NOT IN ('resolved', 'rejected', 'closed')");
     $activeDisputes = (int)$stmt->fetch()['cnt'];
-
-    $stmt = $conn->query("SELECT COUNT(*) as cnt FROM rfq_requests WHERE status IN ('pending', 'assigned', 'submitted', 'under_review')");
-    $activeRfqs = (int)$stmt->fetch()['cnt'];
 } catch (Exception $e) {}
 
 // Recent orders from filtered results (up to 10)
@@ -398,11 +394,6 @@ foreach ($filteredOrders as $o) {
                         <a href="complaints.php" style="text-decoration:none; color:#fff; display:flex; align-items:center; gap:8px;">
                             <span style="font-size:20px; font-weight:700; color:<?php echo $activeDisputes > 0 ? '#ef4444' : '#10b981'; ?>;"><?php echo $activeDisputes; ?></span>
                             <span style="font-size:12px; color:#D6C8B4;">Active Disputes</span>
-                        </a>
-                        <span class="export-strip-divider" style="color:rgba(255,255,255,0.2);">|</span>
-                        <a href="rfq.php" style="text-decoration:none; color:#fff; display:flex; align-items:center; gap:8px;">
-                            <span style="font-size:20px; font-weight:700; color:#3b82f6;"><?php echo $activeRfqs; ?></span>
-                            <span style="font-size:12px; color:#D6C8B4;">Wholesale RFQs</span>
                         </a>
                     </div>
                 </div>

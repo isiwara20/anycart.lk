@@ -424,14 +424,14 @@ INSERT INTO site_settings (setting_key, value) VALUES
 ('google_analytics_id', '')
 ON DUPLICATE KEY UPDATE value = VALUES(value);
 
--- Categories (Cinnamon & Spices)
+-- Categories (AnyCart daily needs)
 INSERT INTO categories (id, name, slug, status, sort_order) VALUES
-(1, 'Ceylon Cinnamon Quills', 'ceylon-cinnamon-quills', 'active', 1),
-(2, 'Pure Cinnamon Powder', 'pure-cinnamon-powder', 'active', 2),
-(3, 'Cinnamon Essential Oils', 'cinnamon-essential-oils', 'active', 3),
-(4, 'Cinnamon Tea & Infusions', 'cinnamon-tea-infusions', 'active', 4),
-(5, 'Ceylon Spices & Blends', 'ceylon-spices-blends', 'active', 5),
-(6, 'Gift Packs & Hampers', 'gift-packs-hampers', 'active', 6)
+(1, 'Groceries', 'groceries', 'active', 1),
+(2, 'Vegetables', 'vegetables', 'active', 2),
+(3, 'Fruits', 'fruits', 'active', 3),
+(4, 'Meat & Fish', 'meat-fish', 'active', 4),
+(5, 'Spices', 'spices', 'active', 5),
+(6, 'Bakery', 'bakery', 'active', 6)
 ON DUPLICATE KEY UPDATE name = VALUES(name);
 
 -- Subcategories

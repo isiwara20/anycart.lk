@@ -30,6 +30,28 @@ try {
     
     // Get related products
     $relatedProducts = $productDAL->getRelated($product['category_id'], $product['id'], 8);
+
+    // Same-partner products + storefront link (when this is a partner listing)
+    $partnerProducts = [];
+    $partnerStoreUrl = '';
+    $partnerStoreName = '';
+    $partnerStoreLive = false;
+    $supplierId = (int)($product['supplier_id'] ?? 0);
+    if ($supplierId > 0) {
+        $partnerProducts = $productDAL->getActiveBySupplierExcept($supplierId, (int)$product['id'], 8);
+        $partnerStoreName = trim((string)($product['supplier_name'] ?? ''));
+        if ($partnerStoreName === '') {
+            $partnerStoreName = trim((string)($product['supplier_full_name'] ?? ''));
+        }
+        if ($partnerStoreName === '') {
+            $partnerStoreName = trim((string)($product['author'] ?? 'Partner Store'));
+        }
+        $partnerSlug = trim((string)($product['supplier_subdomain'] ?? ''));
+        $partnerStoreLive = $partnerSlug !== '' && ($product['supplier_subdomain_status'] ?? '') === 'active';
+        if ($partnerStoreLive && function_exists('partner_store_entry_url')) {
+            $partnerStoreUrl = partner_store_entry_url($partnerSlug);
+        }
+    }
     
     // Get all active categories for sidebar
     $categories = $categoryDAL->getActive();
@@ -133,12 +155,12 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     color: #888;
 }
 .product-page-breadcrumb a {
-    color: #D4471B;
+    color: var(--cl-gold-hover);
     text-decoration: none;
     font-weight: 500;
     transition: color 0.2s;
 }
-.product-page-breadcrumb a:hover { color: #D4471B; }
+.product-page-breadcrumb a:hover { color: var(--cl-gold-hover); }
 .product-page-breadcrumb .separator { color: #ccc; font-size: 10px; }
 
 /* Product Section */
@@ -220,11 +242,11 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     transition: all 0.2s;
 }
 .thumb:hover {
-    border-color: #F1592A;
+    border-color: var(--cl-gold);
 }
 .thumb.active {
-    border-color: #D4471B;
-    box-shadow: 0 2px 8px rgba(241,89,42,0.15);
+    border-color: var(--cl-gold-hover);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--cl-gold) 15%, transparent);
 }
 .thumb img {
     width: 100%;
@@ -236,7 +258,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
 .product-info { padding: 5px 0; }
 .product-category-badge {
     display: inline-block;
-    background: linear-gradient(135deg, #F1592A, #D4471B);
+    background: linear-gradient(135deg, var(--cl-gold), var(--cl-gold-hover));
     color: #fff;
     padding: 5px 14px;
     border-radius: 6px;
@@ -249,7 +271,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
 .product-title {
     font-size: 1.65rem;
     font-weight: 700;
-    color: #D4471B;
+    color: var(--cl-gold-hover);
     margin-bottom: 8px;
     line-height: 1.35;
 }
@@ -258,7 +280,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     font-size: 14px;
     margin-bottom: 14px;
 }
-.product-author span { color: #D4471B; font-weight: 600; }
+.product-author span { color: var(--cl-gold-hover); font-weight: 600; }
 .product-rating {
     display: flex;
     align-items: center;
@@ -267,7 +289,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
 }
 .product-rating .stars { color: #c9a96e; font-size: 15px; }
 .product-rating .rating-text { color: #666; font-size: 13px; }
-.product-rating .rating-text strong { color: #D4471B; }
+.product-rating .rating-text strong { color: var(--cl-gold-hover); }
 
 /* Price */
 .product-price-section {
@@ -279,10 +301,10 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     border-top: 1px solid #f0f4ff;
     border-bottom: 1px solid #f0f4ff;
 }
-.product-price { font-size: 1.9rem; font-weight: 800; color: #D4471B; }
+.product-price { font-size: 1.9rem; font-weight: 800; color: var(--cl-gold-hover); }
 .product-original-price { font-size: 1.1rem; color: #bbb; text-decoration: line-through; }
 .product-discount-badge {
-    background: #D4471B;
+    background: var(--cl-gold-hover);
     color: #fff;
     padding: 4px 10px;
     border-radius: 6px;
@@ -305,7 +327,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
 .product-share-label {
     font-size: 13px;
     font-weight: 600;
-    color: #D4471B;
+    color: var(--cl-gold-hover);
     white-space: nowrap;
 }
 .product-share-buttons {
@@ -322,7 +344,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     display: block;
     font-size: 13px;
     font-weight: 700;
-    color: #D4471B;
+    color: var(--cl-gold-hover);
     margin-bottom: 8px;
 }
 .product-variation-options {
@@ -342,10 +364,10 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     transition: all 0.2s;
     font-family: 'Poppins', sans-serif;
 }
-.product-variation-btn:hover { border-color: #F1592A; color: #F1592A; }
+.product-variation-btn:hover { border-color: var(--cl-gold); color: var(--cl-gold); }
 .product-variation-btn.is-active {
-    background: linear-gradient(135deg, #D4471B, #F1592A);
-    border-color: #F1592A;
+    background: linear-gradient(135deg, var(--cl-gold-hover), var(--cl-gold));
+    border-color: var(--cl-gold);
     color: #fff;
 }
 .product-variation-btn.is-disabled {
@@ -377,7 +399,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
 }
 .product-variation-hint {
     font-size: 12px;
-    color: #F1592A;
+    color: var(--cl-gold);
     margin-top: 8px;
 }
 
@@ -406,7 +428,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
 .share-tg { background: #229ed9; }
 .share-pin { background: #e60023; }
 .share-copy {
-    background: #F1592A;
+    background: var(--cl-gold);
     width: auto;
     padding: 0 14px;
     border-radius: 20px;
@@ -429,7 +451,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
 /* Stock */
 .stock-status { display: flex; align-items: center; gap: 8px; margin-bottom: 22px; font-size: 13px; font-weight: 500; }
 .stock-status.in-stock { color: #16a34a; }
-.stock-status.low-stock { color: #D4471B; }
+.stock-status.low-stock { color: var(--cl-gold-hover); }
 .stock-status.out-of-stock { color: #dc3545; }
 
 /* Restock notify */
@@ -450,7 +472,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     font-weight: 700;
     color: #0d1137;
 }
-.restock-notify__title i { color: #F1592A; }
+.restock-notify__title i { color: var(--cl-gold); }
 .restock-notify__desc {
     margin: 0 0 16px;
     font-size: 13px;
@@ -468,7 +490,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     margin-bottom: 6px;
     font-size: 12px;
     font-weight: 600;
-    color: #D4471B;
+    color: var(--cl-gold-hover);
 }
 .restock-notify__field input {
     width: 100%;
@@ -482,7 +504,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
 }
 .restock-notify__field input:focus {
     outline: none;
-    border-color: #F1592A;
+    border-color: var(--cl-gold);
     box-shadow: 0 0 0 3px rgba(0, 82, 212, 0.08);
 }
 .restock-notify__submit {
@@ -494,7 +516,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     padding: 12px 18px;
     border: none;
     border-radius: 10px;
-    background: #F1592A;
+    background: var(--cl-gold);
     color: #fff;
     font-family: 'Poppins', sans-serif;
     font-size: 13px;
@@ -502,7 +524,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     cursor: pointer;
     transition: background 0.2s;
 }
-.restock-notify__submit:hover { background: #D4471B; }
+.restock-notify__submit:hover { background: var(--cl-gold-hover); }
 .restock-notify__submit:disabled { opacity: 0.7; cursor: not-allowed; }
 .restock-notify__message {
     margin-top: 12px;
@@ -526,7 +548,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     align-items: center;
     justify-content: center;
     background: rgba(0, 82, 212, 0.1);
-    color: #F1592A;
+    color: var(--cl-gold);
     font-size: 22px;
     animation: restockWaitingPulse 2.4s ease-in-out infinite;
 }
@@ -605,7 +627,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     border: 1px solid #d7e3f8;
     border-radius: 10px;
     background: #fff;
-    color: #F1592A;
+    color: var(--cl-gold);
     font-family: 'Poppins', sans-serif;
     font-size: 12px;
     font-weight: 600;
@@ -614,7 +636,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
 }
 .restock-notify__back-btn:hover {
     background: #f4f8ff;
-    border-color: #F1592A;
+    border-color: var(--cl-gold);
 }
 .restock-notify.is-waiting {
     border-color: rgba(0, 82, 212, 0.18);
@@ -640,15 +662,15 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     transition: all 0.2s;
 }
 .feature-item:hover {
-    border-color: #F1592A;
+    border-color: var(--cl-gold);
     background: #fff;
 }
-.feature-item i { font-size: 1.1rem; color: #F1592A; margin-bottom: 6px; display: block; }
+.feature-item i { font-size: 1.1rem; color: var(--cl-gold); margin-bottom: 6px; display: block; }
 .feature-item span { font-size: 10px; color: #555; font-weight: 600; display: block; letter-spacing: 0.2px; }
 
 /* Quantity */
 .quantity-section { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
-.quantity-label { font-weight: 600; color: #D4471B; font-size: 14px; }
+.quantity-label { font-weight: 600; color: var(--cl-gold-hover); font-size: 14px; }
 .quantity-selector {
     display: flex;
     align-items: center;
@@ -663,11 +685,11 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     display: flex; align-items: center; justify-content: center;
     transition: all 0.2s;
 }
-.qty-btn:hover { background: #F1592A; color: #fff; }
+.qty-btn:hover { background: var(--cl-gold); color: #fff; }
 .qty-input {
     width: 50px; height: 40px;
     border: none; border-left: 1px solid #e8ecf5; border-right: 1px solid #e8ecf5;
-    text-align: center; font-size: 14px; font-weight: 700; color: #D4471B;
+    text-align: center; font-size: 14px; font-weight: 700; color: var(--cl-gold-hover);
     background: #fff;
 }
 .qty-input:focus { outline: none; }
@@ -677,22 +699,22 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
 .product-sticky-actions { display: none; }
 .btn-add-cart {
     flex: 1; padding: 15px 24px;
-    background: linear-gradient(135deg, #D4471B, #F1592A); color: #fff; border: none; border-radius: 50px;
+    background: linear-gradient(135deg, var(--cl-gold-hover), var(--cl-gold)); color: #fff; border: none; border-radius: 50px;
     font-size: 14px; font-weight: 600; cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 10px;
     font-family: 'Poppins', sans-serif;
     transition: all 0.3s;
 }
-.btn-add-cart:hover { background: linear-gradient(135deg, #F1592A, #D4471B); box-shadow: 0 6px 20px rgba(241,89,42,0.25); transform: translateY(-1px); }
+.btn-add-cart:hover { background: linear-gradient(135deg, var(--cl-gold), var(--cl-gold-hover)); box-shadow: 0 6px 20px color-mix(in srgb, var(--cl-gold) 25%, transparent); transform: translateY(-1px); }
 .btn-buy-now {
     flex: 1; padding: 15px 24px;
-    background: #fff; color: #F1592A; border: 2px solid #F1592A; border-radius: 50px;
+    background: #fff; color: var(--cl-gold); border: 2px solid var(--cl-gold); border-radius: 50px;
     font-size: 14px; font-weight: 600; cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 10px;
     font-family: 'Poppins', sans-serif;
     transition: all 0.3s;
 }
-.btn-buy-now:hover { background: #F1592A; color: #fff; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(241,89,42,0.3); }
+.btn-buy-now:hover { background: var(--cl-gold); color: #fff; transform: translateY(-1px); box-shadow: 0 6px 20px color-mix(in srgb, var(--cl-gold) 30%, transparent); }
 
 /* Trust Badges */
 .trust-badges {
@@ -707,7 +729,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
 }
 .trust-badge:last-child { border-right: none; }
 .trust-badge:hover { background: #fff; }
-.trust-badge i { font-size: 1.2rem; color: #D4471B; margin-bottom: 6px; display: block; }
+.trust-badge i { font-size: 1.2rem; color: var(--cl-gold-hover); margin-bottom: 6px; display: block; }
 .trust-badge span { font-size: 10px; color: #555; font-weight: 600; display: block; }
 
 .product-wishlist-form { margin-bottom: 20px; }
@@ -755,8 +777,8 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 20px; margin-bottom: 20px;
 }
 .sidebar-widget h3 {
-    font-size: 14px; font-weight: 700; color: #D4471B;
-    margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid #D4471B;
+    font-size: 14px; font-weight: 700; color: var(--cl-gold-hover);
+    margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--cl-gold-hover);
 }
 .category-list { list-style: none; padding: 0; margin: 0; }
 .category-list li a {
@@ -764,8 +786,8 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     border-radius: 6px; font-size: 13px; font-weight: 500;
     transition: all 0.2s; border-left: 3px solid transparent; margin-bottom: 1px;
 }
-.category-list li a:hover { background: #fafafa; color: #D4471B; border-left-color: #D4471B; }
-.category-list li a.active { background: #f0f4ff; color: #D4471B; font-weight: 600; border-left-color: #D4471B; }
+.category-list li a:hover { background: #fafafa; color: var(--cl-gold-hover); border-left-color: var(--cl-gold-hover); }
+.category-list li a.active { background: #f0f4ff; color: var(--cl-gold-hover); font-weight: 600; border-left-color: var(--cl-gold-hover); }
 
 /* Tabs */
 .product-tabs { background: #fff; border: 1px solid #eee; border-radius: 12px; overflow: hidden; min-height: 450px; }
@@ -775,11 +797,11 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     font-size: 13px; font-weight: 500; color: #777; position: relative;
     font-family: 'Poppins', sans-serif; transition: color 0.2s;
 }
-.tab-btn:hover { color: #D4471B; }
-.tab-btn.active { color: #D4471B; font-weight: 600; background: #fff; }
+.tab-btn:hover { color: var(--cl-gold-hover); }
+.tab-btn.active { color: var(--cl-gold-hover); font-weight: 600; background: #fff; }
 .tab-btn.active::after {
     content: ''; position: absolute; bottom: -1px; left: 0; right: 0;
-    height: 2px; background: #D4471B;
+    height: 2px; background: var(--cl-gold-hover);
 }
 .tab-content { padding: 28px; display: none; height: 400px; overflow-y: auto; }
 .tab-content.active { display: block; }
@@ -788,22 +810,22 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
 /* Reviews - Professional UI */
 .review-summary { margin-bottom: 20px; padding: 18px; background: #f8f9fb; border-radius: 10px; border: 1px solid #eee; }
 .review-avg { display: flex; align-items: center; gap: 16px; }
-.avg-number { font-size: 2.6rem; font-weight: 800; color: #D4471B; line-height: 1; }
+.avg-number { font-size: 2.6rem; font-weight: 800; color: var(--cl-gold-hover); line-height: 1; }
 .review-count { font-size: 12px; color: #888; display: block; margin-top: 4px; }
 .reviews-list { margin-bottom: 20px; }
 .no-reviews { color: #999; font-size: 13px; text-align: center; padding: 40px 20px; }
 .review-item { padding: 14px 16px; border: 1px solid #f0f0f0; border-radius: 10px; margin-bottom: 8px; background: #fff; }
 .review-item:hover { border-color: #e0e0e0; }
 .review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
-.reviewer-avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #D4471B, #D4471B); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.reviewer-avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--cl-gold-hover), var(--cl-gold-hover)); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
 .reviewer-info { flex: 1; }
-.reviewer-info strong { font-size: 13px; color: #D4471B; display: block; margin-bottom: 1px; }
+.reviewer-info strong { font-size: 13px; color: var(--cl-gold-hover); display: block; margin-bottom: 1px; }
 .reviewer-info .review-stars { display: flex; gap: 1px; }
 .review-date { font-size: 10px; color: #bbb; white-space: nowrap; }
 .review-comment { font-size: 12px; color: #555; line-height: 1.6; padding-left: 44px; }
 /* Review Form */
 .add-review-form { background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 18px; margin-top: 12px; }
-.add-review-form h4 { font-size: 13px; font-weight: 600; color: #D4471B; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #f0f0f0; }
+.add-review-form h4 { font-size: 13px; font-weight: 600; color: var(--cl-gold-hover); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #f0f0f0; }
 .rating-input { margin-bottom: 12px; }
 .rating-input > label { display: block; font-size: 12px; font-weight: 600; color: #333; margin-bottom: 6px; }
 .star-rating-input { display: flex; flex-direction: row-reverse; gap: 2px; justify-content: flex-end; }
@@ -813,12 +835,12 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
 .review-textarea { margin-bottom: 12px; }
 .review-textarea label { display: block; font-size: 12px; font-weight: 600; color: #333; margin-bottom: 6px; }
 .review-textarea textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #e4e8f0; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 12px; resize: vertical; outline: none; min-height: 60px; background: #fafafa; transition: all 0.3s; }
-.review-textarea textarea:focus { border-color: #D4471B; background: #fff; }
-.btn-submit-review { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; background: #D4471B; color: #fff; border: none; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
-.btn-submit-review:hover { background: #F1592A; }
+.review-textarea textarea:focus { border-color: var(--cl-gold-hover); background: #fff; }
+.btn-submit-review { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; background: var(--cl-gold-hover); color: #fff; border: none; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+.btn-submit-review:hover { background: var(--cl-gold); }
 .login-to-review { background: #f8f9fb; padding: 18px; border-radius: 10px; text-align: center; margin-top: 12px; border: 1px solid #eee; }
 .login-to-review p { font-size: 12px; color: #666; margin: 0; }
-.login-to-review a { color: #D4471B; font-weight: 600; text-decoration: none; }
+.login-to-review a { color: var(--cl-gold-hover); font-weight: 600; text-decoration: none; }
 
 /* Author Section */
 .author-section {
@@ -828,16 +850,16 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
 .author-left { display: flex; align-items: center; gap: 24px; }
 .author-details { }
 .author-label { font-size: 11px; color: #999; display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
-.author-details h4 { font-size: 18px; font-weight: 700; color: #D4471B; margin-bottom: 3px; }
+.author-details h4 { font-size: 18px; font-weight: 700; color: var(--cl-gold-hover); margin-bottom: 3px; }
 .author-role { font-size: 13px; font-weight: 600; color: #444; margin-bottom: 8px; }
 .author-exp { font-size: 12px; color: #666; line-height: 1.7; margin-bottom: 14px; }
 .author-link {
     display: inline-flex; align-items: center; gap: 8px;
-    font-size: 12px; font-weight: 600; color: #D4471B; text-decoration: none;
-    padding: 9px 18px; border: 1.5px solid #D4471B; border-radius: 50px;
+    font-size: 12px; font-weight: 600; color: var(--cl-gold-hover); text-decoration: none;
+    padding: 9px 18px; border: 1.5px solid var(--cl-gold-hover); border-radius: 50px;
     transition: all 0.3s;
 }
-.author-link:hover { background: #D4471B; color: #fff; }
+.author-link:hover { background: var(--cl-gold-hover); color: #fff; }
 .author-stats { display: flex; gap: 30px; }
 .author-stats-col { display: flex; flex-direction: column; gap: 16px; }
 .author-stat-item { display: flex; align-items: center; gap: 14px; }
@@ -846,14 +868,14 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     display: flex; align-items: center; justify-content: center;
     color: #555; font-size: 16px; flex-shrink: 0; background: #fff;
 }
-.author-stat-item strong { display: block; font-size: 18px; font-weight: 700; color: #D4471B; }
+.author-stat-item strong { display: block; font-size: 18px; font-weight: 700; color: var(--cl-gold-hover); }
 .author-stat-item span { display: block; font-size: 11px; color: #888; }
 
 /* Related Products */
 .related-section { margin-bottom: 60px; }
 .related-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
-.related-header h2 { font-size: 1.3rem; font-weight: 700; color: #D4471B; }
-.related-view-all { font-size: 13px; font-weight: 600; color: #D4471B; text-decoration: none; display: flex; align-items: center; gap: 6px; transition: gap 0.2s; }
+.related-header h2 { font-size: 1.3rem; font-weight: 700; color: var(--cl-gold-hover); }
+.related-view-all { font-size: 13px; font-weight: 600; color: var(--cl-gold-hover); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: gap 0.2s; }
 .related-view-all:hover { gap: 10px; }
 .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .related-card { background: #fff; border: 1px solid #eee; border-radius: 12px; overflow: hidden; transition: all 0.25s; text-decoration: none; color: inherit; display: block; }
@@ -862,8 +884,8 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
 .related-card-img img { width: 100%; height: 100%; object-fit: cover; }
 .related-card-img .placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #ddd; font-size: 2rem; background: #f8f8f8; }
 .related-card-body { padding: 14px; }
-.related-card-body h4 { font-size: 12px; font-weight: 600; color: #D4471B; margin-bottom: 6px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.related-card-body .related-price { font-size: 14px; font-weight: 700; color: #D4471B; }
+.related-card-body h4 { font-size: 12px; font-weight: 600; color: var(--cl-gold-hover); margin-bottom: 6px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.related-card-body .related-price { font-size: 14px; font-weight: 700; color: var(--cl-gold-hover); }
 
 /* Responsive */
 @media (max-width: 992px) {
@@ -1033,7 +1055,14 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
                     <?php endif; ?>
                 </div>
 
-                <p class="product-author">By <span><?php echo htmlspecialchars($product['author']); ?></span></p>
+                <p class="product-author">
+                    By <span><?php echo htmlspecialchars($partnerStoreName !== '' ? $partnerStoreName : $product['author']); ?></span>
+                    <?php if ($partnerStoreLive && $partnerStoreUrl !== ''): ?>
+                        <a href="<?php echo htmlspecialchars($partnerStoreUrl); ?>" style="margin-left:10px; font-size:12.5px; font-weight:600; color:var(--cl-gold-hover); text-decoration:none;">
+                            <i class="fas fa-store"></i> Visit partner store
+                        </a>
+                    <?php endif; ?>
+                </p>
                 
                 <div class="product-rating">
                     <span class="stars">
@@ -1263,8 +1292,8 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
                 
                 <?php if (function_exists('is_feature_rfq_enabled') ? is_feature_rfq_enabled() : true): ?>
                 <div style="margin-top:14px; margin-bottom:14px;">
-                    <a href="<?php echo BASE_URL; ?>rfq.php?product_id=<?php echo $product['id']; ?>" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; background:#1E1510; color:#D6C8B4; padding:12px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:600; border:1px solid #3E291F; transition:all 0.2s; box-sizing:border-box;">
-                        <i class="fas fa-file-contract" style="color:var(--cl-gold);"></i> Request Commercial Wholesale Quote (RFQ)
+                    <a href="<?php echo BASE_URL; ?>buy-for-me.php?item=<?php echo urlencode($product['name'] ?? ''); ?>" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; background:var(--cl-dark); color:#D6C8B4; padding:12px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:600; border:1px solid #3E291F; transition:all 0.2s; box-sizing:border-box;">
+                        <i class="fas fa-basket-shopping" style="color:var(--cl-gold);"></i> Can't find it? Buy For Me
                     </a>
                 </div>
                 <?php endif; ?>
@@ -1451,15 +1480,29 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
             </div>
         </div>
 
-        <!-- Author Section (below tabs) -->
+        <!-- Author / Partner Section (below tabs) -->
         <div class="author-section">
             <div class="author-left">
                 <div class="author-details">
-                    <span class="author-label">About the Brand</span>
-                    <h4><?php echo SITE_NAME; ?></h4>
-                    <p class="author-role"><?php echo STORE_TAGLINE; ?></p>
-                    <p class="author-exp">Quality products at fair prices — delivered with care across Sri Lanka.<br>Operated by <?php echo htmlspecialchars(store_owner_company()); ?> from <?php echo htmlspecialchars(store_address()); ?>. Shop online at <?php echo STORE_DOMAIN; ?>.</p>
-                    <a href="<?php echo BASE_URL; ?>about.php" class="author-link">View More About Us <i class="fas fa-arrow-right"></i></a>
+                    <?php if ($supplierId > 0): ?>
+                        <span class="author-label">About the Partner</span>
+                        <h4><?php echo htmlspecialchars($partnerStoreName); ?></h4>
+                        <p class="author-role">Verified Sri Lankan Supplier<?php echo !empty($product['supplier_district']) ? ' · ' . htmlspecialchars($product['supplier_district']) : ''; ?></p>
+                        <p class="author-exp">Browse more products from this partner and shop their dedicated storefront on AnyCart.</p>
+                        <?php if ($partnerStoreLive && $partnerStoreUrl !== ''): ?>
+                            <a href="<?php echo htmlspecialchars($partnerStoreUrl); ?>" class="author-link">
+                                Visit <?php echo htmlspecialchars($partnerStoreName); ?> Store <i class="fas fa-arrow-right"></i>
+                            </a>
+                        <?php else: ?>
+                            <a href="<?php echo BASE_URL; ?>shop.php" class="author-link">Browse Marketplace <i class="fas fa-arrow-right"></i></a>
+                        <?php endif; ?>
+                    <?php else: ?>
+                        <span class="author-label">About the Brand</span>
+                        <h4><?php echo SITE_NAME; ?></h4>
+                        <p class="author-role"><?php echo STORE_TAGLINE; ?></p>
+                        <p class="author-exp">Quality products at fair prices — delivered with care across Sri Lanka.<br>Operated by <?php echo htmlspecialchars(store_owner_company()); ?> from <?php echo htmlspecialchars(store_address()); ?>. Shop online at <?php echo STORE_DOMAIN; ?>.</p>
+                        <a href="<?php echo BASE_URL; ?>about.php" class="author-link">View More About Us <i class="fas fa-arrow-right"></i></a>
+                    <?php endif; ?>
                 </div>
             </div>
             <div class="author-stats">
@@ -1504,6 +1547,49 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
                 </div>
             </div>
         </div>
+
+        <!-- More from this Partner -->
+        <?php if ($supplierId > 0 && (!empty($partnerProducts) || ($partnerStoreLive && $partnerStoreUrl !== ''))): ?>
+        <div class="related-section partner-more-section">
+            <div class="related-header">
+                <h2>More from <?php echo htmlspecialchars($partnerStoreName); ?></h2>
+                <?php if ($partnerStoreLive && $partnerStoreUrl !== ''): ?>
+                <a href="<?php echo htmlspecialchars($partnerStoreUrl); ?>" class="related-view-all">
+                    Visit Partner Store <i class="fas fa-external-link-alt"></i>
+                </a>
+                <?php endif; ?>
+            </div>
+            <?php if (!empty($partnerProducts)): ?>
+            <div class="related-grid">
+                <?php foreach (array_slice($partnerProducts, 0, 4) as $related): ?>
+                <a href="<?php echo BASE_URL; ?>product.php?slug=<?php echo htmlspecialchars($related['slug']); ?>" class="related-card">
+                    <div class="related-card-img">
+                        <?php if (!empty($related['image'])): ?>
+                        <img src="<?php echo htmlspecialchars(media_image_url($related['image'])); ?>" alt="<?php echo htmlspecialchars($related['name']); ?>">
+                        <?php else: ?>
+                        <div class="placeholder"><i class="fas fa-camera"></i></div>
+                        <?php endif; ?>
+                    </div>
+                    <div class="related-card-body">
+                        <h4><?php echo htmlspecialchars($related['name']); ?></h4>
+                        <span class="related-price"><?php echo format_price($related['price']); ?></span>
+                    </div>
+                </a>
+                <?php endforeach; ?>
+            </div>
+            <?php elseif ($partnerStoreLive && $partnerStoreUrl !== ''): ?>
+            <div style="background:#fff; border:1px solid #eee; border-radius:12px; padding:22px 20px; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between;">
+                <div>
+                    <strong style="display:block; font-size:15px; color:var(--cl-gold-hover); margin-bottom:4px;">Shop the full <?php echo htmlspecialchars($partnerStoreName); ?> collection</strong>
+                    <span style="font-size:13px; color:#64748b;">Open their partner storefront for every live product from this seller.</span>
+                </div>
+                <a href="<?php echo htmlspecialchars($partnerStoreUrl); ?>" class="btn-buy-now" style="text-decoration:none; white-space:nowrap;">
+                    <i class="fas fa-store"></i> Go to Partner Store
+                </a>
+            </div>
+            <?php endif; ?>
+        </div>
+        <?php endif; ?>
 
         <!-- Related Products -->
         <?php if (!empty($relatedProducts)): ?>

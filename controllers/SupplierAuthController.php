@@ -107,7 +107,13 @@ class SupplierAuthController
             'bank_branch' => trim($_POST['bank_branch'] ?? ''),
             'bank_account_name' => trim($_POST['bank_account_name'] ?? $_POST['bank_account_holder'] ?? ''),
             'bank_account_number' => trim($_POST['bank_account_number'] ?? ''),
+            'subdomain' => trim($_POST['subdomain'] ?? ''),
+            'create_subdomain' => !empty($_POST['create_subdomain']) ? '1' : '',
+            'opening_hours' => trim($_POST['opening_hours'] ?? ''),
         ];
+        foreach (partner_theme_from_post($_POST) as $themeKey => $themeVal) {
+            $_SESSION['form_data'][$themeKey] = $themeVal;
+        }
 
         // Validations
         if (empty($fullName) || empty($email) || empty($phone) || empty($password)) {
@@ -129,10 +135,24 @@ class SupplierAuthController
         }
 
         if ($this->supplierDAL->getByEmail($email)) {
-            $_SESSION['error'] = "A supplier account with this email address already exists. Please log in instead.";
+            $_SESSION['error'] = "A partner account with this email address already exists. Please log in instead.";
             header('Location: ' . BASE_URL . 'supplier/register.php');
             exit;
         }
+
+        $createSubdomain = !empty($_POST['create_subdomain']);
+        $subdomain = partner_normalize_subdomain($_POST['subdomain'] ?? '');
+        if ($createSubdomain) {
+            $subdomainError = partner_validate_subdomain($subdomain);
+            if ($subdomainError) {
+                $_SESSION['error'] = $subdomainError;
+                header('Location: ' . BASE_URL . 'supplier/register.php');
+                exit;
+            }
+        } else {
+            $subdomain = '';
+        }
+        $themeColors = partner_theme_from_post($_POST);
 
         // Upload documents
         $nicDoc = handleSupplierFileUpload('nic_document', 'nic') ?? handleSupplierFileUpload('nic_doc_front', 'nic_front');
@@ -162,7 +182,9 @@ class SupplierAuthController
             'nic_doc_back' => null,
             'br_certificate_path' => $brDoc,
             'export_license_path' => null,
-        ];
+            'subdomain' => $subdomain,
+            'opening_hours' => trim($_POST['opening_hours'] ?? ''),
+        ] + $themeColors;
 
         try {
             $supplierId = $this->supplierDAL->register($data);
@@ -177,7 +199,8 @@ class SupplierAuthController
                 'email' => $data['email'],
                 'type' => $data['type'] ?? 'business',
                 'created_at' => date('Y-m-d H:i:s'),
-                'status' => 'pending_review'
+                'status' => 'pending_review',
+                'subdomain' => $created['subdomain'] ?? $subdomain,
             ];
 
             // Queue automated welcome email to supplier + alert to admin
@@ -302,7 +325,23 @@ class SupplierAuthController
             'bank_branch' => trim($_POST['bank_branch'] ?? ''),
             'bank_account_holder' => trim($_POST['bank_account_holder'] ?? ''),
             'bank_account_number' => trim($_POST['bank_account_number'] ?? ''),
-        ];
+            'opening_hours' => trim($_POST['opening_hours'] ?? ''),
+        ] + partner_theme_from_post($_POST);
+
+        $current = $this->supplierDAL->getById($sid);
+        $wantsSubdomain = !empty($_POST['create_subdomain']);
+        $subdomain = partner_normalize_subdomain($_POST['subdomain'] ?? '');
+        if ($wantsSubdomain) {
+            $subdomainError = partner_validate_subdomain($subdomain, $sid);
+            if ($subdomainError) {
+                $_SESSION['supplier_flash'] = ['type' => 'error', 'message' => $subdomainError];
+                header('Location: ' . BASE_URL . 'supplier/profile.php');
+                exit;
+            }
+            $updateData['subdomain'] = $subdomain;
+        } elseif ($subdomain === '' && !empty($current['subdomain']) && !empty($_POST['remove_subdomain'])) {
+            $updateData['subdomain'] = null;
+        }
 
         if (!empty($_POST['remove_logo'])) {
             $updateData['logo'] = null;
@@ -310,6 +349,24 @@ class SupplierAuthController
             $logo = handleSupplierFileUpload('logo', 'logo');
             if ($logo) {
                 $updateData['logo'] = $logo;
+            }
+        }
+
+        if (!empty($_POST['remove_header_logo'])) {
+            $updateData['header_logo'] = null;
+        } else {
+            $headerLogo = handleSupplierFileUpload('header_logo', 'header');
+            if ($headerLogo) {
+                $updateData['header_logo'] = $headerLogo;
+            }
+        }
+
+        if (!empty($_POST['remove_footer_logo'])) {
+            $updateData['footer_logo'] = null;
+        } else {
+            $footerLogo = handleSupplierFileUpload('footer_logo', 'footer');
+            if ($footerLogo) {
+                $updateData['footer_logo'] = $footerLogo;
             }
         }
 

@@ -25,51 +25,110 @@ if (function_exists('admin_flash_consume')) {
     }
 }
 
-// Handle status & commission updates
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'create_subdomain') {
+    $supplierIdRaw = trim((string)($_POST['supplier_id'] ?? ''));
+    $supplierId = ($supplierIdRaw === '' || !ctype_digit($supplierIdRaw)) ? -1 : (int)$supplierIdRaw;
+    $supplier = $supplierId >= 0 ? $supplierDAL->getById($supplierId) : null;
+    $slug = partner_normalize_subdomain((string)($supplier['subdomain'] ?? ''));
+    if (!$supplier || $slug === '') {
+        $message = 'This partner has not requested a store address.';
+        $messageType = 'error';
+    } else {
+        $supplierDAL->activateSubdomain($supplierId);
+        $published = partner_publish_subdomain($slug);
+        $message = 'Partner store activated at ' . $published['public_url'];
+        if (!empty($published['hosts'])) {
+            $message .= ' (also mapped in local hosts for XAMPP).';
+        } elseif (!empty($published['needs_wildcard_dns'])) {
+            $message .= ' On cPanel, use a one-time wildcard DNS/subdomain *.anycart.lk pointing to this site — PHP does not create cPanel subdomains automatically.';
+        }
+        $messageType = 'success';
+    }
+    if (function_exists('admin_redirect_after_post')) {
+        admin_redirect_after_post('admin/suppliers.php', $messageType ?: 'error', $message ?: 'Unable to create subdomain.');
+    }
+}
+
+// Handle status & commission updates (supports normal form POST and AJAX)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'update_status') {
     $supplierId = (int)($_POST['supplier_id'] ?? 0);
+    $allowedStatuses = ['pending_review', 'under_review', 'verified', 'suspended', 'rejected'];
     $status = trim($_POST['status'] ?? 'pending_review');
+    if (!in_array($status, $allowedStatuses, true)) {
+        $status = 'pending_review';
+    }
     $commissionRate = (float)($_POST['commission_rate'] ?? 1.00);
+    if ($commissionRate < 0) {
+        $commissionRate = 0.0;
+    }
+    if ($commissionRate > 100) {
+        $commissionRate = 100.0;
+    }
     $notes = trim($_POST['admin_notes'] ?? '');
+    $wantsJson = (
+        !empty($_POST['ajax'])
+        || strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false
+        || strcasecmp($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '', 'XMLHttpRequest') === 0
+    );
 
-    if ($supplierId > 0) {
+    $message = 'Unable to save verification decision.';
+    $messageType = 'error';
+
+    // Missing ID is empty POST value — do not reject legitimate numeric IDs.
+    if (!isset($_POST['supplier_id']) || trim((string)$_POST['supplier_id']) === '') {
+        $message = 'Missing partner ID. Please reopen the partner details and try again.';
+        $messageType = 'error';
+    } else {
         $oldSupplier = $supplierDAL->getById($supplierId);
-        $oldStatus = $oldSupplier['status'] ?? '';
-
-        $ok = $supplierDAL->updateStatus($supplierId, $status, $notes, $commissionRate);
-        if ($ok) {
-            $message = "Supplier status updated to " . strtoupper(str_replace('_', ' ', $status));
-            $messageType = 'success';
-
-            // Send notification email to supplier on status change (approval, under_review, suspended, rejected)
-            $updatedSupplier = $supplierDAL->getById($supplierId);
-            if ($updatedSupplier && $status !== $oldStatus) {
-                require_once __DIR__ . '/../helpers/supplier_notifications.php';
-                require_once __DIR__ . '/../services/AsyncMailQueue.php';
-                $supCopy = $updatedSupplier;
-                $statusCopy = $status;
-                $notesCopy = $notes;
-                AsyncMailQueue::add(function () use ($supCopy, $statusCopy, $notesCopy) {
-                    ezymart_supplier_notify_status_update($supCopy, $statusCopy, $notesCopy);
-                });
-                AsyncMailQueue::flush();
-                if ($status === 'verified') {
-                    $message .= ". Approval email sent to supplier.";
-                }
-            }
-        } else {
-            $message = "Failed to update supplier status.";
+        if (!$oldSupplier) {
+            $message = 'Partner not found.';
             $messageType = 'error';
+        } else {
+            $ok = $supplierDAL->updateStatus($supplierId, $status, $notes, $commissionRate);
+            if ($ok) {
+                $message = 'Partner status updated to ' . strtoupper(str_replace('_', ' ', $status));
+                $messageType = 'success';
+            } else {
+                $message = 'Failed to update partner status.';
+                $messageType = 'error';
+            }
         }
     }
 
+    if ($wantsJson) {
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_write_close();
+        }
+        while (ob_get_level() > 0) {
+            ob_end_clean();
+        }
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        echo json_encode([
+            'success' => $messageType === 'success',
+            'message' => $message,
+            'status' => $status,
+            'supplier_id' => $supplierId,
+        ]);
+        exit;
+    }
+
     if (function_exists('admin_redirect_after_post')) {
-        admin_redirect_after_post('admin/suppliers.php', $messageType, $message);
+        admin_redirect_after_post('admin/suppliers.php', $messageType ?: 'error', $message ?: 'Unable to save verification decision.');
     }
 }
 
 $statusFilter = $_GET['status'] ?? 'all';
 $suppliers = $supplierDAL->getAll($statusFilter);
+$supplierModalMap = [];
+foreach ($suppliers as $sRow) {
+    $payload = $sRow;
+    unset($payload['password']);
+    $payload['nic_doc_resolved'] = $payload['nic_doc_front'] ?? $payload['nic_document_path'] ?? '';
+    $payload['br_doc_resolved'] = $payload['br_certificate_path'] ?? $payload['br_certificate'] ?? '';
+    $payload['bank_doc_resolved'] = $payload['bank_document_path'] ?? $payload['bank_document'] ?? '';
+    $supplierModalMap[(string)((int)$payload['id'])] = $payload;
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -282,7 +341,7 @@ $suppliers = $supplierDAL->getAll($statusFilter);
 
                 <div class="page-header-flex" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
                     <div>
-                        <h2 style="font-size:22px; font-weight:700; color:#1E1510; margin:0;">Sri Lankan Export Suppliers</h2>
+                        <h2 style="font-size:22px; font-weight:700; color:#1E1510; margin:0;">Sri Lankan Suppliers</h2>
                         <p style="font-size:13px; color:#64748b; margin-top:2px;">Verify business credentials, bank accounts and monitor seller status</p>
                     </div>
                     <div class="supplier-filters-bar" style="display:flex; gap:8px;">
@@ -299,6 +358,7 @@ $suppliers = $supplierDAL->getAll($statusFilter);
                                 <tr style="background:#f8fafc; border-bottom:1px solid #e2e8f0; color:#475569;">
                                     <th style="padding:14px 18px;">Supplier Code</th>
                                     <th style="padding:14px 18px;">Store / Business Name</th>
+                                    <th style="padding:14px 18px;">Requested Subdomain</th>
                                     <th style="padding:14px 18px;">Contact & Region</th>
                                     <th style="padding:14px 18px;">Documents</th>
                                     <th style="padding:14px 18px;">Bank Account</th>
@@ -310,7 +370,7 @@ $suppliers = $supplierDAL->getAll($statusFilter);
                             <tbody>
                                 <?php if (empty($suppliers)): ?>
                                     <tr>
-                                        <td colspan="8" style="text-align:center; padding:40px; color:#94a3b8;">
+                                        <td colspan="9" style="text-align:center; padding:40px; color:#94a3b8;">
                                             <i class="fas fa-handshake" style="font-size:36px; margin-bottom:10px;"></i>
                                             <p>No suppliers matching this filter.</p>
                                         </td>
@@ -321,12 +381,9 @@ $suppliers = $supplierDAL->getAll($statusFilter);
                                         $nicDoc = $s['nic_doc_front'] ?? $s['nic_document_path'] ?? '';
                                         $brDoc = $s['br_certificate_path'] ?? $s['br_certificate'] ?? '';
                                         $bankDoc = $s['bank_document_path'] ?? $s['bank_document'] ?? '';
-                                        $s['nic_doc_resolved'] = $nicDoc;
-                                        $s['br_doc_resolved'] = $brDoc;
-                                        $s['bank_doc_resolved'] = $bankDoc;
-                                        $jsonSupplier = htmlspecialchars(json_encode($s, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP), ENT_QUOTES, 'UTF-8');
+                                        $supplierRowId = (int)$s['id'];
                                         ?>
-                                        <tr class="supplier-row" onclick="handleSupplierRowClick(event, <?php echo $jsonSupplier; ?>)" style="border-bottom:1px solid #f1f5f9;">
+                                        <tr class="supplier-row" data-supplier-id="<?php echo $supplierRowId; ?>" onclick="handleSupplierRowClick(event, <?php echo $supplierRowId; ?>)" style="border-bottom:1px solid #f1f5f9;">
                                             <td style="padding:14px 18px;">
                                                 <strong style="color:var(--admin-btn-color, #F1592A); font-family:monospace;"><?php echo htmlspecialchars($s['supplier_code']); ?></strong>
                                                 <div style="font-size:11px; color:#64748b;"><?php echo ucfirst($s['type'] ?? 'business'); ?></div>
@@ -334,6 +391,24 @@ $suppliers = $supplierDAL->getAll($statusFilter);
                                             <td style="padding:14px 18px;">
                                                 <div style="font-weight:600; color:#1E1510;"><?php echo htmlspecialchars($s['business_name'] ?: $s['full_name']); ?></div>
                                                 <div style="font-size:12px; color:#64748b;"><?php echo htmlspecialchars($s['full_name']); ?></div>
+                                            </td>
+                                            <td style="padding:14px 18px;" onclick="event.stopPropagation();">
+                                                <?php if (!empty($s['subdomain'])): ?>
+                                                    <div style="font-weight:700; color:#1E1510;"><?php echo htmlspecialchars($s['subdomain']); ?>.anycart.lk</div>
+                                                    <?php if (($s['subdomain_status'] ?? '') === 'active'): ?>
+                                                        <div style="font-size:12px; color:#166534; margin:4px 0 6px;">Live</div>
+                                                        <a href="<?php echo htmlspecialchars(partner_store_live_url($s['subdomain'])); ?>" target="_blank" style="font-size:12px; font-weight:700; color:#F1592A;">Open store</a>
+                                                    <?php else: ?>
+                                                        <div style="font-size:12px; color:#b45309; margin:4px 0 6px;">Requested</div>
+                                                        <form method="post" action="suppliers.php" style="margin:0;">
+                                                            <input type="hidden" name="action" value="create_subdomain">
+                                                            <input type="hidden" name="supplier_id" value="<?php echo (int)$s['id']; ?>">
+                                                            <button type="submit" style="background:#1E1510; color:#fff; border:none; border-radius:6px; padding:6px 10px; font-size:12px; font-weight:700; cursor:pointer;">Create subdomain</button>
+                                                        </form>
+                                                    <?php endif; ?>
+                                                <?php else: ?>
+                                                    <span style="color:#94a3b8;">Not requested</span>
+                                                <?php endif; ?>
                                             </td>
                                             <td style="padding:14px 18px;">
                                                 <div><?php echo htmlspecialchars($s['email']); ?></div>
@@ -383,7 +458,10 @@ $suppliers = $supplierDAL->getAll($statusFilter);
                                                 </span>
                                             </td>
                                             <td style="padding:14px 18px; text-align:right;">
-                                                <button type="button" onclick="event.stopPropagation(); openSupplierModal(<?php echo $jsonSupplier; ?>)" style="background:var(--admin-btn-color, #F1592A); color:#fff; border:none; padding:7px 14px; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                                                <button type="button"
+                                                    data-supplier-id="<?php echo $supplierRowId; ?>"
+                                                    onclick="event.stopPropagation(); openSupplierById(<?php echo $supplierRowId; ?>)"
+                                                    style="background:var(--admin-btn-color, #F1592A); color:#fff; border:none; padding:7px 14px; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
                                                     <i class="fas fa-eye"></i> View Details
                                                 </button>
                                             </td>
@@ -447,6 +525,10 @@ $suppliers = $supplierDAL->getAll($statusFilter);
                     <div class="sup-info-cell" style="grid-column: 1 / -1;">
                         <span>Business Address</span>
                         <strong id="modalAddress">-</strong>
+                    </div>
+                    <div class="sup-info-cell" style="grid-column: 1 / -1;">
+                        <span>Partner Store Address</span>
+                        <strong id="modalSubdomain">-</strong>
                     </div>
                 </div>
 
@@ -559,9 +641,9 @@ $suppliers = $supplierDAL->getAll($statusFilter);
                     <i class="fas fa-clipboard-check" style="color:var(--admin-btn-color, #F1592A);"></i> Admin Verification &amp; Settings Decision
                 </div>
 
-                <form method="POST" action="suppliers.php" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:20px;">
-                    <input type="hidden" name="action" value="update_status">
-                    <input type="hidden" name="supplier_id" id="modalSupplierId">
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:20px;" id="verificationDecisionForm">
+                    <input type="hidden" name="action" value="update_status" id="modalAction">
+                    <input type="hidden" name="supplier_id" id="modalSupplierId" value="">
 
                     <!-- Quick Status Action Buttons -->
                     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
@@ -593,7 +675,7 @@ $suppliers = $supplierDAL->getAll($statusFilter);
                         </div>
                         <div>
                             <label style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:6px;">Custom Commission Rate (%)</label>
-                            <input type="number" step="0.01" min="0" max="100" name="commission_rate" id="modalCommission" required style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box; font-size:13px; background:#fff;">
+                            <input type="number" step="0.01" min="0" max="100" name="commission_rate" id="modalCommission" value="1.00" style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box; font-size:13px; background:#fff;">
                             <span style="font-size:11px; color:#64748b;">Standard marketplace platform commission is initially 1.00%.</span>
                         </div>
                     </div>
@@ -605,11 +687,11 @@ $suppliers = $supplierDAL->getAll($statusFilter);
 
                     <div style="display:flex; justify-content:flex-end; gap:12px;">
                         <button type="button" onclick="closeSupplierModal()" style="padding:10px 18px; border:1px solid #cbd5e1; background:#fff; border-radius:8px; cursor:pointer; font-weight:500; font-size:13px; color:#475569;">Close</button>
-                        <button type="submit" style="background:var(--admin-btn-color, #F1592A); color:#fff; border:none; padding:10px 24px; border-radius:8px; font-weight:600; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                        <button type="button" id="saveVerificationBtn" onclick="saveVerificationDecision()" style="background:var(--admin-btn-color, #F1592A); color:#fff; border:none; padding:10px 24px; border-radius:8px; font-weight:600; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
                             <i class="fas fa-save"></i> Save Verification Decision
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
         </div>
     </div>
@@ -617,7 +699,15 @@ $suppliers = $supplierDAL->getAll($statusFilter);
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
     <script>
+    window.SUPPLIER_MAP = <?php echo json_encode($supplierModalMap, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?>;
+
     $(document).ready(function() {
+        // Keep the modal on <body> so overflow/transform parents cannot swallow clicks.
+        var modalEl = document.getElementById('supplierModal');
+        if (modalEl && modalEl.parentElement !== document.body) {
+            document.body.appendChild(modalEl);
+        }
+
         if ($('#suppliersTable tbody tr').length > 1 || ($('#suppliersTable tbody tr').length === 1 && !$('#suppliersTable tbody tr td').hasClass('text-center') && $('#suppliersTable tbody tr td').attr('colspan') === undefined)) {
             $('#suppliersTable').DataTable({
                 pageLength: 10,
@@ -640,11 +730,23 @@ $suppliers = $supplierDAL->getAll($statusFilter);
         }
     });
 
-    function handleSupplierRowClick(event, supplier) {
-        if (event.target.closest('a') || event.target.closest('button')) {
+    function openSupplierById(id) {
+        var parsed = parseInt(id, 10);
+        if (isNaN(parsed)) {
+            alert('Partner ID is missing.');
             return;
         }
+        var supplier = (window.SUPPLIER_MAP && window.SUPPLIER_MAP[String(parsed)])
+            ? window.SUPPLIER_MAP[String(parsed)]
+            : { id: parsed };
         openSupplierModal(supplier);
+    }
+
+    function handleSupplierRowClick(event, id) {
+        if (event.target.closest('a') || event.target.closest('button') || event.target.closest('form')) {
+            return;
+        }
+        openSupplierById(id);
     }
 
     function setModalStatus(newStatus) {
@@ -672,12 +774,14 @@ $suppliers = $supplierDAL->getAll($statusFilter);
     });
 
     function openSupplierModal(supplier) {
+        supplier = supplier || {};
         var base = '<?php echo BASE_URL; ?>';
-        document.getElementById('modalSupplierId').value = supplier.id;
+        var supplierId = parseInt(supplier.id, 10);
+        document.getElementById('modalSupplierId').value = isNaN(supplierId) ? '' : String(supplierId);
         document.getElementById('modalHeaderCode').innerText = supplier.supplier_code || 'SL-SUP';
         document.getElementById('modalHeaderType').innerText = supplier.type || 'business';
 
-        var sName = supplier.business_name || supplier.full_name || 'Supplier';
+        var sName = supplier.business_name || supplier.full_name || 'Partner';
         document.getElementById('modalSupplierTitle').innerText = sName;
 
         // Status badge in header
@@ -700,6 +804,7 @@ $suppliers = $supplierDAL->getAll($statusFilter);
         document.getElementById('modalWhatsapp').innerText = supplier.whatsapp_number || supplier.phone || '-';
         document.getElementById('modalDistrict').innerText = (supplier.district ? supplier.district + ', Sri Lanka' : 'Sri Lanka');
         document.getElementById('modalAddress').innerText = supplier.address || '-';
+        document.getElementById('modalSubdomain').innerText = supplier.subdomain ? (supplier.subdomain + '.anycart.lk') : 'Not requested';
 
         document.getElementById('modalNicPassport').innerText = supplier.nic_passport || supplier.nic_number || 'Not Provided';
         document.getElementById('modalBusinessRegNo').innerText = supplier.business_reg_no || supplier.br_number || (supplier.type === 'individual' ? 'N/A (Individual)' : 'Not Provided');
@@ -725,13 +830,125 @@ $suppliers = $supplierDAL->getAll($statusFilter);
         renderLogoCard(logoDoc, base);
 
         // Form fields
-        document.getElementById('modalStatus').value = supplier.status;
-        document.getElementById('modalCommission').value = (supplier.custom_commission_rate !== null && supplier.custom_commission_rate !== undefined) ? supplier.custom_commission_rate : (supplier.commission_rate || 1.00);
+        var statusEl = document.getElementById('modalStatus');
+        var statusVal = supplier.status || 'pending_review';
+        if (statusEl) {
+            statusEl.value = statusVal;
+            if (statusEl.value !== statusVal) {
+                statusEl.value = 'pending_review';
+            }
+        }
+        var commissionVal = supplier.custom_commission_rate;
+        if (commissionVal === null || commissionVal === undefined || commissionVal === '') {
+            commissionVal = supplier.commission_rate || 1.00;
+        }
+        document.getElementById('modalCommission').value = commissionVal;
         document.getElementById('modalNotes').value = supplier.admin_notes || '';
 
         document.getElementById('supplierModal').style.display = 'flex';
         document.body.style.overflow = 'hidden';
     }
+
+    function saveVerificationDecision() {
+        var idInput = document.getElementById('modalSupplierId');
+        var rawId = (idInput && idInput.value != null) ? String(idInput.value).trim() : '';
+        var id = parseInt(rawId, 10);
+        if (rawId === '' || isNaN(id)) {
+            alert('Partner ID is missing. Close and reopen the partner details, then try again.');
+            return;
+        }
+
+        var statusEl = document.getElementById('modalStatus');
+        var commissionEl = document.getElementById('modalCommission');
+        var notesEl = document.getElementById('modalNotes');
+        var commission = (commissionEl && commissionEl.value !== '' && !isNaN(parseFloat(commissionEl.value)))
+            ? commissionEl.value
+            : '1.00';
+
+        var btn = document.getElementById('saveVerificationBtn');
+        var oldHtml = btn ? btn.innerHTML : '';
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+        }
+
+        var body = new URLSearchParams();
+        body.set('action', 'update_status');
+        body.set('ajax', '1');
+        body.set('supplier_id', String(id));
+        body.set('status', statusEl ? statusEl.value : 'pending_review');
+        body.set('commission_rate', String(commission));
+        body.set('admin_notes', notesEl ? notesEl.value : '');
+
+        var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        var timeoutId = setTimeout(function () {
+            if (controller) controller.abort();
+        }, 15000);
+
+        fetch(window.location.href.split('#')[0], {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json'
+            },
+            body: body.toString(),
+            credentials: 'same-origin',
+            signal: controller ? controller.signal : undefined
+        })
+        .then(function (res) {
+            return res.text().then(function (text) {
+                var data = null;
+                try { data = JSON.parse(text); } catch (err) { data = null; }
+                return { ok: res.ok, data: data, text: text };
+            });
+        })
+        .then(function (result) {
+            clearTimeout(timeoutId);
+            var data = result.data;
+            if (data && data.success) {
+                if (typeof showAdminNotification === 'function') {
+                    showAdminNotification(data.message || 'Partner status updated.', 'success');
+                } else {
+                    alert(data.message || 'Partner status updated.');
+                }
+                closeSupplierModal();
+                window.location.reload();
+                return;
+            }
+            var err = (data && data.message) ? data.message : 'Failed to save verification decision.';
+            if (!data && result.text) {
+                err = 'Server returned an unexpected response. Please refresh and try again.';
+            }
+            if (typeof showAdminNotification === 'function') {
+                showAdminNotification(err, 'error');
+            } else {
+                alert(err);
+            }
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = oldHtml || '<i class="fas fa-save"></i> Save Verification Decision';
+            }
+        })
+        .catch(function (err) {
+            clearTimeout(timeoutId);
+            var msg = (err && err.name === 'AbortError')
+                ? 'Save timed out. Please try again.'
+                : 'Could not save verification decision. Please refresh and try again.';
+            alert(msg);
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = oldHtml || '<i class="fas fa-save"></i> Save Verification Decision';
+            }
+        });
+    }
+
+    window.saveVerificationDecision = saveVerificationDecision;
+    window.openSupplierById = openSupplierById;
+    window.openSupplierModal = openSupplierModal;
+    window.closeSupplierModal = closeSupplierModal;
+    window.setModalStatus = setModalStatus;
+    window.handleSupplierRowClick = handleSupplierRowClick;
 
     function renderDocCard(key, path, subText, base) {
         var card = document.getElementById('docCard' + key);

@@ -10,7 +10,7 @@ require_once __DIR__ . '/../config/app.php';
 
 // Feature gate check
 if (function_exists('is_feature_become_supplier_enabled') && !is_feature_become_supplier_enabled()) {
-    $pageTitle = 'Supplier Onboarding Paused - AnyCart';
+    $pageTitle = 'Partner Onboarding Paused - AnyCart';
     require_once __DIR__ . '/../views/partials/header.php';
     ?>
     <div style="background:#FBF7F0; min-height:60vh; display:flex; align-items:center; justify-content:center; padding:60px 20px;">
@@ -18,9 +18,9 @@ if (function_exists('is_feature_become_supplier_enabled') && !is_feature_become_
             <div style="width:68px; height:68px; border-radius:50%; background:#eff6ff; color:#2563eb; display:inline-flex; align-items:center; justify-content:center; font-size:28px; margin-bottom:20px; border:1.5px solid #bfdbfe;">
                 <i class="fas fa-handshake"></i>
             </div>
-            <h2 style="font-family:'Playfair Display', Georgia, serif; font-size:24px; font-weight:700; color:#1E1510; margin:0 0 12px 0;">Supplier Registration Paused</h2>
+            <h2 style="font-family:'Playfair Display', Georgia, serif; font-size:24px; font-weight:700; color:#1E1510; margin:0 0 12px 0;">Partner Registration Paused</h2>
             <p style="font-size:14px; color:#6B584C; line-height:1.6; margin:0 0 28px 0;">
-                New supplier applications are currently paused. If you are already an active supplier, you can still sign in to the Supplier Portal when active.
+                New partner applications are currently paused. If you are already an active partner, you can still sign in to the Partner Portal when active.
             </p>
             <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
                 <a href="<?php echo BASE_URL; ?>shop.php" style="display:inline-flex; align-items:center; gap:8px; padding:12px 24px; background:#F1592A; color:#fff; border-radius:10px; font-weight:600; font-size:13.5px; text-decoration:none; box-shadow:0 3px 10px rgba(241,89,42,0.25);">
@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $auth->register();
     exit;
 }
-$pageTitle = 'Supplier Onboarding Application - AnyCart';
+$pageTitle = 'Partner Onboarding Application - AnyCart';
 require_once __DIR__ . '/../views/partials/header.php';
 
 $appSubmitted = $_SESSION['application_submitted'] ?? null;
@@ -640,7 +640,10 @@ unset($_SESSION['application_submitted']);
                     <i class="fas fa-check"></i>
                 </div>
                 <h2>Application Submitted Successfully!</h2>
-                <p>Thank you for applying to join AnyCart's international export platform.</p>
+                <p>Thank you for applying to sell with AnyCart. We will review your business before the store goes live.</p>
+                <?php if (!empty($appSubmitted['subdomain'])): ?>
+                    <p style="margin-top:8px;">Reserved address: <strong><?php echo htmlspecialchars($appSubmitted['subdomain']); ?>.anycart.lk</strong></p>
+                <?php endif; ?>
             </div>
 
             <div class="cl-modal-body">
@@ -687,14 +690,14 @@ unset($_SESSION['application_submitted']);
                     <i class="fas fa-info-circle"></i>
                     <div>
                         <strong>What happens next?</strong><br>
-                        Our Export Compliance &amp; Verification Desk is currently reviewing your business registration, identity documents, and bank details.
+                        Our partner verification team is currently reviewing your business registration, identity documents, and bank details.
                         Standard verification takes <strong>1 to 2 business days</strong>. You can sign in at any time with your registered credentials to check your live application status.
                     </div>
                 </div>
 
                 <div class="cl-modal-actions">
                     <a href="<?php echo BASE_URL; ?>supplier/login.php<?php echo $subEmail ? '?email=' . urlencode($subEmail) : ''; ?>" class="cl-btn-primary">
-                        <i class="fas fa-sign-in-alt"></i> Go to Supplier Login
+                        <i class="fas fa-sign-in-alt"></i> Go to Partner Login
                     </a>
                     <a href="<?php echo BASE_URL; ?>" class="cl-btn-secondary">
                         <i class="fas fa-home"></i> Back to Marketplace
@@ -720,10 +723,10 @@ unset($_SESSION['application_submitted']);
         <!-- LEFT COLUMN: Image Panel (Visible on Bigger Screens Only) -->
         <aside class="supplier-left-panel">
             <div class="supplier-img-box">
-                <img src="<?php echo BASE_URL; ?>assets/images/cinnamon-export-b2b.png" alt="AnyCart Supplier Network" class="supplier-hero-img" loading="lazy">
+                <img src="<?php echo BASE_URL; ?>assets/images/cinnamon-export-b2b.png" alt="AnyCart Partner Network" class="supplier-hero-img" loading="lazy">
                 <div class="supplier-img-overlay">
-                    <div class="supplier-img-title">Take Sri Lankan Craft &amp; Harvest to the World</div>
-                    <div class="supplier-img-sub">Join verified AnyCart producers exporting premium Ceylon products to global markets.</div>
+                    <div class="supplier-img-title">Sell Local Products on AnyCart</div>
+                    <div class="supplier-img-sub">Open a partner store on your own anycart.lk address, in your colours, on the same AnyCart shop.</div>
                 </div>
             </div>
         </aside>
@@ -731,8 +734,8 @@ unset($_SESSION['application_submitted']);
         <!-- RIGHT COLUMN: Registration Form -->
         <div class="register-container">
             <div class="header-banner">
-                <h1>Sri Lankan Supplier Registration</h1>
-                <p>Join AnyCart's international multi-vendor export platform. Connect your Ceylon products with verified global buyers.</p>
+                <h1>Business Partner Registration</h1>
+                <p>Register your local business, reserve a store address such as yourshop.anycart.lk, and choose the colours customers see. The shop layout always stays AnyCart.</p>
             </div>
 
         <div class="form-content">
@@ -759,7 +762,7 @@ unset($_SESSION['application_submitted']);
                         <input type="text" name="store_name" class="form-input" placeholder="e.g. Ruhuna Ceylon Spices" value="<?php echo htmlspecialchars($oldData['store_name'] ?? ''); ?>" required>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Supplier Type <span class="req">*</span></label>
+                        <label class="form-label">Business Type <span class="req">*</span></label>
                         <select name="supplier_type" class="form-select" id="supplierType" required>
                             <option value="business" <?php echo ($oldData['supplier_type'] ?? '') === 'business' ? 'selected' : ''; ?>>Registered Business / Private Limited / Partnership</option>
                             <option value="individual" <?php echo ($oldData['supplier_type'] ?? '') === 'individual' ? 'selected' : ''; ?>>Individual Entrepreneur / Artisan / Estate Owner</option>
@@ -843,12 +846,56 @@ unset($_SESSION['application_submitted']);
                     </div>
                 </div>
 
-                <!-- SECTION 2: VERIFICATION & COMPLIANCE DOCUMENTS -->
                 <div class="section-title">
-                    <i class="fas fa-file-shield"></i> 2. Verification & Compliance Documents
+                    <i class="fas fa-globe"></i> 2. Your AnyCart Store Address &amp; Colours
                 </div>
                 <p style="font-size:12.5px; color:#64748b; margin-bottom:14px;">
-                    In accordance with Sri Lankan export regulations and AnyCart verification policy, suppliers must provide valid verification documents.
+                    Optional. Reserve <strong>yourname.anycart.lk</strong>. Customers see the normal AnyCart shop, with your colours and your products.
+                </p>
+                <div class="form-group">
+                    <label class="form-label" style="display:flex; align-items:center; gap:8px;">
+                        <input type="checkbox" name="create_subdomain" value="1" id="createSubdomain" <?php echo !empty($oldData['create_subdomain']) || !empty($oldData['subdomain']) ? 'checked' : ''; ?>>
+                        Create my store address on anycart.lk
+                    </label>
+                </div>
+                <div id="storefrontFields">
+                    <div class="form-group">
+                        <label class="form-label">Store address</label>
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <input type="text" name="subdomain" id="subdomainInput" class="form-input" style="max-width:240px;" placeholder="freshmart" value="<?php echo htmlspecialchars($oldData['subdomain'] ?? ''); ?>" pattern="[a-z0-9][a-z0-9-]{1,30}[a-z0-9]">
+                            <span style="font-weight:700; color:#1E1510;">.anycart.lk</span>
+                        </div>
+                    </div>
+                    <?php
+                    $regThemeFields = partner_theme_colour_fields();
+                    $regThemeStore = [];
+                    foreach ($regThemeFields as $rk => $rm) {
+                        $regThemeStore[$rk] = $oldData[$rk] ?? $rm['default'];
+                    }
+                    $regTheme = partner_theme_from_store($regThemeStore);
+                    ?>
+                    <p style="font-size:12.5px;color:#64748b;margin-bottom:12px;">Choose the full colour set for your partner storefront.</p>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:16px;">
+                        <?php foreach ($regThemeFields as $fieldName => $meta): ?>
+                        <div class="form-group" style="margin:0;">
+                            <label class="form-label"><?php echo htmlspecialchars($meta['label']); ?></label>
+                            <input type="color" name="<?php echo htmlspecialchars($fieldName); ?>" value="<?php echo htmlspecialchars($oldData[$fieldName] ?? $meta['default']); ?>" style="width:100%;height:40px;">
+                            <small style="display:block;margin-top:4px;color:#94a3b8;font-size:11px;"><?php echo htmlspecialchars($meta['help']); ?></small>
+                        </div>
+                        <?php endforeach; ?>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Opening hours</label>
+                        <input type="text" name="opening_hours" class="form-input" placeholder="Daily 8.00 AM – 8.00 PM" value="<?php echo htmlspecialchars($oldData['opening_hours'] ?? ''); ?>">
+                    </div>
+                </div>
+
+                <!-- SECTION 2: VERIFICATION & COMPLIANCE DOCUMENTS -->
+                <div class="section-title">
+                    <i class="fas fa-file-shield"></i> 3. Verification Documents
+                </div>
+                <p style="font-size:12.5px; color:#64748b; margin-bottom:14px;">
+                    In accordance with AnyCart verification policy, partners must provide valid verification documents.
                 </p>
 
                 <div class="grid-2">
@@ -875,7 +922,7 @@ unset($_SESSION['application_submitted']);
 
                 <!-- SECTION 3: PAYOUT BANK ACCOUNT DETAILS -->
                 <div class="section-title">
-                    <i class="fas fa-university"></i> 3. Sri Lankan Bank Account (For Payouts)
+                    <i class="fas fa-university"></i> 4. Bank Account for Settlements
                 </div>
                 <p style="font-size:12.5px; color:#64748b; margin-bottom:14px;">
                     Marketplace net payable settlements will be transferred to this verified Sri Lankan bank account.
@@ -912,12 +959,12 @@ unset($_SESSION['application_submitted']);
                 </div>
 
                 <button type="submit" class="btn-register" id="btnSubmitSupplier">
-                    <i class="fas fa-paper-plane" style="margin-right:8px;"></i> Submit Supplier Application
+                    <i class="fas fa-paper-plane" style="margin-right:8px;"></i> Submit Partner Application
                 </button>
             </form>
 
             <div style="margin-top:24px; text-align:center; font-size:13.5px;">
-                Already have an approved supplier account? 
+                Already have an approved partner account? 
                 <a href="<?php echo BASE_URL; ?>supplier/login.php" style="color:var(--cl-gold); font-weight:600; text-decoration:none;">Log In Here</a>
             </div>
         </div>
@@ -1072,6 +1119,19 @@ unset($_SESSION['application_submitted']);
                     return false;
                 }
             });
+        }
+
+        var subToggle = document.getElementById('createSubdomain');
+        var storefrontFields = document.getElementById('storefrontFields');
+        function syncStorefront() {
+            if (!storefrontFields || !subToggle) return;
+            storefrontFields.style.display = subToggle.checked ? 'block' : 'none';
+            var input = document.getElementById('subdomainInput');
+            if (input) input.required = subToggle.checked;
+        }
+        if (subToggle) {
+            subToggle.addEventListener('change', syncStorefront);
+            syncStorefront();
         }
     });
     </script>

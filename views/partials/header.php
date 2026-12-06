@@ -35,13 +35,15 @@ if ($currentNavScript === 'shop.php' || strpos($currentNavPath, '/shop.php') !==
     $activeNav = 'about';
 } elseif ($currentNavScript === 'contact.php' || strpos($currentNavPath, '/contact.php') !== false) {
     $activeNav = 'contact';
-} elseif ($currentNavScript === 'faq.php' || strpos($currentNavPath, '/faq.php') !== false) {
-    $activeNav = 'faq';
+} elseif ($currentNavScript === 'partners.php' || $currentNavScript === 'partner.php' || strpos($currentNavPath, '/partners.php') !== false || strpos($currentNavPath, '/partner.php') !== false) {
+    $activeNav = 'partners';
 } elseif ($currentNavScript === 'brands.php' || strpos($currentNavPath, '/brands.php') !== false) {
     $activeNav = 'brands';
-} elseif ($currentNavScript === 'rfq.php' || strpos($currentNavPath, '/rfq.php') !== false) {
-    $activeNav = 'rfq';
-} elseif ($currentNavScript === 'become-a-supplier.php' || strpos($currentNavPath, '/become-a-supplier.php') !== false || strpos($currentNavPath, '/supplier/register.php') !== false) {
+} elseif ($currentNavScript === 'buy-for-me.php' || $currentNavScript === 'rfq.php' || strpos($currentNavPath, '/buy-for-me.php') !== false) {
+    $activeNav = 'buy-for-me';
+} elseif ($currentNavScript === 'send-anything.php' || strpos($currentNavPath, '/send-anything.php') !== false) {
+    $activeNav = 'send-anything';
+} elseif ($currentNavScript === 'become-a-supplier.php' || $currentNavScript === 'become-a-partner.php' || strpos($currentNavPath, '/become-a-supplier.php') !== false || strpos($currentNavPath, '/supplier/register.php') !== false) {
     $activeNav = 'become-supplier';
 } elseif ($currentNavScript === 'track-order.php' || strpos($currentNavPath, '/track-order.php') !== false) {
     $activeNav = 'track-order';
@@ -52,7 +54,7 @@ if ($currentNavScript === 'shop.php' || strpos($currentNavPath, '/shop.php') !==
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?php echo current_lang() === 'si' ? 'si' : (current_lang() === 'ta' ? 'ta' : 'en'); ?>"<?php echo (function_exists('partner_store_current') && partner_store_current()) ? ' class="partner-store-active"' : ''; ?>>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -98,23 +100,65 @@ if ($currentNavScript === 'shop.php' || strpos($currentNavPath, '/shop.php') !==
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     
     <!-- Critical CSS inline for above-the-fold content -->
+    <?php
+    $partnerStoreForTheme = function_exists('partner_store_current') ? partner_store_current() : null;
+    $themePalette = function_exists('partner_theme_from_store')
+        ? partner_theme_from_store($partnerStoreForTheme)
+        : [
+            'primary' => '#F1592A',
+            'accent' => '#D4471B',
+            'dark' => '#1E1510',
+            'soft' => '#FFF6F2',
+            'text' => '#333333',
+            'surface' => '#FFFFFF',
+            'header' => '#FFFFFF',
+            'button_text' => '#FFFFFF',
+            'border' => '#E8ECF1',
+        ];
+    $themeMain = $themePalette['primary'];
+    $themeSecond = $themePalette['accent'];
+    $themeDark = $themePalette['dark'];
+    $themeSoft = $themePalette['soft'];
+    $themeSoftBorder = $themePalette['border'];
+    $themeShadow = function_exists('partner_hex_rgba')
+        ? partner_hex_rgba($themeMain, 0.08)
+        : 'rgba(241,89,42,0.08)';
+    ?>
     <style>
         :root {
-            --cl-gold: #F1592A;
-            --cl-gold-hover: #D4471B;
-            --cl-dark: #1E1510;
+            --cl-gold: <?php echo $themeMain; ?>;
+            --cl-gold-hover: <?php echo $themeSecond; ?>;
+            --cl-dark: <?php echo $themeDark; ?>;
+            --purple-primary: <?php echo $themeMain; ?>;
+            --purple-mid: <?php echo $themeSecond; ?>;
+            --purple-dark: <?php echo $themeSecond; ?>;
+            --purple-darker: <?php echo $themeDark; ?>;
+            --purple-accent: <?php echo $themeSecond; ?>;
+            --purple-light: <?php echo $themeSoft; ?>;
+            --purple-lavender: <?php echo $themeSoft; ?>;
+            --purple-soft: <?php echo $themePalette['surface']; ?>;
+            --orange: <?php echo $themeMain; ?>;
+            --partner-primary: <?php echo $themeMain; ?>;
+            --partner-accent: <?php echo $themeSecond; ?>;
+            --partner-dark: <?php echo $themeDark; ?>;
+            --partner-soft: <?php echo $themeSoft; ?>;
+            --partner-text: <?php echo $themePalette['text']; ?>;
+            --partner-surface: <?php echo $themePalette['surface']; ?>;
+            --partner-header: <?php echo $themePalette['header']; ?>;
+            --partner-button-text: <?php echo $themePalette['button_text']; ?>;
+            --partner-border: <?php echo $themePalette['border']; ?>;
         }
         html{scrollbar-gutter:stable}
-        body{margin:0;padding:0;font-family:'Poppins',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;background:#fff;line-height:1.6}
-        #page-wrapper{background:#fff}
-        #site-chrome{--lumak-topbar-real:38px;--lumak-topbar-h:var(--lumak-topbar-real);--lumak-navbar-h:86px;--lumak-catnav-h:42px;--lumak-header-total-h:calc(var(--lumak-topbar-h) + var(--lumak-navbar-h) + var(--lumak-catnav-h));position:-webkit-sticky;position:sticky;top:0;left:0;right:0;z-index:1000;width:100%;background:#fff;box-shadow:0 2px 12px rgba(241,89,42,0.08)}
+        body{margin:0;padding:0;font-family:'Poppins',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;background:<?php echo $themePalette['surface']; ?>;color:<?php echo $themePalette['text']; ?>;line-height:1.6}
+        #page-wrapper{background:<?php echo $themePalette['surface']; ?>}
+        #site-chrome{--lumak-topbar-real:38px;--lumak-topbar-h:var(--lumak-topbar-real);--lumak-navbar-h:86px;--lumak-catnav-h:42px;--lumak-header-total-h:calc(var(--lumak-topbar-h) + var(--lumak-navbar-h) + var(--lumak-catnav-h));position:-webkit-sticky;position:sticky;top:0;left:0;right:0;z-index:1000;width:100%;background:<?php echo $themePalette['header']; ?>;box-shadow:0 2px 12px <?php echo $themeShadow; ?>}
         #main-content{overflow-x:clip}
         .top-bar-slot{height:var(--lumak-topbar-real);overflow:visible;transition:height .26s cubic-bezier(.4,0,.2,1);will-change:height}
         .top-bar-slot{height:var(--lumak-topbar-real);position:relative;z-index:500;overflow:visible;transition:height .26s cubic-bezier(.4,0,.2,1);will-change:height}
         #site-chrome.is-scrolled .top-bar-slot{height:0;overflow:hidden}
         #site-chrome.is-scrolled{--lumak-topbar-h:0px}
-        .top-bar{background:#F1592A;color:#fff;font-size:11.5px;padding:8px 0;height:var(--lumak-topbar-real);box-sizing:border-box;display:flex;align-items:center;position:relative;z-index:30;overflow:visible!important}
-        .top-bar{background:#F1592A;color:#fff;font-size:11.5px;padding:8px 0;height:var(--lumak-topbar-real);box-sizing:border-box;display:flex;align-items:center;position:relative;z-index:500;overflow:visible!important}
+        .top-bar{background:var(--cl-gold,#F1592A);color:#fff;font-size:11.5px;padding:8px 0;height:var(--lumak-topbar-real);box-sizing:border-box;display:flex;align-items:center;position:relative;z-index:30;overflow:visible!important}
+        .top-bar{background:var(--cl-gold,#F1592A);color:#fff;font-size:11.5px;padding:8px 0;height:var(--lumak-topbar-real);box-sizing:border-box;display:flex;align-items:center;position:relative;z-index:500;overflow:visible!important}
         .top-bar-content{display:flex;justify-content:space-between;align-items:center;min-height:18px;width:100%;flex-wrap:nowrap!important;white-space:nowrap!important;position:relative;overflow:visible;gap:20px}
         .top-bar-left,.top-bar-right{display:flex;align-items:center;flex-wrap:nowrap!important;white-space:nowrap!important;gap:0;overflow:visible}
         .top-bar-left span,.top-bar-right a,.top-bar-right .top-link,.top-bar-right .language-indicator,.top-bar-right .currency-selector{display:flex;align-items:center;gap:5px;color:rgba(255,255,255,0.95);font-weight:500;text-decoration:none;white-space:nowrap!important;font-size:11.5px}
@@ -133,31 +177,31 @@ if ($currentNavScript === 'shop.php' || strpos($currentNavPath, '/shop.php') !==
         .currency-dropdown{display:none!important;position:absolute;top:calc(100% + 6px);right:0;z-index:99999!important;min-width:190px;padding:6px;background:#ffffff!important;border:1px solid rgba(0,0,0,0.15);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.22)}
         .currency-dropdown.show{display:block!important}
         .currency-dropdown a{display:block;padding:8px 12px;font-size:12px;color:#222222!important;text-decoration:none!important;white-space:nowrap;border-radius:6px;transition:background .15s,color .15s;font-weight:500}
-        .currency-dropdown a:hover,.currency-dropdown a.active{background:#F1592A!important;color:#ffffff!important}
+        .currency-dropdown a:hover,.currency-dropdown a.active{background:var(--cl-gold,#F1592A)!important;color:#ffffff!important}
         /* Category Navigation Bar Base & Responsive Customization */
         .category-nav{background:#fff;margin:0;border-top:1px solid #E8EEF5;border-bottom:1px solid #E8EEF5;height:var(--lumak-catnav-h);max-height:var(--lumak-catnav-h);position:relative;z-index:10;overflow:visible}
         .category-nav .category-nav-content{display:flex!important;align-items:stretch!important;height:var(--lumak-catnav-h)!important;flex-wrap:nowrap!important;white-space:nowrap!important;overflow:visible!important;gap:12px!important;width:100%!important;max-width:1240px!important;margin:0 auto!important;padding:0 15px!important;box-sizing:border-box}
         .category-nav .all-categories-wrapper{position:relative;height:100%;display:flex;align-items:stretch;flex-shrink:0!important}
-        .category-nav .all-categories-btn{background:#F1592A;color:#fff;border:none;display:flex;align-items:center;gap:8px;padding:0 16px!important;height:100%;min-height:var(--lumak-catnav-h);font-size:13px!important;font-weight:600;white-space:nowrap!important;cursor:pointer;font-family:inherit;flex-shrink:0;border-radius:4px 4px 0 0}
+        .category-nav .all-categories-btn{background:var(--cl-gold,#F1592A);color:#fff;border:none;display:flex;align-items:center;gap:8px;padding:0 16px!important;height:100%;min-height:var(--lumak-catnav-h);font-size:13px!important;font-weight:600;white-space:nowrap!important;cursor:pointer;font-family:inherit;flex-shrink:0;border-radius:4px 4px 0 0}
         .all-categories-dropdown{position:absolute;top:100%;left:0;max-height:0;overflow:hidden;opacity:0;z-index:100}
         .category-nav .category-links{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;white-space:nowrap!important;flex:1 1 auto!important;min-width:0!important;overflow-x:auto!important;scrollbar-width:none;-ms-overflow-style:none;height:100%!important;margin:0!important;padding:0 4px!important;gap:6px!important}
         .category-nav .category-links::-webkit-scrollbar{display:none}
         .category-nav .cat-link{display:inline-flex!important;align-items:center!important;gap:6px!important;padding:0 14px!important;height:var(--lumak-catnav-h)!important;font-size:13px!important;font-weight:500!important;color:#333!important;text-decoration:none!important;white-space:nowrap!important;flex-shrink:0!important;transition:background .15s,color .15s,border-color .15s;border-bottom:3px solid transparent;box-sizing:border-box;border-radius:4px 4px 0 0}
-        .category-nav .cat-link:hover{color:#F1592A!important;background:rgba(241,89,42,0.06)!important}
-        .category-nav .cat-link.active{color:#F1592A!important;font-weight:700!important;border-bottom:3px solid #F1592A!important;background:rgba(241,89,42,0.08)!important}
-        .category-nav .cat-link.active i{color:#F1592A!important}
+        .category-nav .cat-link:hover{color:var(--cl-gold,#F1592A)!important;background:color-mix(in srgb, var(--cl-gold,#F1592A) 6%, transparent)!important}
+        .category-nav .cat-link.active{color:var(--cl-gold,#F1592A)!important;font-weight:700!important;border-bottom:3px solid var(--cl-gold,#F1592A)!important;background:color-mix(in srgb, var(--cl-gold,#F1592A) 8%, transparent)!important}
+        .category-nav .cat-link.active i{color:var(--cl-gold,#F1592A)!important}
         .category-nav .cat-link i{font-size:11px;margin-right:2px}
-        .mobile-menu-item.active{background:rgba(241,89,42,0.12)!important;color:#F1592A!important;font-weight:700!important;border-left:3px solid #F1592A!important}
-        .mobile-menu-item.active i{color:#F1592A!important}
+        .mobile-menu-item.active{background:color-mix(in srgb, var(--cl-gold,#F1592A) 12%, transparent)!important;color:var(--cl-gold,#F1592A)!important;font-weight:700!important;border-left:3px solid var(--cl-gold,#F1592A)!important}
+        .mobile-menu-item.active i{color:var(--cl-gold,#F1592A)!important}
         .container{max-width:1200px;margin:0 auto;padding:0 20px}
         .header-hotline{display:flex;align-items:center;gap:10px;white-space:nowrap;flex-shrink:0}
-        .header-hotline-icon{width:38px;height:38px;min-width:38px;background:#FFF6F2;border:1px solid #FFE5D8;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#F1592A;font-size:15px;transition:all .2s}
-        .header-hotline:hover .header-hotline-icon{background:#F1592A;color:#fff;border-color:#F1592A}
+        .header-hotline-icon{width:38px;height:38px;min-width:38px;background:var(--purple-lavender,<?php echo $themeSoft; ?>);border:1px solid <?php echo $themeSoftBorder; ?>;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--cl-gold,#F1592A);font-size:15px;transition:all .2s}
+        .header-hotline:hover .header-hotline-icon{background:var(--cl-gold,#F1592A);color:#fff;border-color:var(--cl-gold,#F1592A)}
         .header-hotline-text{display:flex;flex-direction:column}
         .header-hotline .hotline-label{display:block;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:#8c827a;line-height:1.2}
         .header-hotline .hotline-numbers{display:flex;flex-direction:column;gap:1px}
-        .header-hotline .hotline-number{font-size:14px;font-weight:700;color:#1E1510;font-family:'Poppins',sans-serif;letter-spacing:0.2px;line-height:1.3;text-decoration:none;transition:color .15s;display:block}
-        .header-hotline .hotline-number:hover{color:#F1592A}
+        .header-hotline .hotline-number{font-size:14px;font-weight:700;color:var(--cl-dark,#1E1510);font-family:'Poppins',sans-serif;letter-spacing:0.2px;line-height:1.3;text-decoration:none;transition:color .15s;display:block}
+        .header-hotline .hotline-number:hover{color:var(--cl-gold,#F1592A)}
         @media (max-width:1100px){.header-hotline{display:none!important}}
         @media (max-width:1399px){
             .top-bar-hide-laptop{display:none!important}
@@ -243,7 +287,7 @@ if ($isCurrentHomePage):
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: radial-gradient(circle at center, #FFFFFF 0%, #FFF6F2 100%);
+            background: radial-gradient(circle at center, #FFFFFF 0%, var(--purple-lavender, <?php echo $themeSoft; ?>) 100%);
             z-index: 99999999;
             display: flex;
             align-items: center;
@@ -282,7 +326,7 @@ if ($isCurrentHomePage):
             height: auto;
             object-fit: contain;
             z-index: 2;
-            filter: drop-shadow(0 4px 14px rgba(241, 89, 42, 0.16));
+            filter: drop-shadow(0 4px 14px color-mix(in srgb, var(--cl-gold, #F1592A) 16%, transparent));
             animation: preloaderLogoPulse 2s ease-in-out infinite;
         }
         .preloader-spinner-ring {
@@ -290,7 +334,7 @@ if ($isCurrentHomePage):
             inset: 0;
             border-radius: 50%;
             border: 2.5px solid rgba(241, 89, 42, 0.12);
-            border-top-color: #F1592A;
+            border-top-color: var(--cl-gold, #F1592A);
             border-right-color: #D4A359;
             animation: preloaderSpin 1.1s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
         }
@@ -338,7 +382,7 @@ if ($isCurrentHomePage):
             left: 0;
             bottom: 0;
             width: 100%;
-            background: linear-gradient(90deg, #D4471B, #F1592A, #E8C170, #F1592A);
+            background: linear-gradient(90deg, var(--cl-gold-hover, #D4471B), var(--cl-gold, #F1592A), #E8C170, var(--cl-gold, #F1592A));
             background-size: 200% 100%;
             border-radius: 10px;
             animation: preloaderShimmer 1.5s linear infinite;
@@ -384,12 +428,27 @@ if ($isCurrentHomePage):
     <?php endforeach; ?>
     <!-- CSS - versioned for cache busting -->
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css?v=<?php echo filemtime(__DIR__ . '/../../assets/css/style.css'); ?>">
+    <?php
+    $partnerStoreActive = function_exists('partner_store_current') ? partner_store_current() : null;
+    if ($partnerStoreActive && function_exists('partner_store_theme_style')) {
+        echo partner_store_theme_style();
+    }
+    ?>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.12/dist/turbo.min.js" defer></script>
 </head>
-<body<?php echo !empty($bodyClass) ? ' class="' . htmlspecialchars($bodyClass) . '"' : ''; ?>>
+<body<?php
+    $bodyClasses = [];
+    if (!empty($bodyClass)) {
+        $bodyClasses[] = trim((string)$bodyClass);
+    }
+    if (!empty($partnerStoreActive)) {
+        $bodyClasses[] = 'partner-store-active';
+    }
+    echo $bodyClasses !== [] ? ' class="' . htmlspecialchars(implode(' ', $bodyClasses)) . '"' : '';
+?>>
     <?php if ($isCurrentHomePage): ?>
     <!-- Formal First-Visit Brand Preloader (Home Page Only) -->
     <div id="site-preloader" class="site-preloader" aria-hidden="true">
@@ -450,24 +509,22 @@ if ($isCurrentHomePage):
     <div class="top-bar">
         <div class="container top-bar-content">
             <div class="top-bar-left">
-                <span class="top-bar-hide-tablet"><i class="fas fa-truck-fast"></i> <span>At your doorstep &bull; Islandwide Delivery</span></span>
+                <span class="top-bar-hide-tablet"><i class="fas fa-truck-fast"></i> <span><?php echo htmlspecialchars(t('doorstep')); ?></span></span>
                 <span class="top-bar-divider top-bar-hide-tablet"></span>
-                <span><i class="fas fa-truck"></i> <span>Worldwide Delivery</span></span>
-                <span class="top-bar-divider top-bar-hide-laptop"></span>
-                <span class="top-bar-hide-laptop"><i class="fas fa-lock"></i> <span>Secure Checkout</span></span>
+                <span><i class="fas fa-lock"></i> <span><?php echo htmlspecialchars(t('secure')); ?></span></span>
             </div>
             <div class="top-bar-right">
-                <?php if (function_exists('is_feature_become_supplier_enabled') ? is_feature_become_supplier_enabled() : true): ?>
-                <a href="<?php echo BASE_URL; ?>become-a-supplier.php" class="top-link top-bar-hide-laptop"><i class="fas fa-handshake"></i> <span>Sell with Us</span></a>
+                <?php if (!(function_exists('partner_store_current') && partner_store_current()) && (function_exists('is_feature_become_supplier_enabled') ? is_feature_become_supplier_enabled() : true)): ?>
+                <a href="<?php echo BASE_URL; ?>become-a-supplier.php" class="top-link top-bar-hide-laptop"><i class="fas fa-handshake"></i> <span><?php echo htmlspecialchars(t('become_partner')); ?></span></a>
                 <span class="top-bar-divider top-bar-hide-laptop"></span>
                 <?php endif; ?>
-                <?php if (function_exists('is_feature_supplier_portal_enabled') ? is_feature_supplier_portal_enabled() : true): ?>
-                <a href="<?php echo BASE_URL; ?>supplier/login.php" class="top-link top-bar-hide-laptop"><i class="fas fa-store"></i> <span>Supplier Portal</span></a>
+                <?php if (!(function_exists('partner_store_current') && partner_store_current()) && (function_exists('is_feature_supplier_portal_enabled') ? is_feature_supplier_portal_enabled() : true)): ?>
+                <a href="<?php echo BASE_URL; ?>supplier/login.php" class="top-link top-bar-hide-laptop"><i class="fas fa-store"></i> <span><?php echo htmlspecialchars(t('partner_portal')); ?></span></a>
                 <span class="top-bar-divider top-bar-hide-laptop"></span>
                 <?php endif; ?>
-                <a href="<?php echo BASE_URL; ?>track-order.php" class="top-link top-bar-track-link"><i class="fas fa-truck"></i> <span>Track Order</span></a>
+                <a href="<?php echo BASE_URL; ?>track-order.php" class="top-link top-bar-track-link"><i class="fas fa-truck"></i> <span><?php echo htmlspecialchars(t('track_order')); ?></span></a>
                 <span class="top-bar-divider top-bar-hide-tablet"></span>
-                <a href="<?php echo BASE_URL; ?>contact.php" class="top-link top-bar-hide-tablet"><i class="fas fa-headset"></i> <span>Help</span></a>
+                <a href="<?php echo BASE_URL; ?>contact.php" class="top-link top-bar-hide-tablet"><i class="fas fa-headset"></i> <span><?php echo htmlspecialchars(t('help')); ?></span></a>
                 <span class="top-bar-divider top-bar-hide-mobile"></span>
                 <div class="top-bar-utils">
                 <div class="currency-selector" id="currencySelector" onclick="toggleCurrencyMenu(event)">
@@ -483,8 +540,15 @@ if ($isCurrentHomePage):
                     </div>
                 </div>
                 <span class="top-bar-divider"></span>
-                <div class="language-indicator" title="Language: English" style="display:flex;align-items:center;gap:5px;color:rgba(255,255,255,0.95);font-size:11.5px;font-weight:500;cursor:default;user-select:none;white-space:nowrap;">
-                    <i class="fas fa-globe" style="font-size:11px;"></i> <span>English</span>
+                <div class="language-selector" id="languageSelector" onclick="toggleLangMenu(event)" title="<?php echo htmlspecialchars(t('language')); ?>" style="display:flex;align-items:center;gap:5px;color:#fff;font-size:11.5px;font-weight:500;position:relative;cursor:pointer;">
+                    <i class="fas fa-globe" style="font-size:11px;"></i>
+                    <span id="currentLanguage"><?php echo htmlspecialchars(lang_label(current_lang())); ?></span>
+                    <i class="fas fa-chevron-down"></i>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <a href="#" onclick="switchLang('en', event)">English</a>
+                        <a href="#" onclick="switchLang('si', event)">සිංහල</a>
+                        <a href="#" onclick="switchLang('ta', event)">தமிழ்</a>
+                    </div>
                 </div>
                 </div>
             </div>
@@ -495,10 +559,32 @@ if ($isCurrentHomePage):
     <!-- Main Navigation -->
     <nav class="navbar">
         <div class="container nav-content">
-            <!-- Logo -->
-            <a href="<?php echo BASE_URL; ?>" class="logo">
+            <!-- Logo (partner storefront keeps AnyCart co-brand) -->
+            <?php
+            $partnerStoreHeader = (function_exists('partner_store_current') ? partner_store_current() : null);
+            $partnerHeaderLogo = ($partnerStoreHeader && function_exists('partner_store_logo_path'))
+                ? partner_store_logo_path($partnerStoreHeader, 'header')
+                : '';
+            $partnerHeaderHref = $partnerStoreHeader
+                ? partner_store_entry_url($partnerStoreHeader['subdomain'])
+                : BASE_URL;
+            ?>
+            <?php if ($partnerStoreHeader && $partnerHeaderLogo !== ''): ?>
+            <div class="logo partner-logo-cobrand" style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+                <a href="<?php echo htmlspecialchars($partnerHeaderHref); ?>" style="display:flex;align-items:center;text-decoration:none;">
+                    <img src="<?php echo htmlspecialchars(BASE_URL . ltrim($partnerHeaderLogo, '/')); ?>" alt="<?php echo htmlspecialchars($partnerStoreHeader['business_name'] ?: 'Partner'); ?> Logo" width="160" height="76" decoding="async" fetchpriority="high" style="height:64px;max-height:70px;width:auto;object-fit:contain;">
+                </a>
+                <span style="width:1px;height:34px;background:#e2e8f0;display:inline-block;"></span>
+                <a href="<?php echo htmlspecialchars(function_exists('partner_store_exit_url') ? partner_store_exit_url() : BASE_URL); ?>" title="AnyCart" style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-decoration:none;">
+                    <span style="font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#94a3b8;">on</span>
+                    <img src="<?php echo asset_image_url('assets/images/logo.png'); ?>" alt="AnyCart" width="90" height="36" decoding="async" style="height:28px;width:auto;object-fit:contain;">
+                </a>
+            </div>
+            <?php else: ?>
+            <a href="<?php echo htmlspecialchars($partnerHeaderHref); ?>" class="logo">
                 <img src="<?php echo asset_image_url('assets/images/logo.png'); ?>" alt="<?php echo htmlspecialchars(store_display_name()); ?> Logo" width="180" height="76" decoding="async" fetchpriority="high" style="height:76px;max-height:80px;width:auto;object-fit:contain;">
             </a>
+            <?php endif; ?>
 
             <?php if ($headerPhone1 !== '' || $headerPhone2 !== ''): 
                 $formatPhoneDisplay = function($ph) {
@@ -639,56 +725,62 @@ if ($isCurrentHomePage):
                 <?php endif; ?>
                 <a href="<?php echo BASE_URL; ?>wishlist.php" class="mobile-menu-item">
                     <i class="far fa-heart"></i>
-                    <span>Wishlist</span>
+                    <span><?php echo htmlspecialchars(t('wishlist')); ?></span>
                 </a>
                 <a href="<?php echo BASE_URL; ?>cart.php" class="mobile-menu-item">
                     <i class="fas fa-shopping-bag"></i>
-                    <span>Cart</span>
+                    <span><?php echo htmlspecialchars(t('cart')); ?></span>
                     <span class="mobile-badge js-header-cart-badge" id="headerMobileCartBadge"><?php echo $headerCartCount; ?></span>
                 </a>
                 <!-- Navigation Links for Mobile -->
                 <div style="border-top:1px solid #eef2f6; margin:8px 0; padding-top:6px;">
                     <a href="<?php echo BASE_URL; ?>" class="mobile-menu-item <?php echo ($activeNav ?? '') === 'home' ? 'active' : ''; ?>">
                         <i class="fas fa-home"></i>
-                        <span>Home</span>
+                        <span><?php echo htmlspecialchars(t('home')); ?></span>
                     </a>
                     <a href="<?php echo BASE_URL; ?>shop.php" class="mobile-menu-item <?php echo ($activeNav ?? '') === 'shop' ? 'active' : ''; ?>">
                         <i class="fas fa-store"></i>
-                        <span>Export Catalog</span>
+                        <span><?php echo htmlspecialchars(t('shop')); ?></span>
                     </a>
                     <a href="<?php echo BASE_URL; ?>about.php" class="mobile-menu-item <?php echo ($activeNav ?? '') === 'about' ? 'active' : ''; ?>">
-                        <i class="fas fa-info-circle" style="color:#F1592A;"></i>
-                        <span>About Us</span>
+                        <i class="fas fa-info-circle" style="color:var(--cl-gold,#F1592A);"></i>
+                        <span><?php echo htmlspecialchars(t('about')); ?></span>
                     </a>
                     <a href="<?php echo BASE_URL; ?>contact.php" class="mobile-menu-item <?php echo ($activeNav ?? '') === 'contact' ? 'active' : ''; ?>">
-                        <i class="fas fa-envelope" style="color:#F1592A;"></i>
-                        <span>Contact Us</span>
+                        <i class="fas fa-envelope" style="color:var(--cl-gold,#F1592A);"></i>
+                        <span><?php echo htmlspecialchars(t('contact')); ?></span>
                     </a>
-                    <a href="<?php echo BASE_URL; ?>faq.php" class="mobile-menu-item <?php echo ($activeNav ?? '') === 'faq' ? 'active' : ''; ?>">
-                        <i class="fas fa-question-circle" style="color:#F1592A;"></i>
-                        <span>FAQ</span>
+                    <?php if (!(function_exists('partner_store_current') && partner_store_current())): ?>
+                    <a href="<?php echo BASE_URL; ?>partners.php" class="mobile-menu-item <?php echo ($activeNav ?? '') === 'partners' ? 'active' : ''; ?>">
+                        <i class="fas fa-handshake" style="color:var(--cl-gold,#F1592A);"></i>
+                        <span><?php echo htmlspecialchars(t('partners')); ?></span>
                     </a>
+                    <?php endif; ?>
                     <?php if (function_exists('is_feature_rfq_enabled') ? is_feature_rfq_enabled() : true): ?>
-                    <a href="<?php echo BASE_URL; ?>rfq.php" class="mobile-menu-item <?php echo ($activeNav ?? '') === 'rfq' ? 'active' : ''; ?>">
-                        <i class="fas fa-file-contract" style="color:#F1592A;"></i>
-                        <span>Wholesale RFQ</span>
+                    <a href="<?php echo BASE_URL; ?>buy-for-me.php" class="mobile-menu-item <?php echo ($activeNav ?? '') === 'buy-for-me' ? 'active' : ''; ?>">
+                        <i class="fas fa-basket-shopping" style="color:var(--cl-gold,#F1592A);"></i>
+                        <span><?php echo htmlspecialchars(t('buy_for_me')); ?></span>
+                    </a>
+                    <a href="<?php echo BASE_URL; ?>send-anything.php" class="mobile-menu-item <?php echo ($activeNav ?? '') === 'send-anything' ? 'active' : ''; ?>">
+                        <i class="fas fa-box" style="color:var(--cl-gold,#F1592A);"></i>
+                        <span><?php echo htmlspecialchars(t('send_anything')); ?></span>
                     </a>
                     <?php endif; ?>
-                    <?php if (function_exists('is_feature_become_supplier_enabled') ? is_feature_become_supplier_enabled() : true): ?>
+                    <?php if (!(function_exists('partner_store_current') && partner_store_current()) && (function_exists('is_feature_become_supplier_enabled') ? is_feature_become_supplier_enabled() : true)): ?>
                     <a href="<?php echo BASE_URL; ?>become-a-supplier.php" class="mobile-menu-item <?php echo ($activeNav ?? '') === 'become-supplier' ? 'active' : ''; ?>">
-                        <i class="fas fa-handshake" style="color:#F1592A;"></i>
-                        <span>Become a Supplier</span>
+                        <i class="fas fa-handshake" style="color:var(--cl-gold,#F1592A);"></i>
+                        <span><?php echo htmlspecialchars(t('become_partner')); ?></span>
                     </a>
                     <?php endif; ?>
-                    <?php if (function_exists('is_feature_supplier_portal_enabled') ? is_feature_supplier_portal_enabled() : true): ?>
+                    <?php if (!(function_exists('partner_store_current') && partner_store_current()) && (function_exists('is_feature_supplier_portal_enabled') ? is_feature_supplier_portal_enabled() : true)): ?>
                     <a href="<?php echo BASE_URL; ?>supplier/login.php" class="mobile-menu-item <?php echo ($activeNav ?? '') === 'supplier' ? 'active' : ''; ?>">
                         <i class="fas fa-warehouse"></i>
-                        <span>Supplier Portal</span>
+                        <span><?php echo htmlspecialchars(t('partner_portal')); ?></span>
                     </a>
                     <?php endif; ?>
                     <a href="<?php echo BASE_URL; ?>track-order.php" class="mobile-menu-item <?php echo ($activeNav ?? '') === 'track-order' ? 'active' : ''; ?>">
                         <i class="fas fa-truck"></i>
-                        <span>Track Order</span>
+                        <span><?php echo htmlspecialchars(t('track_order')); ?></span>
                     </a>
                 </div>
                 <?php if ($headerPhone1 !== ''): ?>
@@ -984,7 +1076,7 @@ if ($isCurrentHomePage):
         transition: background 0.15s, color 0.15s;
         font-weight: 500;
     }
-    .lang-dropdown a:hover { background: #F1592A !important; color: #fff !important; }
+    .lang-dropdown a:hover { background: var(--cl-gold, #F1592A) !important; color: #fff !important; }
 
     /* Currency Selector Dropdown */
     .currency-selector { position: relative; cursor: pointer; display: flex; align-items: center; gap: 5px; }
@@ -1018,7 +1110,7 @@ if ($isCurrentHomePage):
         white-space: nowrap;
     }
     .currency-dropdown a:hover,
-    .currency-dropdown a.active { background: #F1592A !important; color: #ffffff !important; }
+    .currency-dropdown a.active { background: var(--cl-gold, #F1592A) !important; color: #ffffff !important; }
 
     @media (max-width: 768px) {
         .top-bar-hide-mobile { display: none !important; }
@@ -1082,15 +1174,29 @@ if ($isCurrentHomePage):
         });
     }
 
-    function toggleLangMenu(e) {}
-    function switchLang(lang, label, e) {}
+    function toggleLangMenu(e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        var menu = document.getElementById('langDropdown');
+        if (menu) menu.classList.toggle('show');
+    }
+    function switchLang(lang, e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        fetch('<?php echo BASE_URL; ?>controllers/LanguageController.php?code=' + encodeURIComponent(lang))
+            .then(function(r) { return r.json(); })
+            .then(function(data) { if (data.success) window.location.reload(); });
+    }
 
     document.addEventListener('click', function(e) {
         if (!e.target.closest('#currencySelector') && !e.target.closest('.currency-selector')) {
             document.querySelectorAll('.currency-dropdown').forEach(function(el) { el.classList.remove('show'); });
         }
+        if (!e.target.closest('#languageSelector')) {
+            var langMenu = document.getElementById('langDropdown');
+            if (langMenu) langMenu.classList.remove('show');
+        }
     });
     </script>
     </div><!-- #site-chrome -->
     <div id="page-wrapper" style="background:#fff;">
+    <?php echo function_exists('partner_store_banner_html') ? partner_store_banner_html() : ''; ?>
     <main id="main-content" class="page-main">

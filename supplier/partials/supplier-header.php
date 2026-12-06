@@ -30,7 +30,7 @@ if (!$currentSupplier) {
     exit;
 }
 
-$supplierName = !empty($currentSupplier['business_name']) ? $currentSupplier['business_name'] : (!empty($currentSupplier['full_name']) ? $currentSupplier['full_name'] : ($currentSupplier['store_name'] ?? 'Supplier'));
+$supplierName = !empty($currentSupplier['business_name']) ? $currentSupplier['business_name'] : (!empty($currentSupplier['full_name']) ? $currentSupplier['full_name'] : ($currentSupplier['store_name'] ?? 'Partner'));
 $supplierLogo = $currentSupplier['logo'] ?? null;
 $supplierCode = $currentSupplier['supplier_code'] ?? 'SL-SUP-0000';
 $supplierStatus = $currentSupplier['status'] ?? 'pending_review';
@@ -39,7 +39,7 @@ $isSupplierDarkMode = (!empty($_COOKIE['supplier_dark_theme']) && $_COOKIE['supp
 
 // Status badge styling
 $statusBadges = [
-    'verified'       => ['class' => 'badge-success', 'label' => 'Verified Export Supplier', 'icon' => 'fa-check-circle'],
+    'verified'       => ['class' => 'badge-success', 'label' => 'Verified Partner', 'icon' => 'fa-check-circle'],
     'under_review'   => ['class' => 'badge-warning', 'label' => 'Under Review', 'icon' => 'fa-clock'],
     'pending_review' => ['class' => 'badge-info', 'label' => 'Pending Verification', 'icon' => 'fa-hourglass-half'],
     'suspended'      => ['class' => 'badge-danger', 'label' => 'Suspended', 'icon' => 'fa-ban'],
@@ -69,7 +69,7 @@ if (!empty($_SESSION['success'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo htmlspecialchars($pageTitle ?? 'Supplier Portal'); ?> - AnyCart Export Marketplace</title>
+    <title><?php echo htmlspecialchars($pageTitle ?? 'Partner Portal'); ?> - AnyCart</title>
     <!-- Favicon -->
     <?php if (!empty($supplierLogo) && file_exists(__DIR__ . '/../../' . $supplierLogo)): ?>
         <link rel="icon" href="<?php echo BASE_URL . $supplierLogo; ?>" type="image/png">
@@ -2971,7 +2971,7 @@ if (!empty($_SESSION['success'])) {
             <div class="supplier-logout-icon">
                 <i class="fas fa-sign-out-alt"></i>
             </div>
-            <h3 class="supplier-logout-title">Sign Out of Supplier Portal?</h3>
+            <h3 class="supplier-logout-title">Sign Out of Partner Portal?</h3>
             <p class="supplier-logout-desc">Are you sure you want to end your current session? You will need to sign in again to manage products and orders.</p>
             <div class="supplier-logout-actions">
                 <button type="button" class="supplier-logout-cancel-btn" onclick="closeSupplierLogoutConfirm()">Cancel</button>
@@ -3051,7 +3051,7 @@ $isSidebarCollapsed = (!empty($_COOKIE['supplier_sidebar_collapsed']) && $_COOKI
                         <?php endif; ?>
                     </div>
                     <div class="supplier-sidebar-meta">
-                        <span class="supplier-sidebar-subtext">Supplier Portal</span>
+                        <span class="supplier-sidebar-subtext">Partner Portal</span>
                         <div class="supplier-sidebar-name" title="<?php echo htmlspecialchars($supplierName); ?>">
                             <?php echo htmlspecialchars($supplierName); ?>
                         </div>
@@ -3083,9 +3083,6 @@ $isSidebarCollapsed = (!empty($_COOKIE['supplier_sidebar_collapsed']) && $_COOKI
                     <p class="nav-section-title">ORDERS & FULFILLMENT</p>
                     <a href="<?php echo BASE_URL; ?>supplier/orders.php" class="nav-item <?php echo $activePage === 'orders' ? 'active' : ''; ?>">
                         <i class="fas fa-shipping-fast"></i><span>Orders & Courier</span>
-                    </a>
-                    <a href="<?php echo BASE_URL; ?>supplier/rfq.php" class="nav-item <?php echo $activePage === 'rfq' ? 'active' : ''; ?>">
-                        <i class="fas fa-file-contract"></i><span>Wholesale RFQ</span>
                     </a>
                 </div>
 
@@ -3129,7 +3126,7 @@ $isSidebarCollapsed = (!empty($_COOKIE['supplier_sidebar_collapsed']) && $_COOKI
                         <i class="fas fa-bars"></i>
                     </button>
                     <h2 class="supplier-topbar-title">
-                        <?php echo htmlspecialchars($pageTitle ?? 'Supplier Portal'); ?>
+                        <?php echo htmlspecialchars($pageTitle ?? 'Partner Portal'); ?>
                     </h2>
                 </div>
                 <div class="topbar-right" style="display:flex; align-items:center; gap:12px; flex-shrink:0;">
@@ -3206,7 +3203,7 @@ $isSidebarCollapsed = (!empty($_COOKIE['supplier_sidebar_collapsed']) && $_COOKI
                                 <a href="<?php echo BASE_URL; ?>supplier/products.php" class="dropdown-item">
                                     <i class="fas fa-box-open"></i>
                                     <div>
-                                        <div class="dropdown-item-title">My Export Catalog</div>
+                                        <div class="dropdown-item-title">My Product Catalog</div>
                                         <div class="dropdown-item-desc">Products, pricing & stock inventory</div>
                                     </div>
                                 </a>
@@ -3232,7 +3229,7 @@ $isSidebarCollapsed = (!empty($_COOKIE['supplier_sidebar_collapsed']) && $_COOKI
                                 <a href="<?php echo BASE_URL; ?>supplier/login.php" class="dropdown-item dropdown-switch-login">
                                     <i class="fas fa-user-circle"></i>
                                     <div>
-                                        <div class="dropdown-item-title">Supplier Portal Login</div>
+                                        <div class="dropdown-item-title">Partner Portal Login</div>
                                         <div class="dropdown-item-desc">Switch or re-authenticate account</div>
                                     </div>
                                 </a>
@@ -3267,9 +3264,9 @@ $isSidebarCollapsed = (!empty($_COOKIE['supplier_sidebar_collapsed']) && $_COOKI
                             <i class="fas fa-shield-alt" style="margin-right:8px;"></i>
                             <strong>Account Status: <?php echo htmlspecialchars($statusInfo['label']); ?>.</strong>
                             <?php if ($supplierStatus === 'pending_review' || $supplierStatus === 'under_review'): ?>
-                                Our Export Compliance team is currently reviewing your business registration and identity documents. You may list products, but they will go live once verification is complete.
+                                Our partner verification team is currently reviewing your business registration and identity documents. You may list products, but they will go live once verification is complete.
                             <?php elseif ($supplierStatus === 'suspended'): ?>
-                                Your supplier account is temporarily suspended. Please review open complaints or contact support at support@anycart.lk.
+                                Your partner account is temporarily suspended. Please review open complaints or contact support at support@anycart.lk.
                             <?php endif; ?>
                         </div>
                         <a href="<?php echo BASE_URL; ?>supplier/profile.php" class="btn-gold" style="font-size:12px; padding:6px 12px;">Review Documents</a>

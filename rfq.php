@@ -5,6 +5,8 @@
  * Features responsive 2-column layout: Left-side brand image on large screens, hidden on smaller screens.
  */
 require_once __DIR__ . '/config/app.php';
+header('Location: ' . BASE_URL . 'buy-for-me.php', true, 302);
+exit;
 
 // Feature gate check
 if (function_exists('is_feature_rfq_enabled') && !is_feature_rfq_enabled()) {

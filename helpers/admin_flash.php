@@ -50,6 +50,12 @@ function admin_redirect_after_post(string $adminPath, string $type, string $mess
     if ($query !== []) {
         $url .= '?' . http_build_query($query);
     }
+
+    // Drop gzip/output buffers before redirect so Location is delivered cleanly.
+    while (ob_get_level() > 0) {
+        ob_end_clean();
+    }
+
     header('Location: ' . $url);
     exit;
 }

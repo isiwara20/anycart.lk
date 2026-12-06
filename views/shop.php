@@ -95,6 +95,9 @@ try {
     $showHotDealsMenu = false;
     $isHotDealsView = false;
 }
+if (!empty($products) && function_exists('partner_store_filter_products')) {
+    $products = partner_store_filter_products($products);
+}
 $isAllCategoriesView = empty($selectedCategory) && empty($searchQuery) && !$isHotDealsView && !$viewAllProducts;
 $isAllProductsView = $viewAllProducts && empty($selectedCategory) && empty($searchQuery) && !$isHotDealsView;
 ?>
@@ -103,7 +106,7 @@ $isAllProductsView = $viewAllProducts && empty($selectedCategory) && empty($sear
 /* Shop Page Styles */
 .shop-section {
     padding: 35px 0 70px;
-    background: #fff;
+    background: var(--partner-surface, #fff);
     min-height: 70vh;
 }
 
@@ -134,7 +137,7 @@ $isAllProductsView = $viewAllProducts && empty($selectedCategory) && empty($sear
     color: #0d1137;
     margin-bottom: 14px;
     padding-bottom: 10px;
-    border-bottom: 2px solid #F1592A;
+    border-bottom: 2px solid var(--cl-gold);
 }
 
 .sidebar-cat-list {
@@ -158,15 +161,15 @@ $isAllProductsView = $viewAllProducts && empty($selectedCategory) && empty($sear
 
 .sidebar-cat-list li a:hover {
     background: #fafafa;
-    color: #F1592A;
-    border-left-color: #F1592A;
+    color: var(--cl-gold);
+    border-left-color: var(--cl-gold);
 }
 
 .sidebar-cat-list li a.active {
     background: #fff7f0;
-    color: #F1592A;
+    color: var(--cl-gold);
     font-weight: 600;
-    border-left-color: #F1592A;
+    border-left-color: var(--cl-gold);
 }
 
 .sidebar-cat-list li a.hot-deals-link {

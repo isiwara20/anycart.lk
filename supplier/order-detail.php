@@ -184,7 +184,7 @@ foreach ($supplierItems as $item) {
             <!-- FINANCIAL BREAKDOWN SUMMARY -->
             <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:18px; margin-top:20px;">
                 <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:13.5px;">
-                    <span style="color:#64748b;">Supplier Gross Sales:</span>
+                    <span style="color:#64748b;">Partner Gross Sales:</span>
                     <strong>LKR <?php echo number_format($supplierGross, 2); ?></strong>
                 </div>
                 <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:13.5px;">
@@ -208,7 +208,7 @@ foreach ($supplierItems as $item) {
                 <i class="fas fa-file-invoice" style="color:var(--cl-gold); margin-right:8px;"></i> Mandatory Courier Waybill / Receipt Upload
             </h4>
             <p style="font-size:13px; color:#64748b; margin-bottom:20px;">
-                As mandated by AnyCart marketplace export policy, order status cannot advance to <strong>"Shipped"</strong> without an official courier receipt or consignment note.
+                As mandated by AnyCart marketplace policy, order status cannot advance to <strong>"Shipped"</strong> without an official courier receipt or consignment note.
             </p>
 
             <?php if (!empty($order['courier_receipt_path'])): ?>
@@ -272,7 +272,7 @@ foreach ($supplierItems as $item) {
 
                 <div style="margin-bottom:16px;">
                     <label style="display:block; font-size:13px; font-weight:500; color:#334155; margin-bottom:6px;">Dispatch Notes</label>
-                    <input type="text" name="notes" placeholder="e.g. Packed in airtight foil pouch with export batch seal" style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box;">
+                    <input type="text" name="notes" placeholder="e.g. Packed securely for delivery" style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box;">
                 </div>
 
                 <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px 14px; margin-bottom:18px; display:flex; align-items:center; gap:10px;">

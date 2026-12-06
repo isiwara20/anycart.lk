@@ -2,7 +2,7 @@
 /**
  * Supplier Portal - Business Profile & Verified Bank Details
  */
-$pageTitle = 'Business Profile & Bank Details';
+$pageTitle = 'Partner Profile & Bank Details';
 $currentPage = 'profile';
 require_once __DIR__ . '/partials/supplier-header.php';
 require_once __DIR__ . '/../dal/SupplierDAL.php';
@@ -15,8 +15,8 @@ $supplier = $supplierDAL->getById($supplierId);
 <div style="max-width:900px; margin:0 auto;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
         <div>
-            <h3 style="font-size:18px; font-weight:700; color:#1E1510; margin:0;">Supplier Business & Export Account</h3>
-            <p style="font-size:13px; color:#64748b; margin-top:2px;">Verified Sri Lankan company credentials, compliance documents and bank payout settings</p>
+            <h3 style="font-size:18px; font-weight:700; color:#1E1510; margin:0;">Partner Business Account</h3>
+            <p style="font-size:13px; color:#64748b; margin-top:2px;">Business credentials, store branding, compliance documents and bank payout settings</p>
         </div>
         <span class="supplier-badge <?php echo $statusInfo['class']; ?>" style="font-size:13px; padding:6px 14px;">
             <i class="fas <?php echo $statusInfo['icon']; ?>"></i> <?php echo $statusInfo['label']; ?>
@@ -73,7 +73,7 @@ $supplier = $supplierDAL->getById($supplierId);
                 <input type="text" name="business_name" value="<?php echo htmlspecialchars($supplier['business_name'] ?? ''); ?>" required style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box;">
             </div>
             <div>
-                <label style="display:block; font-size:13px; font-weight:500; color:#334155; margin-bottom:6px;">Supplier Code</label>
+                <label style="display:block; font-size:13px; font-weight:500; color:#334155; margin-bottom:6px;">Partner Code</label>
                 <input type="text" value="<?php echo htmlspecialchars($supplier['supplier_code'] ?? ''); ?>" readonly style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box; background:#f8fafc; font-family:monospace; color:#64748b;">
             </div>
         </div>
@@ -103,6 +103,158 @@ $supplier = $supplierDAL->getById($supplierId);
         <div style="margin-bottom:24px;">
             <label style="display:block; font-size:13px; font-weight:500; color:#334155; margin-bottom:6px;">Business / Estate Physical Address</label>
             <textarea name="address" rows="2" style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box;"><?php echo htmlspecialchars($supplier['address'] ?? ''); ?></textarea>
+        </div>
+
+        <h4 style="font-size:15px; font-weight:600; color:#1E1510; margin-bottom:16px; border-bottom:1px solid #f1f5f9; padding-bottom:8px;">
+            <i class="fas fa-image" style="color:var(--cl-gold); margin-right:8px;"></i> Storefront Header &amp; Footer Logos
+        </h4>
+        <p style="font-size:12.5px; color:#64748b; margin-top:-8px; margin-bottom:14px;">These appear on your partner storefront. AnyCart branding stays visible beside your logos so shoppers know checkout runs on AnyCart.</p>
+        <?php
+        $hasHeaderLogo = (!empty($supplier['header_logo']) && file_exists(__DIR__ . '/../' . $supplier['header_logo']));
+        $hasFooterLogo = (!empty($supplier['footer_logo']) && file_exists(__DIR__ . '/../' . $supplier['footer_logo']));
+        ?>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:18px; margin-bottom:24px;">
+            <div style="border:1px solid #e2e8f0; border-radius:10px; padding:16px; background:#f8fafc;">
+                <label style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:8px;">Top / Header Logo</label>
+                <div style="height:64px; display:flex; align-items:center; justify-content:center; background:#fff; border:1px dashed #cbd5e1; border-radius:8px; margin-bottom:10px; overflow:hidden;">
+                    <?php if ($hasHeaderLogo): ?>
+                        <img src="<?php echo BASE_URL . htmlspecialchars($supplier['header_logo']); ?>" alt="Header logo" style="max-height:56px; max-width:100%; object-fit:contain;">
+                    <?php else: ?>
+                        <span style="font-size:12px; color:#94a3b8;">Uses store logo if empty</span>
+                    <?php endif; ?>
+                </div>
+                <input type="file" name="header_logo" id="headerLogoInput" accept="image/png, image/jpeg, image/webp" style="font-size:12px; width:100%;">
+                <?php if ($hasHeaderLogo): ?>
+                    <label style="display:flex; align-items:center; gap:6px; margin-top:8px; font-size:12px; color:#b91c1c;">
+                        <input type="checkbox" name="remove_header_logo" value="1"> Remove header logo
+                    </label>
+                <?php endif; ?>
+            </div>
+            <div style="border:1px solid #e2e8f0; border-radius:10px; padding:16px; background:#f8fafc;">
+                <label style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:8px;">Footer Logo</label>
+                <div style="height:64px; display:flex; align-items:center; justify-content:center; background:#fff; border:1px dashed #cbd5e1; border-radius:8px; margin-bottom:10px; overflow:hidden;">
+                    <?php if ($hasFooterLogo): ?>
+                        <img src="<?php echo BASE_URL . htmlspecialchars($supplier['footer_logo']); ?>" alt="Footer logo" style="max-height:56px; max-width:100%; object-fit:contain;">
+                    <?php else: ?>
+                        <span style="font-size:12px; color:#94a3b8;">Uses header/store logo if empty</span>
+                    <?php endif; ?>
+                </div>
+                <input type="file" name="footer_logo" id="footerLogoInput" accept="image/png, image/jpeg, image/webp" style="font-size:12px; width:100%;">
+                <?php if ($hasFooterLogo): ?>
+                    <label style="display:flex; align-items:center; gap:6px; margin-top:8px; font-size:12px; color:#b91c1c;">
+                        <input type="checkbox" name="remove_footer_logo" value="1"> Remove footer logo
+                    </label>
+                <?php endif; ?>
+            </div>
+        </div>
+
+        <h4 style="font-size:15px; font-weight:600; color:#1E1510; margin-bottom:16px; border-bottom:1px solid #f1f5f9; padding-bottom:8px;">
+            <i class="fas fa-palette" style="color:var(--cl-gold); margin-right:8px;"></i> Store Address &amp; Brand Colours
+        </h4>
+        <p style="font-size:12.5px; color:#64748b; margin-top:-8px;">Pick a full colour set for your partner storefront. Changes apply after you save.</p>
+        <label style="display:flex; align-items:center; gap:8px; margin:12px 0;">
+            <input type="checkbox" name="create_subdomain" value="1" <?php echo !empty($supplier['subdomain']) ? 'checked' : ''; ?>>
+            Publish my store at a anycart.lk address
+        </label>
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+            <input type="text" name="subdomain" value="<?php echo htmlspecialchars($supplier['subdomain'] ?? ''); ?>" placeholder="freshmart" style="max-width:220px; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px;">
+            <strong>.anycart.lk</strong>
+            <?php if (!empty($supplier['subdomain'])): ?>
+                <a href="<?php echo htmlspecialchars(partner_store_entry_url($supplier['subdomain'])); ?>" target="_blank">Preview store</a>
+            <?php endif; ?>
+        </div>
+        <?php
+        $themePalette = partner_theme_from_store($supplier);
+        $themeFields = partner_theme_colour_fields();
+        $themeValues = [
+            'theme_primary' => $themePalette['primary'],
+            'theme_accent' => $themePalette['accent'],
+            'theme_dark' => $themePalette['dark'],
+            'theme_soft' => $themePalette['soft'],
+            'theme_text' => $themePalette['text'],
+            'theme_surface' => $themePalette['surface'],
+            'theme_header' => $themePalette['header'],
+            'theme_button_text' => $themePalette['button_text'],
+            'theme_border' => $themePalette['border'],
+        ];
+        ?>
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px; margin-bottom:18px;">
+            <div style="display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px;">
+                <div>
+                    <div style="font-size:13px; font-weight:700; color:#0f172a;">Storefront colour studio</div>
+                    <div style="font-size:12px; color:#64748b;">9 colours control your partner website look.</div>
+                </div>
+                <div id="partnerThemePreview" style="min-width:220px; border-radius:10px; overflow:hidden; border:1px solid #cbd5e1; box-shadow:0 4px 14px rgba(15,23,42,.08);">
+                    <div data-preview="top" style="height:10px; background:<?php echo htmlspecialchars($themeValues['theme_primary']); ?>;"></div>
+                    <div data-preview="header" style="background:<?php echo htmlspecialchars($themeValues['theme_header']); ?>; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid <?php echo htmlspecialchars($themeValues['theme_border']); ?>;">
+                        <span style="font-size:11px; font-weight:700; color:<?php echo htmlspecialchars($themeValues['theme_dark']); ?>;">Your Store</span>
+                        <span data-preview="badge" style="font-size:10px; padding:3px 8px; border-radius:999px; background:<?php echo htmlspecialchars($themeValues['theme_accent']); ?>; color:<?php echo htmlspecialchars($themeValues['theme_button_text']); ?>;">Sale</span>
+                    </div>
+                    <div data-preview="body" style="background:<?php echo htmlspecialchars($themeValues['theme_surface']); ?>; padding:12px;">
+                        <div data-preview="soft" style="background:<?php echo htmlspecialchars($themeValues['theme_soft']); ?>; border:1px solid <?php echo htmlspecialchars($themeValues['theme_border']); ?>; border-radius:8px; padding:10px; margin-bottom:10px;">
+                            <div data-preview="title" style="font-size:12px; font-weight:700; color:<?php echo htmlspecialchars($themeValues['theme_dark']); ?>;">Featured product</div>
+                            <div data-preview="text" style="font-size:11px; color:<?php echo htmlspecialchars($themeValues['theme_text']); ?>; margin-top:2px;">Sample body text</div>
+                        </div>
+                        <button type="button" data-preview="button" style="border:none; border-radius:8px; padding:8px 12px; font-size:11px; font-weight:700; cursor:default; background:<?php echo htmlspecialchars($themeValues['theme_primary']); ?>; color:<?php echo htmlspecialchars($themeValues['theme_button_text']); ?>;">Shop now</button>
+                    </div>
+                    <div data-preview="footer" style="height:14px; background:<?php echo htmlspecialchars($themeValues['theme_dark']); ?>;"></div>
+                </div>
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap:14px;">
+                <?php foreach ($themeFields as $fieldName => $meta): ?>
+                <label style="display:block; background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:12px;">
+                    <span style="display:block; font-size:12.5px; font-weight:600; color:#334155; margin-bottom:4px;"><?php echo htmlspecialchars($meta['label']); ?></span>
+                    <span style="display:block; font-size:11px; color:#94a3b8; margin-bottom:8px; min-height:28px;"><?php echo htmlspecialchars($meta['help']); ?></span>
+                    <input type="color" class="partner-theme-color" name="<?php echo htmlspecialchars($fieldName); ?>" data-theme-key="<?php echo htmlspecialchars($fieldName); ?>" value="<?php echo htmlspecialchars($themeValues[$fieldName]); ?>" style="width:100%; height:40px; border:1px solid #cbd5e1; border-radius:8px; padding:2px; background:#fff; cursor:pointer;">
+                    <span class="partner-theme-hex" data-hex-for="<?php echo htmlspecialchars($fieldName); ?>" style="display:block; margin-top:6px; font-size:11px; color:#64748b; font-family:ui-monospace,monospace;"><?php echo htmlspecialchars($themeValues[$fieldName]); ?></span>
+                </label>
+                <?php endforeach; ?>
+            </div>
+        </div>
+        <script>
+        (function () {
+            var map = {
+                theme_primary: ['top', 'button'],
+                theme_accent: ['badge'],
+                theme_dark: ['footer', 'title'],
+                theme_soft: ['soft'],
+                theme_text: ['text'],
+                theme_surface: ['body'],
+                theme_header: ['header'],
+                theme_button_text: ['buttonText', 'badgeText'],
+                theme_border: ['border']
+            };
+            function applyPreview() {
+                var vals = {};
+                document.querySelectorAll('.partner-theme-color').forEach(function (input) {
+                    vals[input.getAttribute('data-theme-key')] = input.value;
+                    var hex = document.querySelector('[data-hex-for="' + input.getAttribute('data-theme-key') + '"]');
+                    if (hex) hex.textContent = input.value.toUpperCase();
+                });
+                var root = document.getElementById('partnerThemePreview');
+                if (!root) return;
+                root.querySelector('[data-preview="top"]').style.background = vals.theme_primary;
+                root.querySelector('[data-preview="header"]').style.background = vals.theme_header;
+                root.querySelector('[data-preview="header"]').style.borderBottomColor = vals.theme_border;
+                root.querySelector('[data-preview="badge"]').style.background = vals.theme_accent;
+                root.querySelector('[data-preview="badge"]').style.color = vals.theme_button_text;
+                root.querySelector('[data-preview="body"]').style.background = vals.theme_surface;
+                root.querySelector('[data-preview="soft"]').style.background = vals.theme_soft;
+                root.querySelector('[data-preview="soft"]').style.borderColor = vals.theme_border;
+                root.querySelector('[data-preview="title"]').style.color = vals.theme_dark;
+                root.querySelector('[data-preview="text"]').style.color = vals.theme_text;
+                root.querySelector('[data-preview="button"]').style.background = vals.theme_primary;
+                root.querySelector('[data-preview="button"]').style.color = vals.theme_button_text;
+                root.querySelector('[data-preview="footer"]').style.background = vals.theme_dark;
+            }
+            document.querySelectorAll('.partner-theme-color').forEach(function (input) {
+                input.addEventListener('input', applyPreview);
+            });
+        })();
+        </script>
+        <div style="margin-bottom:24px;">
+            <label style="display:block; font-size:13px; font-weight:500; color:#334155; margin-bottom:6px;">Opening hours</label>
+            <input type="text" name="opening_hours" value="<?php echo htmlspecialchars($supplier['opening_hours'] ?? ''); ?>" placeholder="Daily 8.00 AM – 8.00 PM" style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box;">
         </div>
 
         <!-- SECTION 2: VERIFIED BANK ACCOUNT -->

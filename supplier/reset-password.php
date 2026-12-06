@@ -33,7 +33,7 @@ if (empty($token)) {
             $resetError = $resetError ?: 'Password reset is only permitted for verified suppliers approved by Admin. Your application is not yet approved.';
         } else {
             $tokenValid = true;
-            $supplierName = $supplier['store_name'] ?? $supplier['business_name'] ?? $supplier['full_name'] ?? 'Supplier';
+            $supplierName = $supplier['store_name'] ?? $supplier['business_name'] ?? $supplier['full_name'] ?? 'Partner';
         }
     }
 }
@@ -43,7 +43,7 @@ if (empty($token)) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Set New Supplier Password - AnyCart Export Marketplace</title>
+    <title>Set New Partner Password - AnyCart</title>
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="64x64" href="<?php echo BASE_URL; ?>assets/images/favicon.png">
     <link rel="shortcut icon" href="<?php echo BASE_URL; ?>assets/images/favicon.png" type="image/png">
@@ -238,7 +238,7 @@ if (empty($token)) {
                     <img src="<?php echo BASE_URL; ?>assets/images/logo.png" alt="AnyCart">
                 </a>
             </div>
-            <h2>Set New Supplier Password</h2>
+            <h2>Set New Partner Password</h2>
             <?php if ($supplierName): ?>
                 <p>Welcome back, <strong><?php echo htmlspecialchars($supplierName); ?></strong>. Enter your new password below.</p>
             <?php else: ?>
@@ -269,7 +269,7 @@ if (empty($token)) {
             </div>
             <div class="back-link">
                 <a href="<?php echo BASE_URL; ?>supplier/login.php" style="color:var(--cl-gold); font-weight:600;">
-                    <i class="fas fa-sign-in-alt"></i> Proceed to Supplier Login
+                    <i class="fas fa-sign-in-alt"></i> Proceed to Partner Login
                 </a>
             </div>
         <?php elseif ($tokenValid): ?>
@@ -305,7 +305,7 @@ if (empty($token)) {
 
         <div class="back-link">
             <a href="<?php echo BASE_URL; ?>supplier/login.php">
-                <i class="fas fa-arrow-left"></i> Back to Supplier Login
+                <i class="fas fa-arrow-left"></i> Back to Partner Login
             </a>
         </div>
     </div>

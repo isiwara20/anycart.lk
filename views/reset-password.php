@@ -91,7 +91,7 @@ if (empty($token)) {
             <!-- Right: Branding Panel -->
             <div class="login-brand-panel">
                 <?php echo render_asset_image('assets/images/login-couple3.png', [
-                    'alt' => 'Style That Defines You',
+                    'alt' => 'Secure AnyCart password reset',
                     'class' => 'brand-panel-img',
                     'fetchpriority' => 'high',
                     'loading' => 'eager',

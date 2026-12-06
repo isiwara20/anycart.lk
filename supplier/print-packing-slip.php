@@ -406,7 +406,7 @@ function packing_slip_barcode_svg(string $value): string
             <!-- Dispatched From -->
             <div class="address-card">
                 <div class="address-title">
-                    <i class="fas fa-warehouse"></i> Dispatch &amp; Supplier Origin
+                    <i class="fas fa-warehouse"></i> Dispatch &amp; Partner Origin
                 </div>
                 <div class="address-name"><?php echo htmlspecialchars($supplierBusinessName); ?></div>
                 <div class="address-body">

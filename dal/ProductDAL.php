@@ -18,6 +18,81 @@ class ProductDAL {
         try {
             $this->conn->exec("ALTER TABLE products ADD COLUMN cost_price DECIMAL(10,2) NULL AFTER original_price");
         } catch (\Exception $e) {}
+
+        // Ensure products.id is a real AUTO_INCREMENT primary key.
+        // Without this, new supplier products can be saved as id=0 and cannot be edited.
+        $this->ensureProductIdPrimaryKey();
+    }
+
+    private function ensureProductIdPrimaryKey(): void
+    {
+        try {
+            $col = $this->conn->query("SHOW COLUMNS FROM products LIKE 'id'")->fetch(PDO::FETCH_ASSOC);
+            if (!$col) {
+                return;
+            }
+
+            $extra = strtolower((string)($col['Extra'] ?? ''));
+            $key = strtoupper((string)($col['Key'] ?? ''));
+            $needsFix = (strpos($extra, 'auto_increment') === false) || ($key !== 'PRI');
+
+            if (!$needsFix) {
+                return;
+            }
+
+            // Give unique ids to any broken id=0 rows before adding the primary key
+            $zeros = $this->conn->query(
+                "SELECT name, supplier_id, created_at, slug
+                 FROM products
+                 WHERE id = 0
+                 ORDER BY created_at ASC, name ASC"
+            )->fetchAll(PDO::FETCH_ASSOC);
+
+            if (!empty($zeros)) {
+                $maxId = (int)$this->conn->query("SELECT COALESCE(MAX(id), 0) FROM products")->fetchColumn();
+                $update = $this->conn->prepare(
+                    "UPDATE products
+                     SET id = :newId
+                     WHERE id = 0
+                       AND name = :name
+                       AND COALESCE(supplier_id, 0) = :sid
+                       AND COALESCE(slug, '') = :slug
+                       AND COALESCE(created_at, '1970-01-01') = COALESCE(:created, '1970-01-01')
+                     LIMIT 1"
+                );
+                foreach ($zeros as $row) {
+                    $maxId++;
+                    $update->execute([
+                        ':newId' => $maxId,
+                        ':name' => $row['name'],
+                        ':sid' => (int)($row['supplier_id'] ?? 0),
+                        ':slug' => (string)($row['slug'] ?? ''),
+                        ':created' => $row['created_at'] ?? null,
+                    ]);
+                }
+            }
+
+            // Drop leftover non-unique indexes named like primary if needed, then enforce PK + AI
+            try {
+                $this->conn->exec("ALTER TABLE products MODIFY id INT(11) NOT NULL");
+            } catch (\Exception $e) {}
+
+            try {
+                $this->conn->exec("ALTER TABLE products ADD PRIMARY KEY (id)");
+            } catch (\Exception $e) {
+                // Primary key may already exist under a different detection path
+            }
+
+            try {
+                $this->conn->exec("ALTER TABLE products MODIFY id INT(11) NOT NULL AUTO_INCREMENT");
+            } catch (\Exception $e) {}
+
+            $maxId = (int)$this->conn->query("SELECT COALESCE(MAX(id), 0) FROM products")->fetchColumn();
+            $next = max(1, $maxId + 1);
+            $this->conn->exec("ALTER TABLE products AUTO_INCREMENT = " . $next);
+        } catch (\Exception $e) {
+            // Schema repair is best-effort; page should still load
+        }
     }
 
     public function getAll() {
@@ -34,8 +109,10 @@ class ProductDAL {
 
     public function getById($id) {
         $stmt = $this->conn->prepare("SELECT p.*, c.name as category_name, c.slug as category_slug, 
-            s.business_name as supplier_name, s.supplier_code, s.district as supplier_district,
-            s.status as supplier_verification_status
+            s.business_name as supplier_name, s.full_name as supplier_full_name, s.supplier_code,
+            s.district as supplier_district, s.status as supplier_verification_status,
+            s.subdomain as supplier_subdomain, s.subdomain_status as supplier_subdomain_status,
+            s.logo as supplier_logo
             FROM " . $this->table . " p 
             LEFT JOIN categories c ON p.category_id = c.id 
             LEFT JOIN suppliers s ON p.supplier_id = s.id
@@ -46,8 +123,10 @@ class ProductDAL {
 
     public function getBySlug($slug) {
         $stmt = $this->conn->prepare("SELECT p.*, c.name as category_name, c.slug as category_slug,
-            s.business_name as supplier_name, s.supplier_code, s.district as supplier_district,
-            s.status as supplier_verification_status
+            s.business_name as supplier_name, s.full_name as supplier_full_name, s.supplier_code,
+            s.district as supplier_district, s.status as supplier_verification_status,
+            s.subdomain as supplier_subdomain, s.subdomain_status as supplier_subdomain_status,
+            s.logo as supplier_logo
             FROM " . $this->table . " p 
             LEFT JOIN categories c ON p.category_id = c.id 
             LEFT JOIN suppliers s ON p.supplier_id = s.id
@@ -202,6 +281,28 @@ class ProductDAL {
             WHERE p.supplier_id = :sid 
             ORDER BY p.id DESC");
         $stmt->execute([':sid' => $supplierId]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /**
+     * Public catalog products for a partner store, excluding the current product.
+     */
+    public function getActiveBySupplierExcept(int $supplierId, int $excludeProductId = 0, int $limit = 8): array
+    {
+        $sql = "SELECT p.*, c.name as category_name, c.slug as category_slug
+            FROM " . $this->table . " p
+            LEFT JOIN categories c ON p.category_id = c.id
+            WHERE p.supplier_id = :sid
+              AND p.status = 'active'
+              AND (p.approval_status = 'approved' OR p.approval_status IS NULL OR p.approval_status = '')
+              AND p.id <> :exclude
+            ORDER BY p.sort_order ASC, p.id DESC
+            LIMIT :lim";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bindValue(':sid', $supplierId, PDO::PARAM_INT);
+        $stmt->bindValue(':exclude', $excludeProductId, PDO::PARAM_INT);
+        $stmt->bindValue(':lim', $limit, PDO::PARAM_INT);
+        $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 

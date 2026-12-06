@@ -1,20 +1,57 @@
 <?php
 require_once __DIR__ . '/../config/app.php';
-$pageTitle = "Contact Us - " . store_display_name();
 require_once __DIR__ . '/../helpers/sms.php';
-require_once __DIR__ . '/partials/header.php';
 
-$contactPhones = store_phones();
-$contactWhatsapp = store_whatsapp();
-$contactEmail = store_email();
-$contactAddress = store_address();
-$contactStoreName = store_display_name();
-$contactTagline = store_tagline();
-$contactOwnerCompany = store_owner_company();
+$partnerIdentity = (function_exists('partner_store_display_identity') ? partner_store_display_identity() : null);
+$isPartnerStore = is_array($partnerIdentity);
+
+if ($isPartnerStore) {
+    $contactStoreName = $partnerIdentity['name'];
+    $contactTagline = $partnerIdentity['tagline'];
+    $contactOwnerCompany = $partnerIdentity['owner_company'];
+    $contactAddress = $partnerIdentity['address'];
+    $contactEmail = $partnerIdentity['email'];
+    $contactPhones = $partnerIdentity['phones'];
+    $contactWhatsapp = $partnerIdentity['whatsapp'];
+    $contactHours = $partnerIdentity['opening_hours'];
+    $contactHost = $partnerIdentity['host'];
+    $contactMapOpenUrl = $contactAddress !== ''
+        ? ('https://www.google.com/maps/search/?api=1&query=' . rawurlencode($contactAddress))
+        : '';
+    $showContactMap = false;
+    $contactHeroLead = 'Questions about products, availability, or an order from '
+        . $contactStoreName
+        . '? Reach this verified AnyCart partner store directly using the details below.';
+} else {
+    $contactPhones = store_phones();
+    $contactWhatsapp = store_whatsapp();
+    $contactEmail = store_email();
+    $contactAddress = store_address();
+    $contactStoreName = store_display_name();
+    $contactTagline = store_tagline();
+    $contactOwnerCompany = store_owner_company();
+    $contactHours = 'Monday – Saturday: 8:00 AM – 6:00 PM' . "\n" . 'Sunday: Closed';
+    $contactHost = STORE_DOMAIN;
+    $contactMapOpenUrl = function_exists('store_map_open_url') ? store_map_open_url() : '';
+    $showContactMap = function_exists('store_has_map') && store_has_map();
+    $contactHeroLead = 'Questions about an order, product availability, delivery, or support? Reach out to '
+        . $contactStoreName
+        . ($contactOwnerCompany !== '' ? (' and our team at ' . $contactOwnerCompany) : ' and our team')
+        . ' will be happy to help.';
+}
+
+$pageTitle = 'Contact Us - ' . $contactStoreName;
+require_once __DIR__ . '/partials/header.php';
 
 $contactBannerPath = '';
 $contactBannerRoot = dirname(__DIR__);
-foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/contact/ezymart-contact-banner.jpg', 'assets/images/contact/ezymart-contact-banner.png'] as $candidate) {
+foreach ([
+    'assets/images/contact/anycart-contact-banner.webp',
+    'assets/images/contact/anycart-contact-banner.jpg',
+    'assets/images/contact/ezymart-contact-banner.webp',
+    'assets/images/contact/ezymart-contact-banner.jpg',
+    'assets/images/contact/ezymart-contact-banner.png',
+] as $candidate) {
     if (is_file($contactBannerRoot . '/' . $candidate)) {
         $contactBannerPath = $candidate;
         break;
@@ -1237,7 +1274,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
             <div>
                 <span class="etr-contact-badge"><i class="fas fa-headset"></i> <?php echo htmlspecialchars($contactTagline !== '' ? $contactTagline : "We're Here to Help"); ?></span>
                 <h1>Contact <span><?php echo htmlspecialchars($contactStoreName); ?></span></h1>
-                <p>Questions about an order, product availability, delivery, or support? Reach out to <?php echo htmlspecialchars($contactStoreName); ?> and our team<?php if ($contactOwnerCompany !== ''): ?> at <?php echo htmlspecialchars($contactOwnerCompany); ?><?php endif; ?> will be happy to help.</p>
+                <p><?php echo htmlspecialchars($contactHeroLead); ?></p>
                 <div class="etr-contact-hero-actions">
                     <a href="<?php echo BASE_URL; ?>shop.php" class="etr-contact-btn primary"><i class="fas fa-shopping-bag"></i> Browse Products</a>
                     <a href="<?php echo BASE_URL; ?>about.php" class="etr-contact-btn secondary"><i class="fas fa-store"></i> About Us</a>
@@ -1334,7 +1371,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
                     <div class="etr-contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
                     <div class="etr-contact-info-content">
                         <h3>Our Location</h3>
-                        <p><?php if ($contactAddress !== ''): ?><a href="<?php echo htmlspecialchars(store_map_open_url()); ?>" target="_blank" rel="noopener noreferrer"><?php echo htmlspecialchars($contactAddress); ?></a><?php else: ?>Add your address in Admin → Site Settings<?php endif; ?><br><a href="https://<?php echo STORE_DOMAIN; ?>" target="_blank" rel="noopener"><?php echo STORE_DOMAIN; ?></a></p>
+                        <p><?php if ($contactAddress !== ''): ?><?php if ($contactMapOpenUrl !== ''): ?><a href="<?php echo htmlspecialchars($contactMapOpenUrl); ?>" target="_blank" rel="noopener noreferrer"><?php echo htmlspecialchars($contactAddress); ?></a><?php else: ?><?php echo htmlspecialchars($contactAddress); ?><?php endif; ?><?php else: ?><?php echo $isPartnerStore ? 'Address will be updated soon.' : 'Add your address in Admin → Site Settings'; ?><?php endif; ?><?php if ($contactHost !== ''): ?><br><?php if ($isPartnerStore): ?><span><?php echo htmlspecialchars($contactHost); ?></span><?php else: ?><a href="https://<?php echo htmlspecialchars($contactHost); ?>" target="_blank" rel="noopener"><?php echo htmlspecialchars($contactHost); ?></a><?php endif; ?><?php endif; ?></p>
                     </div>
                 </div>
 
@@ -1374,10 +1411,11 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
                     <div class="etr-contact-info-icon"><i class="fas fa-clock"></i></div>
                     <div class="etr-contact-info-content">
                         <h3>Working Hours</h3>
-                        <p>Monday – Saturday: 8:00 AM – 6:00 PM<br>Sunday: Closed<br><span style="font-size:12px;color:#F1592A;">24/7 online ordering available</span></p>
+                        <p><?php echo nl2br(htmlspecialchars($contactHours)); ?><?php if (!$isPartnerStore): ?><br><span style="font-size:12px;color:#F1592A;">24/7 online ordering available</span><?php else: ?><br><span style="font-size:12px;color:#F1592A;">Online ordering available anytime on AnyCart</span><?php endif; ?></p>
                     </div>
                 </div>
 
+                <?php if (!$isPartnerStore): ?>
                 <div class="etr-contact-info-card">
                     <div class="etr-contact-info-icon"><i class="fas fa-share-alt"></i></div>
                     <div class="etr-contact-info-content">
@@ -1390,6 +1428,15 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
                         ?>
                     </div>
                 </div>
+                <?php elseif (!empty($partnerIdentity['owner_name'])): ?>
+                <div class="etr-contact-info-card">
+                    <div class="etr-contact-info-icon"><i class="fas fa-user"></i></div>
+                    <div class="etr-contact-info-content">
+                        <h3>Store Contact</h3>
+                        <p><?php echo htmlspecialchars($partnerIdentity['owner_name']); ?><br><span style="font-size:12px;color:#F1592A;">Verified AnyCart partner</span></p>
+                    </div>
+                </div>
+                <?php endif; ?>
             </div>
 
             <div class="etr-contact-form-card">
@@ -1513,7 +1560,7 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
         </div>
         </section>
 
-        <?php if (store_has_map()): ?>
+        <?php if ($showContactMap): ?>
         <section class="etr-contact-section">
         <div class="etr-contact-center-head">
             <span class="etr-contact-eyebrow"><i class="fas fa-map-marked-alt"></i> Find Us</span>
@@ -1526,17 +1573,39 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
                 allowfullscreen=""
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
-                title="<?php echo htmlspecialchars(store_display_name()); ?> location map"></iframe>
+                title="<?php echo htmlspecialchars($contactStoreName); ?> location map"></iframe>
             <div class="etr-contact-map-footer">
                 <i class="fas fa-store"></i>
                 <div>
-                    <h4><?php echo htmlspecialchars(store_display_name()); ?> Store</h4>
+                    <h4><?php echo htmlspecialchars($contactStoreName); ?> Store</h4>
                     <p>
-                        <?php if ($contactAddress !== ''): ?><a href="<?php echo htmlspecialchars(store_map_open_url()); ?>" target="_blank" rel="noopener noreferrer"><?php echo htmlspecialchars($contactAddress); ?></a><?php endif; ?>
+                        <?php if ($contactAddress !== ''): ?><a href="<?php echo htmlspecialchars($contactMapOpenUrl); ?>" target="_blank" rel="noopener noreferrer"><?php echo htmlspecialchars($contactAddress); ?></a><?php endif; ?>
                         <?php if ($contactEmail !== ''): ?><?php echo $contactAddress !== '' ? ' &bull; ' : ''; ?><a href="mailto:<?php echo htmlspecialchars($contactEmail); ?>"><?php echo htmlspecialchars($contactEmail); ?></a><?php endif; ?>
-                        &bull; <a href="https://<?php echo STORE_DOMAIN; ?>" target="_blank" rel="noopener"><?php echo STORE_DOMAIN; ?></a>
+                        <?php if ($contactHost !== ''): ?> &bull; <a href="https://<?php echo htmlspecialchars($contactHost); ?>" target="_blank" rel="noopener"><?php echo htmlspecialchars($contactHost); ?></a><?php endif; ?>
                     </p>
                 </div>
+            </div>
+        </div>
+        </section>
+        <?php elseif ($isPartnerStore && $contactAddress !== ''): ?>
+        <section class="etr-contact-section">
+        <div class="etr-contact-center-head">
+            <span class="etr-contact-eyebrow"><i class="fas fa-map-marker-alt"></i> Store Location</span>
+            <h2>Find <?php echo htmlspecialchars($contactStoreName); ?></h2>
+            <p>Visit or message this partner store using the location and contact details below.</p>
+        </div>
+        <div class="etr-contact-info-card" style="max-width:720px;margin:0 auto;">
+            <div class="etr-contact-info-icon"><i class="fas fa-store"></i></div>
+            <div class="etr-contact-info-content">
+                <h3><?php echo htmlspecialchars($contactStoreName); ?></h3>
+                <p>
+                    <?php if ($contactMapOpenUrl !== ''): ?>
+                    <a href="<?php echo htmlspecialchars($contactMapOpenUrl); ?>" target="_blank" rel="noopener noreferrer"><?php echo htmlspecialchars($contactAddress); ?></a>
+                    <?php else: ?>
+                    <?php echo htmlspecialchars($contactAddress); ?>
+                    <?php endif; ?>
+                    <?php if ($contactHours !== ''): ?><br><?php echo htmlspecialchars($contactHours); ?><?php endif; ?>
+                </p>
             </div>
         </div>
         </section>
@@ -1544,8 +1613,8 @@ foreach (['assets/images/contact/ezymart-contact-banner.webp', 'assets/images/co
 
         <section class="etr-contact-section">
         <div class="etr-contact-cta">
-            <h3>Need help now or ready to shop?</h3>
-            <p>Explore our store, learn more about the brand, or connect with our support team whenever you need assistance.</p>
+            <h3><?php echo $isPartnerStore ? 'Need help from ' . htmlspecialchars($contactStoreName) . '?' : 'Need help now or ready to shop?'; ?></h3>
+            <p><?php echo $isPartnerStore ? 'Browse this partner’s products, read more about the store, or send a message using the form above.' : 'Explore our store, learn more about the brand, or connect with our support team whenever you need assistance.'; ?></p>
             <div class="etr-contact-cta-btns">
                 <a href="<?php echo BASE_URL; ?>shop.php" class="etr-contact-cta-btn primary"><i class="fas fa-shopping-bag"></i> Shop Now</a>
                 <a href="<?php echo BASE_URL; ?>about.php" class="etr-contact-cta-btn secondary"><i class="fas fa-store"></i> About <?php echo htmlspecialchars(store_display_name()); ?></a>

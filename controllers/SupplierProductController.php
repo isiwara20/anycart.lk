@@ -33,15 +33,24 @@ function handleProductUpload(string $field): ?string
     if (empty($_FILES[$field]['tmp_name']) || !is_uploaded_file($_FILES[$field]['tmp_name'])) {
         return null;
     }
-    $file = $_FILES[$field];
-    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+    return saveProductImageFile($_FILES[$field]['tmp_name'], (string)($_FILES[$field]['error'] ?? UPLOAD_ERR_NO_FILE), 'prod_');
+}
+
+function saveProductImageFile(string $tmpName, string|int $error, string $prefix = 'prod_'): ?string
+{
+    if ($tmpName === '' || !is_uploaded_file($tmpName)) {
+        return null;
+    }
+    if ((int)$error !== UPLOAD_ERR_OK) {
         return null;
     }
 
     $allowed = ['image/jpeg', 'image/png', 'image/webp'];
     $finfo = finfo_open(FILEINFO_MIME_TYPE);
-    $mime = $finfo ? finfo_file($finfo, $file['tmp_name']) : '';
-    if ($finfo) finfo_close($finfo);
+    $mime = $finfo ? finfo_file($finfo, $tmpName) : '';
+    if ($finfo) {
+        finfo_close($finfo);
+    }
 
     if (!in_array($mime, $allowed, true)) {
         return null;
@@ -59,12 +68,37 @@ function handleProductUpload(string $field): ?string
         @mkdir($dir, 0755, true);
     }
 
-    $filename = 'prod_' . time() . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
+    $filename = $prefix . time() . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
     $dest = $dir . '/' . $filename;
-    if (move_uploaded_file($file['tmp_name'], $dest)) {
+    if (move_uploaded_file($tmpName, $dest)) {
         return 'assets/uploads/products/' . $filename;
     }
     return null;
+}
+
+function handleProductGalleryUpload(): array
+{
+    $paths = [];
+    if (empty($_FILES['gallery']['name']) || !is_array($_FILES['gallery']['name'])) {
+        return $paths;
+    }
+
+    $count = count($_FILES['gallery']['name']);
+    for ($i = 0; $i < $count; $i++) {
+        $name = (string)($_FILES['gallery']['name'][$i] ?? '');
+        if ($name === '') {
+            continue;
+        }
+        $saved = saveProductImageFile(
+            (string)($_FILES['gallery']['tmp_name'][$i] ?? ''),
+            (int)($_FILES['gallery']['error'][$i] ?? UPLOAD_ERR_NO_FILE),
+            'gallery_'
+        );
+        if ($saved) {
+            $paths[] = $saved;
+        }
+    }
+    return $paths;
 }
 
 switch ($action) {
@@ -94,6 +128,25 @@ switch ($action) {
         $existingImage = $_POST['existing_image'] ?? '';
         $mainImage = $uploadedMain ?: $existingImage;
 
+        // Gallery images (keep existing + append new uploads, max 8)
+        $galleryPaths = [];
+        if (!empty($_POST['existing_gallery'])) {
+            $decoded = json_decode((string)$_POST['existing_gallery'], true);
+            if (is_array($decoded)) {
+                foreach ($decoded as $path) {
+                    $path = trim((string)$path);
+                    if ($path !== '') {
+                        $galleryPaths[] = $path;
+                    }
+                }
+            }
+        }
+        $galleryPaths = array_values(array_unique(array_merge($galleryPaths, handleProductGalleryUpload())));
+        if (count($galleryPaths) > 8) {
+            $galleryPaths = array_slice($galleryPaths, 0, 8);
+        }
+        $galleryJson = !empty($galleryPaths) ? json_encode(array_values($galleryPaths)) : '';
+
         if (empty($name) || empty($categoryId) || $price <= 0) {
             $_SESSION['supplier_flash'] = ['type' => 'error', 'message' => 'Please provide a valid product name, category, and selling price.'];
             header('Location: ' . BASE_URL . 'supplier/add-product.php' . ($productId ? "?id=$productId" : ''));
@@ -112,7 +165,7 @@ switch ($action) {
             'original_price' => $originalPrice,
             'stock' => $stock,
             'image' => $mainImage,
-            'images' => '',
+            'images' => $galleryJson,
             'author' => $supplier['business_name'] ?: 'AnyCart Supplier',
             'made_in_sri_lanka' => !empty($_POST['made_in_sri_lanka']) ? 1 : 0,
             'verified_supplier_badge' => 1,

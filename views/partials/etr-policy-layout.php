@@ -27,9 +27,12 @@ if (!empty($policyCustomBanner) && is_file($policyBannerRoot . '/' . $policyCust
     $policyBannerPath = $policyCustomBanner;
 } else {
     foreach ([
-        'assets/images/cinnamon-export-b2b.png',
+        'assets/images/faq/anycart-faq-banner.webp',
+        'assets/images/faq/anycart-faq-banner.jpg',
+        'assets/images/about/anycart-about-banner.webp',
+        'assets/images/about/anycart-about-banner.jpg',
         'assets/images/about/ezymart-about-banner.webp',
-        'assets/images/about/ezymart-about-banner.png'
+        'assets/images/about/ezymart-about-banner.png',
     ] as $candidate) {
         if (is_file($policyBannerRoot . '/' . $candidate)) {
             $policyBannerPath = $candidate;

@@ -141,7 +141,7 @@ $complaints = $complaintDAL->getBySupplier($supplierId);
                 <form method="POST" action="<?php echo BASE_URL; ?>controllers/ComplaintController.php?action=supplier_respond">
                     <input type="hidden" name="complaint_id" value="<?php echo $c['id']; ?>">
                     <div style="margin-bottom:16px;">
-                        <label style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:6px;">Submit Supplier Statement / Resolution</label>
+                        <label style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:6px;">Submit Partner Statement / Resolution</label>
                         <textarea name="supplier_response" rows="4" required style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box; font-size:13.5px;" placeholder="Explain batch inspection details, tracking confirmation, or replacement offer..."></textarea>
                     </div>
                     <div style="display:flex; justify-content:flex-end; gap:10px;">

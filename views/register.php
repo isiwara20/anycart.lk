@@ -176,7 +176,7 @@ unset($_SESSION['register_error'], $_SESSION['register_success'], $_SESSION['reg
             <!-- Right: Branding Panel -->
             <div class="login-brand-panel">
                 <?php echo render_asset_image('assets/images/login-couple2.png', [
-                    'alt' => 'Style That Defines You',
+                    'alt' => 'Join AnyCart and start shopping',
                     'class' => 'brand-panel-img',
                     'fetchpriority' => 'high',
                     'loading' => 'eager',

@@ -92,7 +92,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     }
 }
 
-$pageTitle = 'Orders & Fulfillment - Supplier Portal';
+$pageTitle = 'Orders & Fulfillment';
 $currentPage = 'orders';
 require_once __DIR__ . '/partials/supplier-header.php';
 

@@ -141,6 +141,11 @@ require_once __DIR__ . '/../helpers/analytics.php';
 require_once __DIR__ . '/../helpers/store.php';
 require_once __DIR__ . '/../helpers/admin_flash.php';
 require_once __DIR__ . '/../helpers/admin_auth.php';
+require_once __DIR__ . '/../helpers/i18n.php';
+require_once __DIR__ . '/../helpers/partner_store.php';
+require_once __DIR__ . '/../helpers/schema.php';
+anycart_ensure_core_tables();
+partner_store_boot();
 
 // Error reporting (set to 0 in production)
 error_reporting(E_ALL);

@@ -31,33 +31,31 @@
                 <?php endif; ?>
 
                 <?php
-                $hasRfq = function_exists('is_feature_rfq_enabled') ? is_feature_rfq_enabled() : true;
                 $hasBecomeSupplier = function_exists('is_feature_become_supplier_enabled') ? is_feature_become_supplier_enabled() : true;
                 $hasSupplierPortal = function_exists('is_feature_supplier_portal_enabled') ? is_feature_supplier_portal_enabled() : true;
                 $hasSupplierMarketplace = $hasBecomeSupplier || $hasSupplierPortal;
-                $hasAnyExportMarketplace = $hasSupplierMarketplace || $hasRfq;
+                $hasAnyExportMarketplace = $hasSupplierMarketplace;
 
                 $canSuppliers = function_exists('admin_has_permission') ? admin_has_permission('suppliers_manage') : true;
                 $canProducts = function_exists('admin_has_permission') ? admin_has_permission('products_manage') : true;
                 $canOrders = function_exists('admin_has_permission') ? admin_has_permission('orders_manage') : true;
                 $canFinance = function_exists('admin_has_permission') ? admin_has_permission('finance_manage') : true;
                 $canComplaints = function_exists('admin_has_permission') ? admin_has_permission('complaints_manage') : true;
-                $canRfq = function_exists('admin_has_permission') ? admin_has_permission('rfq_manage') : true;
                 $canCustomers = function_exists('admin_has_permission') ? admin_has_permission('customers_manage') : true;
                 $canSupport = function_exists('admin_has_permission') ? admin_has_permission('support_manage') : true;
                 $canMarketing = function_exists('admin_has_permission') ? admin_has_permission('marketing_manage') : true;
                 $canSettings = function_exists('admin_has_permission') ? admin_has_permission('settings_manage') : true;
                 $canAdmins = function_exists('admin_has_permission') ? admin_has_permission('admins_manage') : true;
 
-                $showExportSection = $hasAnyExportMarketplace && ($canSuppliers || $canProducts || $canOrders || $canFinance || $canComplaints || $canRfq);
+                $showExportSection = $hasAnyExportMarketplace && ($canSuppliers || $canProducts || $canOrders || $canFinance || $canComplaints);
                 ?>
 
                 <?php if ($showExportSection): ?>
                 <div class="nav-section">
-                    <p class="nav-section-title">EXPORT MARKETPLACE</p>
+                    <p class="nav-section-title">BUSINESS PARTNERS</p>
                     <?php if ($hasSupplierMarketplace && $canSuppliers): ?>
                     <a href="<?php echo BASE_URL; ?>admin/suppliers.php" class="nav-item <?php echo ($currentPage ?? '') === 'suppliers' ? 'active' : ''; ?>">
-                        <i class="fas fa-handshake"></i><span>Suppliers</span>
+                        <i class="fas fa-handshake"></i><span>Business Partners</span>
                     </a>
                     <?php endif; ?>
                     <?php if ($hasSupplierMarketplace && $canProducts): ?>
@@ -80,11 +78,6 @@
                         <i class="fas fa-exclamation-triangle"></i><span>Complaints & Holds</span>
                     </a>
                     <?php endif; ?>
-                    <?php if ($hasRfq && $canRfq): ?>
-                    <a href="<?php echo BASE_URL; ?>admin/rfq.php" class="nav-item <?php echo ($currentPage ?? '') === 'rfq' ? 'active' : ''; ?>">
-                        <i class="fas fa-file-contract"></i><span>Wholesale RFQs</span>
-                    </a>
-                    <?php endif; ?>
                 </div>
                 <?php endif; ?>
 
@@ -105,6 +98,9 @@
                     <?php if ($canOrders): ?>
                     <a href="<?php echo BASE_URL; ?>admin/orders.php" class="nav-item <?php echo ($currentPage ?? '') === 'orders' ? 'active' : ''; ?>">
                         <i class="fas fa-shopping-bag"></i><span>Orders</span>
+                    </a>
+                    <a href="<?php echo BASE_URL; ?>admin/service-requests.php" class="nav-item <?php echo ($currentPage ?? '') === 'service-requests' ? 'active' : ''; ?>">
+                        <i class="fas fa-basket-shopping"></i><span>Buy For Me</span>
                     </a>
                     <a href="<?php echo BASE_URL; ?>admin/whatsapp-orders.php" class="nav-item <?php echo ($currentPage ?? '') === 'whatsapp-orders' ? 'active' : ''; ?>">
                         <i class="fab fa-whatsapp"></i><span>WhatsApp Orders</span>

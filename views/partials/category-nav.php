@@ -11,11 +11,13 @@ if (!isset($activeNav)) {
         $activeNav = 'about';
     } elseif ($currentNavScript === 'contact.php' || strpos($currentNavPath, '/contact.php') !== false) {
         $activeNav = 'contact';
-    } elseif ($currentNavScript === 'faq.php' || strpos($currentNavPath, '/faq.php') !== false) {
-        $activeNav = 'faq';
-    } elseif ($currentNavScript === 'rfq.php' || strpos($currentNavPath, '/rfq.php') !== false) {
-        $activeNav = 'rfq';
-    } elseif ($currentNavScript === 'become-a-supplier.php' || strpos($currentNavPath, '/become-a-supplier.php') !== false || strpos($currentNavPath, '/supplier/register.php') !== false) {
+    } elseif ($currentNavScript === 'partners.php' || $currentNavScript === 'partner.php' || strpos($currentNavPath, '/partners.php') !== false || strpos($currentNavPath, '/partner.php') !== false) {
+        $activeNav = 'partners';
+    } elseif ($currentNavScript === 'buy-for-me.php' || $currentNavScript === 'rfq.php' || strpos($currentNavPath, '/buy-for-me.php') !== false) {
+        $activeNav = 'buy-for-me';
+    } elseif ($currentNavScript === 'send-anything.php' || strpos($currentNavPath, '/send-anything.php') !== false) {
+        $activeNav = 'send-anything';
+    } elseif ($currentNavScript === 'become-a-supplier.php' || $currentNavScript === 'become-a-partner.php' || strpos($currentNavPath, '/become-a-supplier.php') !== false || strpos($currentNavPath, '/supplier/register.php') !== false) {
         $activeNav = 'become-supplier';
     } elseif ($currentNavScript === 'track-order.php' || strpos($currentNavPath, '/track-order.php') !== false) {
         $activeNav = 'track-order';
@@ -112,19 +114,22 @@ $firstFive = array_slice($navCategories, 0, 5);
             </div>
         </div>
         <nav class="category-links">
-            <a href="<?php echo BASE_URL; ?>" class="cat-link <?php echo ($activeNav ?? '') === 'home' ? 'active' : ''; ?>">Home</a>
-            <a href="<?php echo BASE_URL; ?>shop.php" class="cat-link <?php echo ($activeNav ?? '') === 'shop' ? 'active' : ''; ?>">Export Catalog</a>
-            <a href="<?php echo BASE_URL; ?>about.php" class="cat-link <?php echo ($activeNav ?? '') === 'about' ? 'active' : ''; ?>">About Us</a>
-            <a href="<?php echo BASE_URL; ?>contact.php" class="cat-link <?php echo ($activeNav ?? '') === 'contact' ? 'active' : ''; ?>">Contact Us</a>
-            <a href="<?php echo BASE_URL; ?>faq.php" class="cat-link <?php echo ($activeNav ?? '') === 'faq' ? 'active' : ''; ?>">FAQ</a>
+            <a href="<?php echo BASE_URL; ?>" class="cat-link <?php echo ($activeNav ?? '') === 'home' ? 'active' : ''; ?>"><?php echo htmlspecialchars(t('home')); ?></a>
+            <a href="<?php echo BASE_URL; ?>shop.php" class="cat-link <?php echo ($activeNav ?? '') === 'shop' ? 'active' : ''; ?>"><?php echo htmlspecialchars(t('shop')); ?></a>
+            <a href="<?php echo BASE_URL; ?>about.php" class="cat-link <?php echo ($activeNav ?? '') === 'about' ? 'active' : ''; ?>"><?php echo htmlspecialchars(t('about')); ?></a>
+            <a href="<?php echo BASE_URL; ?>contact.php" class="cat-link <?php echo ($activeNav ?? '') === 'contact' ? 'active' : ''; ?>"><?php echo htmlspecialchars(t('contact')); ?></a>
+            <?php if (!(function_exists('partner_store_current') && partner_store_current())): ?>
+            <a href="<?php echo BASE_URL; ?>partners.php" class="cat-link <?php echo ($activeNav ?? '') === 'partners' ? 'active' : ''; ?>"><?php echo htmlspecialchars(t('partners')); ?></a>
+            <?php endif; ?>
             <?php if (function_exists('is_feature_rfq_enabled') ? is_feature_rfq_enabled() : true): ?>
-            <a href="<?php echo BASE_URL; ?>rfq.php" class="cat-link <?php echo ($activeNav ?? '') === 'rfq' ? 'active' : ''; ?>"><i class="fas fa-file-contract" style="color:#F1592A;"></i> <span>Wholesale RFQ</span></a>
+            <a href="<?php echo BASE_URL; ?>buy-for-me.php" class="cat-link <?php echo ($activeNav ?? '') === 'buy-for-me' ? 'active' : ''; ?>"><i class="fas fa-basket-shopping" style="color:var(--cl-gold,#F1592A);"></i> <span><?php echo htmlspecialchars(t('buy_for_me')); ?></span></a>
+            <a href="<?php echo BASE_URL; ?>send-anything.php" class="cat-link <?php echo ($activeNav ?? '') === 'send-anything' ? 'active' : ''; ?>"><i class="fas fa-box" style="color:var(--cl-gold,#F1592A);"></i> <span><?php echo htmlspecialchars(t('send_anything')); ?></span></a>
             <?php endif; ?>
-            <?php if (function_exists('is_feature_become_supplier_enabled') ? is_feature_become_supplier_enabled() : true): ?>
-            <a href="<?php echo BASE_URL; ?>become-a-supplier.php" class="cat-link <?php echo ($activeNav ?? '') === 'become-supplier' ? 'active' : ''; ?>"><i class="fas fa-handshake" style="color:#F1592A;"></i> <span>Become a Supplier</span></a>
+            <?php if (!(function_exists('partner_store_current') && partner_store_current()) && (function_exists('is_feature_become_supplier_enabled') ? is_feature_become_supplier_enabled() : true)): ?>
+            <a href="<?php echo BASE_URL; ?>become-a-supplier.php" class="cat-link <?php echo ($activeNav ?? '') === 'become-supplier' ? 'active' : ''; ?>"><i class="fas fa-handshake" style="color:var(--cl-gold,#F1592A);"></i> <span><?php echo htmlspecialchars(t('become_partner')); ?></span></a>
             <?php endif; ?>
-            <?php if (function_exists('is_feature_supplier_portal_enabled') ? is_feature_supplier_portal_enabled() : true): ?>
-            <a href="<?php echo BASE_URL; ?>supplier/login.php" class="cat-link <?php echo ($activeNav ?? '') === 'supplier' ? 'active' : ''; ?>"><i class="fas fa-store"></i> <span>Supplier Portal</span></a>
+            <?php if (!(function_exists('partner_store_current') && partner_store_current()) && (function_exists('is_feature_supplier_portal_enabled') ? is_feature_supplier_portal_enabled() : true)): ?>
+            <a href="<?php echo BASE_URL; ?>supplier/login.php" class="cat-link <?php echo ($activeNav ?? '') === 'supplier' ? 'active' : ''; ?>"><i class="fas fa-store"></i> <span><?php echo htmlspecialchars(t('partner_portal')); ?></span></a>
             <?php endif; ?>
         </nav>
     </div>

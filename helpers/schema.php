@@ -1,0 +1,154 @@
+<?php
+/**
+ * Create customer tables that the storefront and admin dashboard expect
+ * when an older database was imported without them.
+ */
+function anycart_ensure_core_tables(): void
+{
+    static $done = false;
+    if ($done) {
+        return;
+    }
+    $done = true;
+
+    try {
+        if (!class_exists('Database')) {
+            require_once __DIR__ . '/../config/database.php';
+        }
+        $db = Database::getInstance();
+        if (!$db) {
+            return;
+        }
+
+        $db->exec("CREATE TABLE IF NOT EXISTS users (
+            id INT(11) NOT NULL AUTO_INCREMENT,
+            name VARCHAR(100) NOT NULL,
+            email VARCHAR(150) NOT NULL,
+            phone VARCHAR(20) DEFAULT NULL,
+            password VARCHAR(255) NOT NULL,
+            remember_token VARCHAR(64) DEFAULT NULL,
+            points INT(11) DEFAULT 0,
+            dob DATE DEFAULT NULL,
+            address VARCHAR(255) DEFAULT NULL,
+            city VARCHAR(100) DEFAULT NULL,
+            district VARCHAR(100) DEFAULT NULL,
+            postal_code VARCHAR(10) DEFAULT NULL,
+            profile_photo VARCHAR(255) DEFAULT NULL,
+            email_updates TINYINT(1) DEFAULT 0,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            UNIQUE KEY email (email)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+
+        $db->exec("CREATE TABLE IF NOT EXISTS wishlist (
+            id INT(11) NOT NULL AUTO_INCREMENT,
+            user_id INT(11) NOT NULL,
+            product_id INT(11) NOT NULL,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            UNIQUE KEY unique_wishlist_item (user_id, product_id),
+            KEY product_id (product_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+
+        $db->exec("CREATE TABLE IF NOT EXISTS user_saved_addresses (
+            id INT(11) NOT NULL AUTO_INCREMENT,
+            user_id INT(11) NOT NULL,
+            label VARCHAR(50) DEFAULT 'Home',
+            full_name VARCHAR(100) DEFAULT NULL,
+            phone VARCHAR(20) DEFAULT NULL,
+            address VARCHAR(255) NOT NULL,
+            city VARCHAR(100) DEFAULT NULL,
+            district VARCHAR(100) DEFAULT NULL,
+            postal_code VARCHAR(10) DEFAULT NULL,
+            is_default TINYINT(1) DEFAULT 0,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME DEFAULT NULL,
+            PRIMARY KEY (id),
+            KEY idx_user_id (user_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+
+        $db->exec("CREATE TABLE IF NOT EXISTS testimonials (
+            id INT(11) NOT NULL AUTO_INCREMENT,
+            user_id INT(11) DEFAULT NULL,
+            name VARCHAR(100) NOT NULL,
+            email VARCHAR(150) DEFAULT NULL,
+            rating INT(11) NOT NULL DEFAULT 5,
+            message TEXT NOT NULL,
+            order_number VARCHAR(50) DEFAULT NULL,
+            status ENUM('pending','approved','rejected') DEFAULT 'pending',
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            KEY user_id (user_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+
+        $db->exec("CREATE TABLE IF NOT EXISTS supplier_settlements (
+            id INT(11) NOT NULL AUTO_INCREMENT,
+            settlement_number VARCHAR(50) NOT NULL,
+            supplier_id INT(11) NOT NULL,
+            period_start DATE DEFAULT NULL,
+            period_end DATE DEFAULT NULL,
+            gross_sales_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+            marketplace_commission_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+            payment_processing_fee_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+            authorized_adjustments DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+            net_payable_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+            payment_status ENUM('pending','eligible','processing','paid','on_hold','disputed') NOT NULL DEFAULT 'pending',
+            payment_reference VARCHAR(100) DEFAULT NULL,
+            payment_receipt_path VARCHAR(255) DEFAULT NULL,
+            paid_at DATETIME DEFAULT NULL,
+            admin_id INT(11) DEFAULT NULL,
+            notes TEXT DEFAULT NULL,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            UNIQUE KEY settlement_number (settlement_number),
+            KEY idx_settlement_supplier (supplier_id),
+            KEY idx_settlement_status (payment_status)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+
+        $db->exec("CREATE TABLE IF NOT EXISTS supplier_adjustments (
+            id INT(11) NOT NULL AUTO_INCREMENT,
+            supplier_id INT(11) NOT NULL,
+            order_id INT(11) DEFAULT NULL,
+            amount DECIMAL(10,2) NOT NULL,
+            type ENUM('refund_deduction','chargeback','fee_reversal','custom_adjustment','penalty') NOT NULL,
+            reason TEXT NOT NULL,
+            authorized_by_admin_id INT(11) NOT NULL,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            KEY supplier_id (supplier_id),
+            KEY order_id (order_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+
+        $orderItemColumns = [];
+        foreach ($db->query('SHOW COLUMNS FROM order_items') as $row) {
+            $orderItemColumns[$row['Field']] = true;
+        }
+        $orderItemAdds = [
+            'supplier_id' => 'ALTER TABLE order_items ADD COLUMN supplier_id INT(11) DEFAULT NULL',
+            'commission_rate' => 'ALTER TABLE order_items ADD COLUMN commission_rate DECIMAL(5,2) NOT NULL DEFAULT 1.00',
+            'commission_amount' => 'ALTER TABLE order_items ADD COLUMN commission_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00',
+            'payment_fee_rate' => 'ALTER TABLE order_items ADD COLUMN payment_fee_rate DECIMAL(5,2) NOT NULL DEFAULT 2.50',
+            'payment_fee_amount' => 'ALTER TABLE order_items ADD COLUMN payment_fee_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00',
+            'supplier_net_payable' => 'ALTER TABLE order_items ADD COLUMN supplier_net_payable DECIMAL(10,2) NOT NULL DEFAULT 0.00',
+            'settlement_status' => "ALTER TABLE order_items ADD COLUMN settlement_status ENUM('pending','on_hold','eligible','processing','paid','disputed') NOT NULL DEFAULT 'pending'",
+            'settlement_id' => 'ALTER TABLE order_items ADD COLUMN settlement_id INT(11) DEFAULT NULL',
+        ];
+        foreach ($orderItemAdds as $name => $sql) {
+            if (!isset($orderItemColumns[$name])) {
+                $db->exec($sql);
+            }
+        }
+
+        $complaintColumns = [];
+        foreach ($db->query('SHOW COLUMNS FROM complaints') as $row) {
+            $complaintColumns[$row['Field']] = true;
+        }
+        if (!isset($complaintColumns['hold_supplier_payout'])) {
+            $db->exec('ALTER TABLE complaints ADD COLUMN hold_supplier_payout TINYINT(1) NOT NULL DEFAULT 0');
+        }
+    } catch (Throwable $e) {
+        // Do not block the page if schema repair cannot run.
+    }
+}

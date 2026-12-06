@@ -14,10 +14,10 @@ $products = $productDAL->getBySupplier($supplierId);
 
 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
     <div>
-        <h3 style="font-size:18px; font-weight:700; color:#1E1510; margin:0;">Export Product Catalog</h3>
-        <p style="font-size:13px; color:#64748b; margin-top:2px;">Manage your listed products, export readiness & approval status</p>
+        <h3 style="font-size:18px; font-weight:700; color:#1E1510; margin:0;">Product Catalog</h3>
+        <p style="font-size:13px; color:#64748b; margin-top:2px;">Manage your listed products, readiness & approval status</p>
     </div>
-    <a href="add-product.php" class="btn-gold">
+    <a href="<?php echo BASE_URL; ?>supplier/add-product.php" class="btn-gold">
         <i class="fas fa-plus"></i> Add New Product
     </a>
 </div>
@@ -37,18 +37,18 @@ $products = $productDAL->getBySupplier($supplierId);
 </div>
 
 <div class="table-responsive">
-    <table class="cl-table">
+    <table class="cl-table no-datatable" id="supplierProductsTable">
         <thead>
             <tr>
                 <th style="width:70px;">Image</th>
                 <th>Product Name</th>
                 <th>Category</th>
                 <th>Retail Price</th>
-                <th>Wholesale / MOQ</th>
+                <th>Bulk / MOQ</th>
                 <th>Stock</th>
-                <th>Export Badges</th>
+                <th>Badges</th>
                 <th>Approval</th>
-                <th style="text-align:right;">Actions</th>
+                <th style="text-align:right; min-width:160px;">Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -56,21 +56,29 @@ $products = $productDAL->getBySupplier($supplierId);
                 <tr>
                     <td colspan="9" style="text-align:center; padding:40px; color:#94a3b8;">
                         <i class="fas fa-box-open" style="font-size:32px; margin-bottom:10px;"></i>
-                        <p>No products listed yet. Click <strong>"Add New Product"</strong> to publish your first Sri Lankan spice or export item.</p>
+                        <p>No products listed yet. Click <strong>"Add New Product"</strong> to publish your first item.</p>
                     </td>
                 </tr>
             <?php else: ?>
                 <?php foreach ($products as $p): ?>
+                    <?php
+                    $pid = (int)($p['id'] ?? 0);
+                    $editUrl = BASE_URL . 'supplier/add-product.php?product_id=' . $pid;
+                    ?>
                     <tr>
                         <td>
                             <?php 
                             $imgSrc = !empty($p['image']) ? BASE_URL . $p['image'] : BASE_URL . 'assets/images/placeholder.png';
                             ?>
-                            <img src="<?php echo htmlspecialchars($imgSrc); ?>" alt="<?php echo htmlspecialchars($p['name']); ?>" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid #e2e8f0;">
+                            <a href="<?php echo htmlspecialchars($editUrl); ?>" title="Edit product">
+                                <img src="<?php echo htmlspecialchars($imgSrc); ?>" alt="<?php echo htmlspecialchars($p['name']); ?>" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid #e2e8f0;">
+                            </a>
                         </td>
                         <td>
                             <div style="font-weight:600; color:#1E1510;">
-                                <?php echo htmlspecialchars($p['name']); ?>
+                                <a href="<?php echo htmlspecialchars($editUrl); ?>" style="color:inherit; text-decoration:none;">
+                                    <?php echo htmlspecialchars($p['name']); ?>
+                                </a>
                             </div>
                             <?php if (!empty($p['hs_code'])): ?>
                                 <span style="font-size:11px; color:#64748b;">HS: <?php echo htmlspecialchars($p['hs_code']); ?></span>
@@ -110,7 +118,7 @@ $products = $productDAL->getBySupplier($supplierId);
                                     <span style="font-size:10px; background:#fef3c7; color:#b45309; padding:2px 6px; border-radius:4px; font-weight:600;" title="Made in Sri Lanka">🇱🇰 Made in SL</span>
                                 <?php endif; ?>
                                 <?php if (!empty($p['export_ready'])): ?>
-                                    <span style="font-size:10px; background:#dcfce7; color:#15803d; padding:2px 6px; border-radius:4px; font-weight:600;" title="Export Ready">✈️ Export Ready</span>
+                                    <span style="font-size:10px; background:#dcfce7; color:#15803d; padding:2px 6px; border-radius:4px; font-weight:600;" title="Delivery Ready">Ready to Ship</span>
                                 <?php endif; ?>
                                 <?php if (!empty($p['quality_verified'])): ?>
                                     <span style="font-size:10px; background:#e0f2fe; color:#0369a1; padding:2px 6px; border-radius:4px; font-weight:600;" title="Quality Verified">✓ Verified Quality</span>
@@ -122,18 +130,20 @@ $products = $productDAL->getBySupplier($supplierId);
                             $appr = strtolower(trim($p['approval_status'] ?? 'pending_approval'));
                             if ($appr === 'approved'):
                             ?>
-                                <span class="supplier-badge badge-success" title="Approved and live on export catalog"><i class="fas fa-check"></i> Approved</span>
+                                <span class="supplier-badge badge-success" title="Approved and live on AnyCart"><i class="fas fa-check"></i> Approved</span>
                             <?php elseif ($appr === 'rejected'): ?>
                                 <span class="supplier-badge badge-danger" title="<?php echo htmlspecialchars($p['approval_notes'] ?? 'Product rejected during review'); ?>"><i class="fas fa-times"></i> Rejected</span>
                             <?php else: ?>
                                 <span class="supplier-badge badge-warning" title="Awaiting admin approval"><i class="fas fa-clock"></i> Pending Review</span>
                             <?php endif; ?>
                         </td>
-                        <td style="text-align:right;">
-                            <a href="add-product.php?id=<?php echo $p['id']; ?>" style="color:var(--cl-gold); font-size:13px; text-decoration:none; margin-right:12px; font-weight:500;">
+                        <td style="text-align:right; white-space:nowrap;">
+                            <a href="<?php echo htmlspecialchars($editUrl); ?>"
+                               class="supplier-edit-product-btn"
+                               style="display:inline-flex; align-items:center; gap:6px; background:var(--cl-gold); color:#fff !important; border:none; border-radius:8px; padding:7px 12px; font-size:12.5px; font-weight:600; text-decoration:none; margin-right:8px;">
                                 <i class="fas fa-edit"></i> Edit
                             </a>
-                            <a href="<?php echo BASE_URL; ?>product.php?id=<?php echo $p['id']; ?>" target="_blank" style="color:#64748b; font-size:13px; text-decoration:none;">
+                            <a href="<?php echo BASE_URL; ?>product.php?id=<?php echo $pid; ?>" target="_blank" rel="noopener" style="color:#64748b; font-size:13px; text-decoration:none;">
                                 <i class="fas fa-external-link-alt"></i> Preview
                             </a>
                         </td>
@@ -143,5 +153,28 @@ $products = $productDAL->getBySupplier($supplierId);
         </tbody>
     </table>
 </div>
+
+<script>
+(function () {
+    document.addEventListener('click', function (e) {
+        var filterBtn = e.target && e.target.closest ? e.target.closest('.table-filter-btn') : null;
+        if (!filterBtn || !filterBtn.closest('.supplier-filter-bar')) return;
+        var bar = filterBtn.closest('.supplier-filter-bar');
+        bar.querySelectorAll('.table-filter-btn').forEach(function (b) { b.classList.remove('active'); });
+        filterBtn.classList.add('active');
+        var needle = (filterBtn.getAttribute('data-filter') || '').toLowerCase();
+        var table = document.getElementById('supplierProductsTable');
+        if (!table) return;
+        table.querySelectorAll('tbody tr').forEach(function (row) {
+            if (!needle) {
+                row.style.display = '';
+                return;
+            }
+            var text = (row.textContent || '').toLowerCase();
+            row.style.display = text.indexOf(needle) !== -1 ? '' : 'none';
+        });
+    });
+})();
+</script>
 
 <?php require_once __DIR__ . '/partials/supplier-footer.php'; ?>

@@ -916,8 +916,8 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                                     </div>
                                     <div>
                                         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                                            <span style="font-size:13.5px; font-weight:700; color:#1e293b;">Wholesale RFQ (Request for Quotation)</span>
-                                            <a href="<?php echo BASE_URL; ?>rfq.php" target="_blank" style="font-size:11px; color:#F1592A; text-decoration:none;" title="Preview Page"><i class="fas fa-external-link-alt"></i> rfq.php</a>
+                                            <span style="font-size:13.5px; font-weight:700; color:#1e293b;">Buy For Me &amp; Send Anything</span>
+                                            <a href="<?php echo BASE_URL; ?>buy-for-me.php" target="_blank" style="font-size:11px; color:#F1592A; text-decoration:none;" title="Preview Page"><i class="fas fa-external-link-alt"></i> buy-for-me.php</a>
                                         </div>
                                         <p style="font-size:12px; color:#64748b; margin:4px 0 0 0; line-height:1.4;">
                                             Allows commercial buyers to request wholesale pricing, destination port delivery, and custom container volume quotes.
@@ -929,7 +929,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                                         <?php echo $featureRfqEnabled ? 'Enabled' : 'Disabled'; ?>
                                     </span>
                                     <label class="cl-switch">
-                                        <input type="checkbox" name="feature_rfq_enabled" id="switchRfq" value="1" <?php echo $featureRfqEnabled ? 'checked' : ''; ?> data-initially-enabled="<?php echo $featureRfqEnabled ? '1' : '0'; ?>" onchange="handleFeatureToggle(this, 'Wholesale RFQ')">
+                                        <input type="checkbox" name="feature_rfq_enabled" id="switchRfq" value="1" <?php echo $featureRfqEnabled ? 'checked' : ''; ?> data-initially-enabled="<?php echo $featureRfqEnabled ? '1' : '0'; ?>" onchange="handleFeatureToggle(this, 'Buy For Me and Send Anything')">
                                         <span class="cl-slider"></span>
                                     </label>
                                 </div>
@@ -943,7 +943,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                                     </div>
                                     <div>
                                         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                                            <span style="font-size:13.5px; font-weight:700; color:#1e293b;">Become a Supplier (Vendor Onboarding)</span>
+                                            <span style="font-size:13.5px; font-weight:700; color:#1e293b;">Become a Partner</span>
                                             <a href="<?php echo BASE_URL; ?>become-a-supplier.php" target="_blank" style="font-size:11px; color:#F1592A; text-decoration:none;" title="Preview Page"><i class="fas fa-external-link-alt"></i> become-a-supplier.php</a>
                                         </div>
                                         <p style="font-size:12px; color:#64748b; margin:4px 0 0 0; line-height:1.4;">
@@ -956,7 +956,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                                         <?php echo $featureBecomeSupplierEnabled ? 'Enabled' : 'Disabled'; ?>
                                     </span>
                                     <label class="cl-switch">
-                                        <input type="checkbox" name="feature_become_supplier_enabled" id="switchBecomeSupplier" value="1" <?php echo $featureBecomeSupplierEnabled ? 'checked' : ''; ?> data-initially-enabled="<?php echo $featureBecomeSupplierEnabled ? '1' : '0'; ?>" onchange="handleFeatureToggle(this, 'Become a Supplier')">
+                                        <input type="checkbox" name="feature_become_supplier_enabled" id="switchBecomeSupplier" value="1" <?php echo $featureBecomeSupplierEnabled ? 'checked' : ''; ?> data-initially-enabled="<?php echo $featureBecomeSupplierEnabled ? '1' : '0'; ?>" onchange="handleFeatureToggle(this, 'Become a Partner')">
                                         <span class="cl-slider"></span>
                                     </label>
                                 </div>
@@ -970,7 +970,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                                     </div>
                                     <div>
                                         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                                            <span style="font-size:13.5px; font-weight:700; color:#1e293b;">Supplier Portal &amp; Dashboard</span>
+                                            <span style="font-size:13.5px; font-weight:700; color:#1e293b;">Partner Portal</span>
                                             <a href="<?php echo BASE_URL; ?>supplier/login.php" target="_blank" style="font-size:11px; color:#F1592A; text-decoration:none;" title="Preview Page"><i class="fas fa-external-link-alt"></i> supplier/login.php</a>
                                         </div>
                                         <p style="font-size:12px; color:#64748b; margin:4px 0 0 0; line-height:1.4;">
@@ -983,7 +983,7 @@ $paymentProcessingFeeFixed = $settings['payment_processing_fee_fixed'] ?? '0.00'
                                         <?php echo $featureSupplierPortalEnabled ? 'Enabled' : 'Disabled'; ?>
                                     </span>
                                     <label class="cl-switch">
-                                        <input type="checkbox" name="feature_supplier_portal_enabled" id="switchSupplierPortal" value="1" <?php echo $featureSupplierPortalEnabled ? 'checked' : ''; ?> data-initially-enabled="<?php echo $featureSupplierPortalEnabled ? '1' : '0'; ?>" onchange="handleFeatureToggle(this, 'Supplier Portal')">
+                                        <input type="checkbox" name="feature_supplier_portal_enabled" id="switchSupplierPortal" value="1" <?php echo $featureSupplierPortalEnabled ? 'checked' : ''; ?> data-initially-enabled="<?php echo $featureSupplierPortalEnabled ? '1' : '0'; ?>" onchange="handleFeatureToggle(this, 'Partner Portal')">
                                         <span class="cl-slider"></span>
                                     </label>
                                 </div>

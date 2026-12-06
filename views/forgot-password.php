@@ -68,7 +68,7 @@ unset($_SESSION['fp_error'], $_SESSION['fp_success'], $_SESSION['fp_email']);
             <!-- Right: Branding Panel -->
             <div class="login-brand-panel">
                 <?php echo render_asset_image('assets/images/login-couple3.png', [
-                    'alt' => 'Style That Defines You',
+                    'alt' => 'Secure AnyCart account recovery',
                     'class' => 'brand-panel-img',
                     'fetchpriority' => 'high',
                     'loading' => 'eager',

@@ -6,6 +6,10 @@ if (!function_exists('admin_flash_consume')) {
     @require_once __DIR__ . '/../../helpers/admin_flash.php';
 }
 
+if (!isset($adminName) || $adminName === null || $adminName === '') {
+    $adminName = $_SESSION['user_name'] ?? $_SESSION['admin_name'] ?? 'Super Admin';
+}
+
 // Gather pending flash / session / GET message for popup display
 $adminPopupMsg = '';
 $adminPopupType = 'success';

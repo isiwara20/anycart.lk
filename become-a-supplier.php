@@ -3,7 +3,7 @@
  * Become a Supplier - AnyCart Export Marketplace
  * Explains multi-vendor export opportunities, 1% commission, requirements, and links to registration.
  */
-$pageTitle = 'Become a Supplier - Export with AnyCart';
+$pageTitle = 'Become a Partner - AnyCart';
 require_once __DIR__ . '/config/app.php';
 require_once __DIR__ . '/views/partials/header.php';
 require_once __DIR__ . '/views/partials/category-nav.php';
@@ -434,20 +434,20 @@ if (function_exists('is_feature_become_supplier_enabled') && !is_feature_become_
 <div class="supplier-landing-hero">
     <div class="supplier-hero-inner">
         <span class="supplier-badge">
-            🇱🇰 Empowering Sri Lankan Producers &amp; Artisans
+            Local businesses on AnyCart
         </span>
         <h1 class="supplier-hero-title">
-            Take Your Ceylon Products to the Global Stage
+            Become a Partner and Sell at Your Doorstep
         </h1>
         <p class="supplier-hero-desc">
-            Join AnyCart's multi-vendor export marketplace. Connect directly with international retail customers and commercial wholesale buyers in the USA, UK, Europe, Middle East, and Australia.
+            Register your shop, show products with photos and prices, and reach customers in your area. You can reserve yourname.anycart.lk and choose your colours. The page layout always stays AnyCart.
         </p>
         <div class="supplier-hero-actions">
             <a href="<?php echo BASE_URL; ?>supplier/register.php" class="btn-supplier-hero-apply">
-                <i class="fas fa-paper-plane"></i> Apply as a Supplier
+                <i class="fas fa-paper-plane"></i> Apply as a Partner
             </a>
             <a href="<?php echo BASE_URL; ?>supplier/login.php" class="btn-supplier-hero-login">
-                <i class="fas fa-sign-in-alt"></i> Supplier Portal Login
+                <i class="fas fa-sign-in-alt"></i> Partner Portal Login
             </a>
         </div>
     </div>
@@ -458,7 +458,7 @@ if (function_exists('is_feature_become_supplier_enabled') && !is_feature_become_
     <div class="supplier-section-header">
         <h2 class="supplier-section-title">Why Sell on AnyCart?</h2>
         <p class="supplier-section-subtitle">
-            A purpose-built international marketplace designed to eliminate export barriers for local entrepreneurs.
+            List your products, set your hours, and let AnyCart handle orders and delivery while you keep the same storefront customers already know.
         </p>
     </div>
 

@@ -19,7 +19,7 @@ $adjustments = $settlementDAL->getAdjustments($supplierId);
 
 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
     <div>
-        <h3 style="font-size:18px; font-weight:700; color:#1E1510; margin:0;">Financial Statements & Export Payouts</h3>
+        <h3 style="font-size:18px; font-weight:700; color:#1E1510; margin:0;">Financial Statements & Payouts</h3>
         <p style="font-size:13px; color:#64748b; margin-top:2px;">Automated 1% commission deduction, payment fees and verified bank settlements</p>
     </div>
 </div>

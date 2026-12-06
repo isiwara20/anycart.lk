@@ -3,7 +3,7 @@
  * Supplier Portal - Dashboard
  * Overview of sales, 1% commission, net earnings, pending courier uploads, products and payouts.
  */
-$pageTitle = 'Supplier Dashboard';
+$pageTitle = 'Partner Dashboard';
 $currentPage = 'dashboard';
 require_once __DIR__ . '/partials/supplier-header.php';
 require_once __DIR__ . '/../dal/OrderDAL.php';
@@ -61,7 +61,7 @@ $unsettled = $settlementDAL->getUnsettledSummary($supplierId);
                 <h3 style="font-size:22px; font-weight:700; color:#F1592A; margin-top:4px;">
                     LKR <?php echo number_format($metrics['total_commission_deducted'] ?? 0, 2); ?>
                 </h3>
-                <span style="font-size:11.5px; color:#64748b;">Lowest export rate</span>
+                <span style="font-size:11.5px; color:#64748b;">Marketplace commission</span>
             </div>
             <div class="stat-card-icon-box" style="width:44px; height:44px; border-radius:10px; background:#fef3c7; color:var(--cl-gold); display:flex; align-items:center; justify-content:center; font-size:18px;">
                 <i class="fas fa-percentage"></i>
@@ -198,16 +198,16 @@ $unsettled = $settlementDAL->getUnsettledSummary($supplierId);
                 <span style="font-weight:700; color:#d97706;"><?php echo $pendingApprovalCount; ?></span>
             </div>
             <div style="margin-top:18px;">
-                <a href="add-product.php" class="btn-gold" style="width:100%; justify-content:center; box-sizing:border-box;">
-                    <i class="fas fa-plus-circle"></i> Add New Export Product
+                <a href="<?php echo BASE_URL; ?>supplier/add-product.php" class="btn-gold" style="width:100%; justify-content:center; box-sizing:border-box;">
+                    <i class="fas fa-plus-circle"></i> Add New Product
                 </a>
             </div>
         </div>
 
-        <!-- Export Guidelines Card -->
+        <!-- Partner Guidelines Card -->
         <div style="background:linear-gradient(135deg, #fdfbf7 0%, #fef3c7 100%); border:1px solid #fde68a; border-radius:12px; padding:20px;">
             <h4 style="font-size:14px; font-weight:700; color:#92400e; margin-bottom:8px;">
-                <i class="fas fa-stamp" style="margin-right:6px;"></i> AnyCart Export Rules
+                <i class="fas fa-stamp" style="margin-right:6px;"></i> AnyCart Partner Rules
             </h4>
             <ul style="font-size:12.5px; color:#78350f; padding-left:18px; line-height:1.6; margin:0;">
                 <li>Orders remain in <strong>Pending</strong> until courier waybill/receipt is uploaded.</li>
