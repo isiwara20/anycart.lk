@@ -723,7 +723,7 @@ unset($_SESSION['application_submitted']);
         <!-- LEFT COLUMN: Image Panel (Visible on Bigger Screens Only) -->
         <aside class="supplier-left-panel">
             <div class="supplier-img-box">
-                <img src="<?php echo BASE_URL; ?>assets/images/cinnamon-export-b2b.png" alt="AnyCart Partner Network" class="supplier-hero-img" loading="lazy">
+                <img src="<?php echo BASE_URL; ?>assets/images/cinnamon-export-b2b.webp" alt="AnyCart Partner Network" class="supplier-hero-img" loading="lazy">
                 <div class="supplier-img-overlay">
                     <div class="supplier-img-title">Sell Local Products on AnyCart</div>
                     <div class="supplier-img-sub">Open a partner store on your own anycart.lk address, in your colours, on the same AnyCart shop.</div>
