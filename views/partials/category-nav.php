@@ -65,7 +65,7 @@ $firstFive = array_slice($navCategories, 0, 5);
     <div class="container category-nav-content">
         <div class="all-categories-wrapper">
             <button class="all-categories-btn" id="allCatBtn" type="button" aria-expanded="false" aria-haspopup="true">
-                <i class="fas fa-bars"></i> <span>All Categories</span> <i class="fas fa-chevron-down cat-arrow"></i>
+                <i class="fas fa-bars"></i> <span><?php echo htmlspecialchars(t('all_categories')); ?></span> <i class="fas fa-chevron-down cat-arrow"></i>
             </button>
             <!-- Mega Dropdown -->
             <div class="all-categories-dropdown" id="allCatDropdown">
@@ -75,7 +75,7 @@ $firstFive = array_slice($navCategories, 0, 5);
                         <?php foreach ($navCategories as $index => $navCat): ?>
                         <li data-cat-id="<?php echo $navCat['id']; ?>" class="<?php echo $index === 0 ? 'active' : ''; ?>">
                             <a href="<?php echo BASE_URL; ?>shop.php?category=<?php echo htmlspecialchars($navCat['slug']); ?>">
-                                <span><?php echo htmlspecialchars($navCat['name']); ?></span>
+                                <span><?php echo htmlspecialchars(t_category($navCat['name'])); ?></span>
                                 <i class="fas fa-chevron-right"></i>
                             </a>
                         </li>
@@ -105,7 +105,7 @@ $firstFive = array_slice($navCategories, 0, 5);
                                     <?php endforeach; ?>
                                 <?php endif; ?>
                             <?php else: ?>
-                                <li class="no-products"><span>No items in this category</span></li>
+                                <li class="no-products"><span><?php echo htmlspecialchars(t('no_items_category')); ?></span></li>
                             <?php endif; ?>
                         </ul>
                         <?php endforeach; ?>

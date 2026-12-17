@@ -74,9 +74,10 @@ $paymentStatusInfo = $paymentStatusLabels[$paymentStatus] ?? ['label' => ucfirst
 // Delivery method label
 $deliveryMethod = strtolower((string)($order['delivery_method'] ?? 'standard'));
 $deliveryLabels = [
-    'standard' => 'Standard Islandwide Courier (2 - 4 Business Days)',
-    'express'  => 'Priority Express Courier (1 - 2 Business Days)',
-    'export'   => 'International Air Freight Express (5 - 8 Days)',
+    'deniyaya_local' => 'Delivery available within 10 KM of Deniyaya.',
+    'standard'       => 'Delivery available within 10 KM of Deniyaya.',
+    'express'        => 'Delivery available within 10 KM of Deniyaya.',
+    'export'         => 'International Air Freight Express (5 - 8 Days)',
 ];
 $deliveryLabel = $deliveryLabels[$deliveryMethod] ?? ucwords(str_replace('_', ' ', $deliveryMethod));
 
@@ -886,9 +887,9 @@ body {
             <div class="order-meta-info">
                 <?php if ($orderNumber): ?>
                 <div class="order-number-pill">
-                    <span class="order-number-label">Order Reference</span>
+                    <span class="order-number-label"><?php echo htmlspecialchars(t('order_reference')); ?></span>
                     <span class="order-number-val" id="orderNumberVal"><?php echo htmlspecialchars($orderNumber); ?></span>
-                    <button type="button" class="order-copy-btn" title="Copy Order Number" onclick="copyOrderNumber()">
+                    <button type="button" class="order-copy-btn" title="<?php echo htmlspecialchars(t('copy_reference')); ?>" onclick="copyOrderNumber()">
                         <i class="fas fa-copy"></i>
                     </button>
                 </div>
@@ -932,20 +933,20 @@ body {
 
                 <div class="timeline-step completed">
                     <div class="timeline-step-icon"><i class="fas fa-check"></i></div>
-                    <h4 class="timeline-step-title">Order Placed</h4>
-                    <p class="timeline-step-desc">Received &amp; Verified</p>
+                    <h4 class="timeline-step-title"><?php echo htmlspecialchars(t('order_placed')); ?></h4>
+                    <p class="timeline-step-desc"><?php echo htmlspecialchars(t_status('confirmed')); ?></p>
                 </div>
 
                 <div class="timeline-step active">
                     <div class="timeline-step-icon"><i class="fas fa-boxes-packing"></i></div>
-                    <h4 class="timeline-step-title">Processing</h4>
-                    <p class="timeline-step-desc">Harvest &amp; Grade Check</p>
+                    <h4 class="timeline-step-title"><?php echo htmlspecialchars(t('processing')); ?></h4>
+                    <p class="timeline-step-desc"><?php echo htmlspecialchars(t_status('processing')); ?></p>
                 </div>
 
                 <div class="timeline-step">
                     <div class="timeline-step-icon"><i class="fas fa-truck"></i></div>
-                    <h4 class="timeline-step-title">In Transit</h4>
-                    <p class="timeline-step-desc">Handed to Express Courier</p>
+                    <h4 class="timeline-step-title"><?php echo htmlspecialchars(t_status('in_transit')); ?></h4>
+                    <p class="timeline-step-desc"><?php echo htmlspecialchars(t('delivery_10km_notice')); ?></p>
                 </div>
 
                 <div class="timeline-step">
@@ -999,29 +1000,36 @@ body {
                 <!-- Price Summary -->
                 <div class="price-summary-table">
                     <div class="price-summary-row">
-                        <span>Items Subtotal</span>
+                        <span><?php echo htmlspecialchars(t('subtotal')); ?></span>
                         <span><?php echo format_price($order['subtotal']); ?></span>
                     </div>
 
                     <?php if ((float)($order['discount'] ?? 0) > 0): ?>
                     <div class="price-summary-row" style="color:#16a34a;">
-                        <span>Promotional Discount <?php echo !empty($order['coupon_code']) ? '(' . htmlspecialchars($order['coupon_code']) . ')' : ''; ?></span>
+                        <span><?php echo htmlspecialchars(t('applicable_discounts')); ?> <?php echo !empty($order['coupon_code']) ? '(' . htmlspecialchars($order['coupon_code']) . ')' : ''; ?></span>
                         <span>-<?php echo format_price($order['discount']); ?></span>
                     </div>
                     <?php endif; ?>
 
                     <div class="price-summary-row">
-                        <span>Shipping &amp; Delivery Fee</span>
+                        <span><?php echo htmlspecialchars(t('delivery_fee')); ?></span>
                         <span>
                             <?php 
                             $fee = (float)($order['delivery_fee'] ?? 0);
-                            echo $fee > 0 ? format_price($fee) : '<strong style="color:#16a34a;">FREE</strong>';
+                            echo $fee > 0 ? format_price($fee) : '<strong style="color:#16a34a;">' . htmlspecialchars(t('free')) . '</strong>';
                             ?>
                         </span>
                     </div>
 
+                    <?php if ((float)($order['additional_charges'] ?? 0) > 0): ?>
+                    <div class="price-summary-row">
+                        <span><?php echo htmlspecialchars(t('additional_charges')); ?></span>
+                        <span><?php echo format_price((float)$order['additional_charges']); ?></span>
+                    </div>
+                    <?php endif; ?>
+
                     <div class="price-summary-row total-row">
-                        <span>Grand Total Payable</span>
+                        <span><?php echo htmlspecialchars(t('final_total')); ?></span>
                         <span class="price-total-val"><?php echo format_price($order['total']); ?></span>
                     </div>
                 </div>

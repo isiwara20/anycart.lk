@@ -25,10 +25,16 @@ class ServiceRequestDAL
 
         $stmt = $this->db->prepare("INSERT INTO service_requests (
             request_number, type, user_id, customer_name, phone, email, title, details,
-            pickup_address, dropoff_address, budget, preferred_date, status
+            quantity, shop_name, product_url,
+            pickup_address, dropoff_address, delivery_lat, delivery_lng, location_pin_url,
+            recipient_name, recipient_phone, parcel_weight, parcel_size, is_fragile,
+            budget, preferred_date, status
         ) VALUES (
             :request_number, :type, :user_id, :customer_name, :phone, :email, :title, :details,
-            :pickup_address, :dropoff_address, :budget, :preferred_date, 'pending'
+            :quantity, :shop_name, :product_url,
+            :pickup_address, :dropoff_address, :delivery_lat, :delivery_lng, :location_pin_url,
+            :recipient_name, :recipient_phone, :parcel_weight, :parcel_size, :is_fragile,
+            :budget, :preferred_date, 'pending'
         )");
         $stmt->execute([
             ':request_number' => $number,
@@ -39,8 +45,19 @@ class ServiceRequestDAL
             ':email' => trim((string)($data['email'] ?? '')) ?: null,
             ':title' => trim((string)$data['title']),
             ':details' => trim((string)$data['details']),
+            ':quantity' => max(1, (int)($data['quantity'] ?? 1)),
+            ':shop_name' => trim((string)($data['shop_name'] ?? '')) ?: null,
+            ':product_url' => trim((string)($data['product_url'] ?? '')) ?: null,
             ':pickup_address' => trim((string)($data['pickup_address'] ?? '')) ?: null,
             ':dropoff_address' => trim((string)($data['dropoff_address'] ?? '')) ?: null,
+            ':delivery_lat' => isset($data['delivery_lat']) && is_numeric($data['delivery_lat']) ? (float)$data['delivery_lat'] : null,
+            ':delivery_lng' => isset($data['delivery_lng']) && is_numeric($data['delivery_lng']) ? (float)$data['delivery_lng'] : null,
+            ':location_pin_url' => trim((string)($data['location_pin_url'] ?? '')) ?: null,
+            ':recipient_name' => trim((string)($data['recipient_name'] ?? '')) ?: null,
+            ':recipient_phone' => trim((string)($data['recipient_phone'] ?? '')) ?: null,
+            ':parcel_weight' => trim((string)($data['parcel_weight'] ?? '')) ?: null,
+            ':parcel_size' => trim((string)($data['parcel_size'] ?? '')) ?: null,
+            ':is_fragile' => !empty($data['is_fragile']) ? 1 : 0,
             ':budget' => trim((string)($data['budget'] ?? '')) ?: null,
             ':preferred_date' => !empty($data['preferred_date']) ? $data['preferred_date'] : null,
         ]);
@@ -49,6 +66,14 @@ class ServiceRequestDAL
             'id' => (int)$this->db->lastInsertId(),
             'request_number' => $number,
         ];
+    }
+
+    public function getByRequestNumber(string $requestNumber): ?array
+    {
+        $stmt = $this->db->prepare("SELECT * FROM service_requests WHERE UPPER(request_number) = UPPER(:num) LIMIT 1");
+        $stmt->execute([':num' => trim($requestNumber)]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $row ?: null;
     }
 
     public function getAll(?string $type = null): array
@@ -67,7 +92,7 @@ class ServiceRequestDAL
 
     public function updateStatus(int $id, string $status, string $notes): bool
     {
-        $allowed = ['pending', 'confirmed', 'in_progress', 'completed', 'cancelled'];
+        $allowed = ['pending', 'quoted', 'approved', 'confirmed', 'picked_up', 'in_progress', 'in_transit', 'delivered', 'completed', 'cancelled'];
         if (!in_array($status, $allowed, true)) {
             return false;
         }
@@ -76,6 +101,29 @@ class ServiceRequestDAL
             ':status' => $status,
             ':notes' => $notes,
             ':id' => $id,
+        ]);
+    }
+
+    public function setQuotation(int $id, float $productPrice, float $deliveryFee, string $notes = ''): bool
+    {
+        $stmt = $this->db->prepare("UPDATE service_requests SET quoted_product_price = :pp, quoted_delivery_fee = :df, status = 'quoted', customer_approval = 'pending', admin_notes = :notes WHERE id = :id");
+        return $stmt->execute([
+            ':pp' => $productPrice,
+            ':df' => $deliveryFee,
+            ':notes' => $notes,
+            ':id' => $id,
+        ]);
+    }
+
+    public function respondQuotation(string $requestNumber, string $decision): bool
+    {
+        $decision = $decision === 'approve' ? 'approved' : 'cancelled';
+        $newStatus = $decision === 'approved' ? 'approved' : 'cancelled';
+        $stmt = $this->db->prepare("UPDATE service_requests SET customer_approval = :app, status = :st WHERE UPPER(request_number) = UPPER(:num)");
+        return $stmt->execute([
+            ':app' => $decision,
+            ':st' => $newStatus,
+            ':num' => trim($requestNumber),
         ]);
     }
 }

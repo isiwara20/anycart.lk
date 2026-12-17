@@ -6,15 +6,42 @@ require_once __DIR__ . '/../dal/CouponDAL.php';
 require_once __DIR__ . '/../dal/AddressDAL.php';
 require_once __DIR__ . '/../helpers/payment.php';
 
-// Must be logged in (before any HTML output)
-if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true || (isset($_SESSION['is_admin']) && $_SESSION['is_admin'])) {
-    $_SESSION['redirect_after_login'] = BASE_URL . 'checkout.php';
-    header('Location: ' . BASE_URL . 'login.php');
+$isLoggedIn = anycart_is_customer_logged_in();
+$isGuest = !$isLoggedIn;
+$userId = $isLoggedIn ? (int)$_SESSION['user_id'] : 0;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['selected_items']) && is_array($_POST['selected_items'])) {
+    $selectedKeys = [];
+    foreach ($_POST['selected_items'] as $rawKey) {
+        $rawKey = trim((string)$rawKey);
+        if (preg_match('/^\d+_\d+$/', $rawKey)) {
+            $selectedKeys[] = $rawKey;
+        }
+    }
+    if (!empty($selectedKeys)) {
+        $_SESSION['checkout_selected_items'] = array_values(array_unique($selectedKeys));
+    } else {
+        unset($_SESSION['checkout_selected_items']);
+    }
+    header('Location: ' . BASE_URL . 'checkout.php', true, 303);
     exit;
 }
 
 $cartDAL = new CartDAL();
-$cartItems = $cartDAL->getByUser($_SESSION['user_id']);
+$cartItems = $isLoggedIn ? $cartDAL->getByUser($userId) : anycart_guest_cart_items();
+
+if (!empty($_SESSION['checkout_selected_items']) && is_array($_SESSION['checkout_selected_items'])) {
+    $selectedMap = array_flip($_SESSION['checkout_selected_items']);
+    $filteredItems = array_values(array_filter($cartItems, function ($item) use ($selectedMap) {
+        $key = (int)$item['product_id'] . '_' . (int)($item['variation_id'] ?? 0);
+        return isset($selectedMap[$key]);
+    }));
+    if (!empty($filteredItems)) {
+        $cartItems = $filteredItems;
+    } else {
+        unset($_SESSION['checkout_selected_items']);
+    }
+}
 
 // Redirect to cart if empty (before any HTML output)
 if (empty($cartItems)) {
@@ -24,33 +51,35 @@ if (empty($cartItems)) {
 
 require_once __DIR__ . '/partials/header.php';
 
-$subtotal = 0;
+$subtotal = 0.0;
 foreach ($cartItems as $item) {
-    $subtotal += $item['price'] * $item['quantity'];
+    $subtotal += (float)$item['price'] * (int)$item['quantity'];
 }
 
-// Calculate discount
-$discount = 0;
-$appliedCode = $_SESSION['applied_coupon'] ?? '';
-if (!empty($appliedCode)) {
+// Promotional discounts are NEVER applied to guest checkout orders
+$discount = 0.0;
+$appliedCode = $isLoggedIn ? ($_SESSION['applied_coupon'] ?? '') : '';
+if ($isLoggedIn && !empty($appliedCode)) {
     try {
         $couponDAL = new CouponDAL();
         $result = $couponDAL->validateCoupon($appliedCode, $subtotal);
         if ($result['valid']) {
-            $discount = $result['discount'];
+            $discount = (float)$result['discount'];
         }
     } catch (Exception $e) {}
 }
 
-$deliveryMethod = 'standard';
+$deliveryMethod = 'deniyaya_local';
 $cartCount = count($cartItems);
 
-// Fetch saved addresses
+// Fetch saved addresses (registered customers only)
 $savedAddresses = [];
-try {
-    $addressDAL = new AddressDAL();
-    $savedAddresses = $addressDAL->getByUser($_SESSION['user_id']);
-} catch (Exception $e) {}
+if ($isLoggedIn) {
+    try {
+        $addressDAL = new AddressDAL();
+        $savedAddresses = $addressDAL->getByUser($userId);
+    } catch (Exception $e) {}
+}
 $hasAddresses = !empty($savedAddresses);
 
 // Fetch payment method settings
@@ -58,25 +87,28 @@ require_once __DIR__ . '/../dal/SiteSettingsDAL.php';
 $settingsDAL = new SiteSettingsDAL();
 $codEnabled = $settingsDAL->get('payment_cod_enabled', '1') === '1';
 $cardEnabled = $settingsDAL->get('payment_card_enabled', '1') === '1';
-$onlinePaymentEnabled = $cardEnabled && !empty(ezymart_payment_available_gateways());
+$onlinePaymentEnabled = $isLoggedIn && $cardEnabled && !empty(ezymart_payment_available_gateways());
 
 // Fetch ordering process settings
 $placeOrderEnabled = $settingsDAL->get('checkout_place_order_enabled', '1') === '1';
 $whatsappOrderEnabled = $settingsDAL->get('checkout_whatsapp_order_enabled', '1') === '1';
-// Fallback: if both disabled, enable place order as default
 if (!$placeOrderEnabled && !$whatsappOrderEnabled) {
     $placeOrderEnabled = true;
 }
 
-// Delivery fee from settings
+// Deniyaya 10 KM delivery pricing & breakdown
+$deliveryCfg = anycart_delivery_config();
+$deliveryBreakdown = anycart_calculate_delivery_breakdown($cartItems, null, $isGuest, $subtotal);
+$deliveryFee = (float)$deliveryBreakdown['delivery_fee'];
+$additionalCharges = (float)$deliveryBreakdown['additional_charges'];
+$total = max(0.0, $subtotal - $discount + $deliveryFee + $additionalCharges);
+$submissionToken = bin2hex(random_bytes(16));
+
 require_once __DIR__ . '/../dal/ShippingRatesDAL.php';
 require_once __DIR__ . '/../helpers/sri_lanka_locations.php';
 $shippingDAL = new ShippingRatesDAL();
 $shippingCountries = $shippingDAL->getEnabledCountries();
 $shippingFeeMap = $shippingDAL->getFeeMapForCheckout();
-$defaultCountry = ShippingRatesDAL::SRI_LANKA_CODE;
-$deliveryFee = $shippingDAL->calculateFee($defaultCountry, $subtotal);
-$total = $subtotal - $discount + $deliveryFee;
 
 $checkoutError = $_SESSION['checkout_error'] ?? '';
 unset($_SESSION['checkout_error']);
@@ -221,11 +253,16 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
     .checkout-title { font-size: 1.3rem; }
     .checkout-section { padding: 20px 0 40px; }
     .checkout-section .container { padding: 0 12px; }
+    .checkout-form-section { padding: 18px; border-radius: 12px; }
     .checkout-form-card { padding: 18px; border-radius: 12px; }
-    .checkout-summary { border-radius: 12px; }
+    .checkout-summary { border-radius: 12px; padding: 18px; }
     .checkout-summary-body { padding: 18px; }
     .checkout-address-card { padding: 12px; }
-    .btn-place-order { font-size: 14px; padding: 14px; }
+    .btn-place-order, .btn-whatsapp-order { font-size: 14px; padding: 14px; white-space: normal; line-height: 1.35; }
+}
+@media (max-width: 480px) {
+    .payment-option, .delivery-option { padding: 12px; gap: 10px; }
+    .checkout-item { gap: 10px; }
 }
 
 /* Checkout Address Selection */
@@ -287,50 +324,73 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
                     <div class="checkout-form-section">
                         <div class="section-header">
                             <span class="section-number">1</span>
-                            <h3>Billing & Delivery Information</h3>
+                            <h3><?php echo htmlspecialchars($isGuest ? t('guest_checkout') : t('customer_details')); ?></h3>
+                        </div>
+
+                        <div style="background:#FFF6F2;border:1px solid #F3D7C8;border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:12.5px;color:#7c2d12;display:flex;align-items:center;gap:8px;">
+                            <i class="fas fa-map-marker-alt" style="color:#F1592A;"></i>
+                            <strong><?php echo htmlspecialchars(t('delivery_10km_notice')); ?></strong>
                         </div>
 
                         <div class="checkout-form-row">
                             <div class="checkout-form-group">
-                                <label>Full Name <span class="required">*</span></label>
+                                <label><?php echo htmlspecialchars(t('full_name')); ?> <span class="required">*</span></label>
                                 <div class="checkout-input-wrap">
                                     <i class="fas fa-user"></i>
-                                    <input type="text" name="full_name" placeholder="Enter your full name" value="<?php echo htmlspecialchars($_SESSION['user_name'] ?? ''); ?>" required>
+                                    <input type="text" name="full_name" id="checkout_full_name" placeholder="<?php echo htmlspecialchars(t('full_name')); ?>" value="<?php echo htmlspecialchars($_SESSION['user_name'] ?? ''); ?>" required>
                                 </div>
+                                <small class="field-err-msg" id="err_full_name" style="color:#dc2626;font-size:11.5px;display:none;"></small>
                             </div>
                             <div class="checkout-form-group">
-                                <label>Mobile Number <span class="required">*</span></label>
+                                <label><?php echo htmlspecialchars(t('primary_phone')); ?> <span class="required">*</span></label>
                                 <div class="checkout-input-wrap">
                                     <i class="fas fa-phone"></i>
                                     <input type="tel" name="phone" id="checkout_phone" placeholder="07X XXX XXXX" required>
                                 </div>
+                                <small class="field-err-msg" id="err_phone" style="color:#dc2626;font-size:11.5px;display:none;"></small>
                             </div>
                         </div>
 
                         <div class="checkout-form-row">
                             <div class="checkout-form-group">
-                                <label>Email Address</label>
+                                <label><?php echo htmlspecialchars(t('alt_phone')); ?> <?php if ($isGuest): ?><span class="required">*</span><?php endif; ?></label>
+                                <div class="checkout-input-wrap">
+                                    <i class="fas fa-phone-alt"></i>
+                                    <input type="tel" name="alt_phone" id="checkout_alt_phone" placeholder="07X XXX XXXX" <?php echo $isGuest ? 'required' : ''; ?>>
+                                </div>
+                                <small class="field-err-msg" id="err_alt_phone" style="color:#dc2626;font-size:11.5px;display:none;"></small>
+                            </div>
+                            <div class="checkout-form-group">
+                                <label><?php echo htmlspecialchars(t('email_address')); ?></label>
                                 <div class="checkout-input-wrap">
                                     <i class="fas fa-envelope"></i>
-                                    <input type="email" name="email" placeholder="your@email.com" value="<?php echo htmlspecialchars($_SESSION['user_email'] ?? ''); ?>" readonly style="color:#888; cursor:not-allowed;">
+                                    <input type="email" name="email" placeholder="your@email.com" value="<?php echo htmlspecialchars($_SESSION['user_email'] ?? ''); ?>" <?php echo $isLoggedIn ? 'readonly style="color:#888; cursor:not-allowed;"' : ''; ?>>
                                 </div>
                             </div>
                         </div>
 
+                        <input type="hidden" name="shipping_country" id="shipping_country" value="LK">
+                        <input type="hidden" name="submission_token" id="submission_token" value="<?php echo htmlspecialchars($submissionToken); ?>">
+                        <input type="hidden" name="delivery_lat" id="delivery_lat" value="">
+                        <input type="hidden" name="delivery_lng" id="delivery_lng" value="">
+                        <input type="hidden" name="delivery_distance_km" id="delivery_distance_km" value="">
+
                         <div class="checkout-form-group">
-                            <label>Delivery Country <span class="required">*</span></label>
-                            <div class="checkout-input-wrap">
-                                <i class="fas fa-globe"></i>
-                                <select name="shipping_country" id="shipping_country" required>
-                                    <option value="LK">🇱🇰 Sri Lanka</option>
-                                    <?php foreach ($shippingCountries as $country): ?>
-                                    <option value="<?php echo htmlspecialchars($country['code']); ?>">
-                                        <?php echo htmlspecialchars(trim(($country['flag'] ?? '') . ' ' . $country['name'])); ?>
-                                    </option>
-                                    <?php endforeach; ?>
-                                </select>
+                            <label><?php echo htmlspecialchars(t('delivery_location_pin')); ?> <?php if ($isGuest): ?><span class="required">*</span><?php endif; ?></label>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                                <button type="button" id="btnUseGps" onclick="captureGpsLocation()" style="padding:9px 14px;border-radius:9px;border:1.5px solid #F1592A;background:#FFF6F2;color:#D4471B;font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+                                    <i class="fas fa-crosshairs"></i> <?php echo htmlspecialchars(t('use_my_gps')); ?>
+                                </button>
+                                <span id="distanceBadge" style="display:none;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;font-size:12px;font-weight:600;"></span>
                             </div>
-                            <p class="checkout-country-note" id="shippingCountryNote">Sri Lanka orders may qualify for free delivery above the store threshold.</p>
+                            <div class="checkout-input-wrap">
+                                <i class="fas fa-map-pin"></i>
+                                <input type="text" name="location_pin_url" id="location_pin_url" placeholder="https://maps.google.com/?q=6.3422,80.5567 or 6.3422, 80.5567" oninput="handleLocationPinInput(this.value)" <?php echo $isGuest ? 'required' : ''; ?>>
+                            </div>
+                            <small class="field-err-msg" id="err_location_pin_url" style="color:#dc2626;font-size:11.5px;display:none;"></small>
+                            <div id="outOfRangeBanner" style="display:none;margin-top:8px;padding:10px 12px;border-radius:9px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:12.5px;font-weight:600;">
+                                <i class="fas fa-exclamation-triangle"></i> <?php echo htmlspecialchars(t('delivery_out_of_range')); ?>
+                            </div>
                         </div>
 
                         <!-- Address Selection -->
@@ -383,11 +443,11 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
 
                             <div class="checkout-form-row checkout-sl-fields" id="checkoutSlFields">
                                 <div class="checkout-form-group">
-                                    <label>Province <span class="required">*</span></label>
+                                    <label><?php echo htmlspecialchars(t('province')); ?> <span class="required">*</span></label>
                                     <div class="checkout-input-wrap">
                                         <i class="fas fa-map"></i>
                                         <select id="checkout_province_sl" <?php echo $hasAddresses ? '' : 'required'; ?>>
-                                            <option value="">Select your province</option>
+                                            <option value=""><?php echo htmlspecialchars(t('select_province')); ?></option>
                                             <?php foreach ($slProvinces as $province): ?>
                                             <option value="<?php echo htmlspecialchars($province); ?>"><?php echo htmlspecialchars($province); ?></option>
                                             <?php endforeach; ?>
@@ -395,11 +455,11 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
                                     </div>
                                 </div>
                                 <div class="checkout-form-group">
-                                    <label>Town / City <span class="required">*</span></label>
+                                    <label><?php echo htmlspecialchars(t('town_city')); ?> <span class="required">*</span></label>
                                     <div class="checkout-input-wrap">
                                         <i class="fas fa-city"></i>
                                         <select id="checkout_city_sl" <?php echo $hasAddresses ? 'disabled' : 'disabled'; ?>>
-                                            <option value="">Select province first</option>
+                                            <option value=""><?php echo htmlspecialchars(t('select_province_first')); ?></option>
                                         </select>
                                     </div>
                                 </div>
@@ -425,26 +485,26 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
                             <input type="hidden" name="city" id="checkout_city_hidden" value="">
 
                             <div class="checkout-form-group">
-                                <label>Postal Code</label>
+                                <label><?php echo htmlspecialchars(t('postal_code')); ?></label>
                                 <div class="checkout-input-wrap">
                                     <i class="fas fa-mail-bulk"></i>
-                                    <input type="text" name="postal_code" id="checkout_postal" placeholder="Enter postal code">
+                                    <input type="text" name="postal_code" id="checkout_postal" placeholder="<?php echo htmlspecialchars(t('postal_code')); ?>">
                                 </div>
                             </div>
 
                             <div class="checkout-form-group">
-                                <label>Address Line 1 <span class="required">*</span></label>
+                                <label><?php echo htmlspecialchars(t('address_line_1')); ?> <span class="required">*</span></label>
                                 <div class="checkout-input-wrap">
                                     <i class="fas fa-home"></i>
-                                    <input type="text" name="address_1" id="checkout_address1" placeholder="House No, Street, Area" <?php echo $hasAddresses ? '' : 'required'; ?>>
+                                    <input type="text" name="address_1" id="checkout_address1" placeholder="<?php echo htmlspecialchars(t('delivery_address')); ?>" <?php echo $hasAddresses ? '' : 'required'; ?>>
                                 </div>
                             </div>
 
                             <div class="checkout-form-group">
-                                <label>Address Line 2 (Optional)</label>
+                                <label><?php echo htmlspecialchars(t('address_line_2')); ?></label>
                                 <div class="checkout-input-wrap">
                                     <i class="fas fa-building"></i>
-                                    <input type="text" name="address_2" placeholder="Apartment, Suite, Floor, etc.">
+                                    <input type="text" name="address_2" placeholder="<?php echo htmlspecialchars(t('address_line_2')); ?>">
                                 </div>
                             </div>
 
@@ -456,10 +516,10 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
                         </div>
 
                         <div class="checkout-form-group" style="margin-top:16px;">
-                            <label>Order Notes (Optional)</label>
+                            <label><?php echo htmlspecialchars(t('order_notes')); ?></label>
                             <div class="checkout-input-wrap">
                                 <i class="fas fa-sticky-note"></i>
-                                <textarea name="notes" placeholder="Any special instructions for delivery"></textarea>
+                                <textarea name="notes" placeholder="<?php echo htmlspecialchars(t('order_notes')); ?>"></textarea>
                             </div>
                         </div>
                     </div>
@@ -468,18 +528,18 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
                     <div class="checkout-form-section">
                         <div class="section-header">
                             <span class="section-number">2</span>
-                            <h3>Delivery Method</h3>
+                            <h3><?php echo htmlspecialchars(t('delivery_fee')); ?></h3>
                         </div>
 
                         <label class="delivery-option selected" id="deliveryOptionStandard">
                             <div class="delivery-option-icon"><i class="fas fa-truck"></i></div>
                             <div class="delivery-option-info">
-                                <strong id="deliveryMethodTitle">Standard Delivery</strong>
-                                <span id="deliveryMethodDesc">Delivered within 1 - 3 working days (Sri Lanka)</span>
+                                <strong id="deliveryMethodTitle"><?php echo htmlspecialchars(t('delivery_10km_notice')); ?></strong>
+                                <span id="deliveryMethodDesc"><?php echo htmlspecialchars(t('delivery_area_banner')); ?></span>
                             </div>
-                            <span class="delivery-option-price" id="deliveryOptionPrice"><?php echo $deliveryFee === 0 ? 'FREE' : format_price($deliveryFee); ?></span>
+                            <span class="delivery-option-price" id="deliveryOptionPrice"><?php echo $deliveryFee == 0 ? htmlspecialchars(t('free')) : format_price($deliveryFee); ?></span>
                             <div class="delivery-option-radio"></div>
-                            <input type="radio" name="delivery_method" value="standard" checked style="display:none;">
+                            <input type="radio" name="delivery_method" value="deniyaya_local" checked style="display:none;">
                         </label>
                     </div>
 
@@ -487,7 +547,7 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
                     <div class="checkout-form-section">
                         <div class="section-header">
                             <span class="section-number">3</span>
-                            <h3>Payment Method</h3>
+                            <h3><?php echo htmlspecialchars(t('payment_method')); ?></h3>
                         </div>
 
                         <?php $firstEnabled = true; ?>
@@ -496,8 +556,8 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
                         <label class="payment-option <?php echo $firstEnabled ? 'selected' : ''; ?>" onclick="selectPayment(this)">
                             <div class="payment-option-icon"><i class="fas fa-money-bill-wave"></i></div>
                             <div class="payment-option-info">
-                                <strong>Cash on Delivery</strong>
-                                <span>Pay in cash when you receive your order</span>
+                                <strong><?php echo htmlspecialchars(t('cash_on_delivery')); ?></strong>
+                                <span><?php echo htmlspecialchars(t('cash_on_delivery')); ?></span>
                             </div>
                             <div class="payment-option-radio"></div>
                             <input type="radio" name="payment_method" value="cod" <?php echo $firstEnabled ? 'checked' : ''; ?> style="display:none;">
@@ -544,18 +604,18 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
 
                 <!-- Right: Order Summary -->
                 <div class="checkout-summary">
-                    <h3><i class="fas fa-shopping-bag"></i> Order Summary</h3>
+                    <h3><i class="fas fa-shopping-bag"></i> <?php echo htmlspecialchars(t('order_summary')); ?></h3>
 
                     <?php foreach ($cartItems as $item): ?>
                     <div class="checkout-item">
                         <?php if ($item['image']): ?>
                         <img src="<?php echo htmlspecialchars(media_image_url($item['image'])); ?>" alt="" class="checkout-item-img">
                         <?php else: ?>
-                        <div class="checkout-item-img" style="display:flex; align-items:center; justify-content:center; background:#f8f8f8; color:#ccc;"><i class="fas fa-tshirt"></i></div>
+                        <div class="checkout-item-img" style="display:flex; align-items:center; justify-content:center; background:#f8f8f8; color:#ccc;"><i class="fas fa-shopping-bag"></i></div>
                         <?php endif; ?>
                         <div class="checkout-item-info">
                             <h4><?php echo htmlspecialchars($item['name']); ?></h4>
-                            <span>Qty: <?php echo $item['quantity']; ?></span>
+                            <span><?php echo htmlspecialchars(t('quantity')); ?>: <?php echo $item['quantity']; ?> × <?php echo format_price($item['price']); ?></span>
                         </div>
                         <span class="checkout-item-price"><?php echo format_price($item['price'] * $item['quantity']); ?></span>
                     </div>
@@ -563,21 +623,23 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
 
                     <div class="checkout-totals">
                         <div class="checkout-total-row">
-                            <span>Subtotal (<?php echo $cartCount; ?> Items)</span>
+                            <span><?php echo htmlspecialchars(t('subtotal')); ?> (<?php echo $cartCount; ?>)</span>
                             <strong><?php echo format_price($subtotal); ?></strong>
                         </div>
-                        <?php if ($discount > 0): ?>
+                        <div class="checkout-total-row">
+                            <span><?php echo htmlspecialchars(t('delivery_fee')); ?></span>
+                            <strong id="deliveryFeeDisplay"><?php echo $deliveryFee == 0 ? htmlspecialchars(t('free')) : format_price($deliveryFee); ?></strong>
+                        </div>
+                        <div class="checkout-total-row">
+                            <span><?php echo htmlspecialchars(t('additional_charges')); ?></span>
+                            <strong id="additionalChargesDisplay"><?php echo format_price($additionalCharges); ?></strong>
+                        </div>
                         <div class="checkout-total-row discount">
-                            <span>Discount</span>
+                            <span><?php echo htmlspecialchars(t('applicable_discounts')); ?></span>
                             <strong>- <?php echo format_price($discount); ?></strong>
                         </div>
-                        <?php endif; ?>
-                        <div class="checkout-total-row">
-                            <span>Delivery Fee</span>
-                            <strong id="deliveryFeeDisplay"><?php echo $deliveryFee === 0 ? 'FREE' : format_price($deliveryFee); ?></strong>
-                        </div>
                         <div class="checkout-total-row grand-total">
-                            <span>Total</span>
+                            <span><?php echo htmlspecialchars(t('final_total')); ?></span>
                             <strong id="grandTotalDisplay"><?php echo format_price($total); ?></strong>
                         </div>
                     </div>
@@ -588,8 +650,8 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
                     <input type="hidden" name="total" id="totalInput" value="<?php echo $total; ?>">
 
                     <?php if ($placeOrderEnabled): ?>
-                    <button type="submit" class="btn-place-order">
-                        Place Order <i class="fas fa-arrow-right"></i>
+                    <button type="submit" class="btn-place-order" id="btnPlaceOrderMain">
+                        <?php echo htmlspecialchars(t('place_order')); ?> <i class="fas fa-arrow-right"></i>
                     </button>
                     <?php endif; ?>
 
@@ -598,10 +660,19 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
                     <?php endif; ?>
 
                     <?php if ($whatsappOrderEnabled): ?>
-                    <a href="#" class="btn-whatsapp-order" onclick="placeOrderWhatsApp(event)" style="margin-top: 18px;">
-                        <i class="fab fa-whatsapp"></i> Place Order with WhatsApp
+                    <a href="#" class="btn-whatsapp-order" id="btnWhatsAppOrder" onclick="placeOrderWhatsApp(event)" style="margin-top: 12px;">
+                        <i class="fab fa-whatsapp"></i> <?php echo htmlspecialchars(t('order_via_whatsapp')); ?>
                     </a>
+                    <p style="font-size:11.5px;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:8px 10px;margin-top:10px;line-height:1.45;">
+                        <i class="fas fa-info-circle"></i> <?php echo htmlspecialchars(t('whatsapp_send_notice')); ?>
+                    </p>
                     <?php endif; ?>
+
+                    <div id="guestOrderRefBox" style="display:none;margin-top:12px;padding:12px;border-radius:10px;background:#fff7ed;border:1.5px solid #F1592A;">
+                        <div style="font-size:12px;color:#9a3412;font-weight:700;"><?php echo htmlspecialchars(t('order_reference')); ?></div>
+                        <div id="guestOrderRefCode" style="font-size:18px;font-weight:800;color:#1E1510;margin:4px 0;"></div>
+                        <a id="guestTrackLink" href="<?php echo BASE_URL; ?>track-order.php" style="font-size:12.5px;font-weight:700;color:#F1592A;"><?php echo htmlspecialchars(t('track_order')); ?> &rarr;</a>
+                    </div>
 
                     <div class="checkout-trust">
                         <div class="checkout-trust-item">
@@ -843,6 +914,10 @@ document.getElementById('checkout_state_intl').addEventListener('input', syncDis
 document.getElementById('checkout_city_intl').addEventListener('input', syncDistrictField);
 document.querySelector('form[action*="OrderController"]').addEventListener('submit', function(e) {
     syncDistrictField();
+    if (!validateCheckoutBeforeSubmit()) {
+        e.preventDefault();
+        return;
+    }
     var country = document.getElementById('shipping_country').value;
     var formVisible = document.getElementById('newAddressForm').style.display !== 'none';
     if (country === 'LK' && formVisible) {
@@ -903,11 +978,200 @@ function storeWhatsAppPending(appUrl, apiUrl, webUrl) {
     sessionStorage.setItem('ezymart_wa_web', webUrl || '');
 }
 
+var checkoutDeliveryCfg = <?php echo json_encode($deliveryCfg); ?>;
+var checkoutAdditionalCharges = <?php echo (float)$additionalCharges; ?>;
+var checkoutIsGuest = <?php echo $isGuest ? 'true' : 'false'; ?>;
+var checkoutWithinCoverage = true;
+
+function normSlPhone(p) {
+    var d = String(p || '').replace(/\D+/g, '');
+    if (d.indexOf('94') === 0 && d.length === 11) d = '0' + d.slice(2);
+    return d;
+}
+function isValidSlPhone(p) {
+    return /^0[1-9]\d{8}$/.test(normSlPhone(p));
+}
+function setFieldError(id, msg) {
+    var el = document.getElementById('err_' + id);
+    if (!el) return;
+    if (msg) {
+        el.textContent = msg;
+        el.style.display = 'block';
+    } else {
+        el.textContent = '';
+        el.style.display = 'none';
+    }
+}
+function clearAllFieldErrors() {
+    ['full_name', 'phone', 'alt_phone', 'location_pin_url'].forEach(function(k) { setFieldError(k, ''); });
+}
+
+function haversineKm(lat1, lng1, lat2, lng2) {
+    var R = 6371;
+    var dLat = (lat2 - lat1) * Math.PI / 180;
+    var dLng = (lng2 - lng1) * Math.PI / 180;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+            Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 100) / 100;
+}
+
+function parseCoordsFromInput(str) {
+    if (!str) return null;
+    var m = str.match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);
+    if (m) return { lat: parseFloat(m[1]), lng: parseFloat(m[2]) };
+    m = str.match(/@(-?\d{1,2}\.\d+),(-?\d{1,3}\.\d+)/);
+    if (m) return { lat: parseFloat(m[1]), lng: parseFloat(m[2]) };
+    m = str.match(/[?&](?:q|ll|destination|center)=(-?\d{1,2}\.\d+),(-?\d{1,3}\.\d+)/);
+    if (m) return { lat: parseFloat(m[1]), lng: parseFloat(m[2]) };
+    return null;
+}
+
+function updateDeliveryByDistance(km) {
+    var badge = document.getElementById('distanceBadge');
+    var outBanner = document.getElementById('outOfRangeBanner');
+    var waBtn = document.getElementById('btnWhatsAppOrder');
+    var placeBtn = document.getElementById('btnPlaceOrderMain');
+    var distInput = document.getElementById('delivery_distance_km');
+    if (distInput) distInput.value = km !== null ? km : '';
+
+    var maxKm = Number(checkoutDeliveryCfg.max_radius_km || 10);
+    if (km !== null && km > maxKm) {
+        checkoutWithinCoverage = false;
+        if (badge) {
+            badge.style.display = 'inline-flex';
+            badge.style.background = '#fef2f2';
+            badge.style.color = '#991b1b';
+            badge.innerHTML = '<i class="fas fa-times-circle"></i> ' + km.toFixed(2) + ' km (Max ' + maxKm + ' km)';
+        }
+        if (outBanner) outBanner.style.display = 'block';
+        if (waBtn) { waBtn.style.opacity = '0.45'; waBtn.style.pointerEvents = 'none'; }
+        if (placeBtn) { placeBtn.disabled = true; placeBtn.style.opacity = '0.45'; }
+        return;
+    }
+
+    checkoutWithinCoverage = true;
+    if (outBanner) outBanner.style.display = 'none';
+    if (waBtn) { waBtn.style.opacity = ''; waBtn.style.pointerEvents = ''; }
+    if (placeBtn) { placeBtn.disabled = false; placeBtn.style.opacity = ''; }
+
+    if (km !== null && badge) {
+        badge.style.display = 'inline-flex';
+        badge.style.background = '#ecfdf5';
+        badge.style.color = '#065f46';
+        badge.innerHTML = '<i class="fas fa-check-circle"></i> ' + km.toFixed(2) + ' km';
+    }
+
+    var effKm = km !== null ? km : 0;
+    var fee = Number(checkoutDeliveryCfg.tier1_fee || 200);
+    if (effKm > Number(checkoutDeliveryCfg.tier2_max_km || 6)) {
+        fee = Number(checkoutDeliveryCfg.tier3_fee || 380);
+    } else if (effKm > Number(checkoutDeliveryCfg.tier1_max_km || 5)) {
+        fee = Number(checkoutDeliveryCfg.tier2_fee || 280);
+    }
+    if (checkoutIsGuest) {
+        fee += Number(checkoutDeliveryCfg.guest_extra_fee || 0);
+    } else {
+        fee = Math.max(0, fee - Number(checkoutDeliveryCfg.registered_discount_fee || 0));
+        var freeT = Number(checkoutDeliveryCfg.free_delivery_threshold || 0);
+        if (freeT > 0 && checkoutSubtotal >= freeT) fee = 0;
+    }
+
+    var total = Math.max(0, checkoutSubtotal - checkoutDiscount + fee + checkoutAdditionalCharges);
+    var feeEl = document.getElementById('deliveryFeeDisplay');
+    var totalEl = document.getElementById('grandTotalDisplay');
+    var feeIn = document.getElementById('deliveryFeeInput');
+    var totIn = document.getElementById('totalInput');
+    if (feeEl) feeEl.textContent = fee === 0 ? 'FREE' : 'LKR ' + fee.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+    if (totalEl) totalEl.textContent = 'LKR ' + total.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+    if (feeIn) feeIn.value = fee;
+    if (totIn) totIn.value = total;
+}
+
+function handleLocationPinInput(val) {
+    var coords = parseCoordsFromInput(val);
+    if (coords) {
+        document.getElementById('delivery_lat').value = coords.lat;
+        document.getElementById('delivery_lng').value = coords.lng;
+        var km = haversineKm(Number(checkoutDeliveryCfg.ref_lat), Number(checkoutDeliveryCfg.ref_lng), coords.lat, coords.lng);
+        updateDeliveryByDistance(km);
+    }
+}
+
+function captureGpsLocation() {
+    var btn = document.getElementById('btnUseGps');
+    if (!navigator.geolocation) {
+        setFieldError('location_pin_url', 'Geolocation is not supported by your browser. Please paste a Google Maps link.');
+        return;
+    }
+    if (btn) btn.disabled = true;
+    navigator.geolocation.getCurrentPosition(function(pos) {
+        if (btn) btn.disabled = false;
+        var lat = pos.coords.latitude.toFixed(6);
+        var lng = pos.coords.longitude.toFixed(6);
+        document.getElementById('delivery_lat').value = lat;
+        document.getElementById('delivery_lng').value = lng;
+        document.getElementById('location_pin_url').value = 'https://maps.google.com/?q=' + lat + ',' + lng;
+        setFieldError('location_pin_url', '');
+        var km = haversineKm(Number(checkoutDeliveryCfg.ref_lat), Number(checkoutDeliveryCfg.ref_lng), parseFloat(lat), parseFloat(lng));
+        updateDeliveryByDistance(km);
+    }, function() {
+        if (btn) btn.disabled = false;
+        setFieldError('location_pin_url', 'Could not get GPS location. Please paste your Google Maps link.');
+    }, { enableHighAccuracy: true, timeout: 10000 });
+}
+
+function validateCheckoutBeforeSubmit() {
+    clearAllFieldErrors();
+    var ok = true;
+    var i18n = window.ANYCART_I18N || {};
+    var nameEl = document.getElementById('checkout_full_name');
+    var phoneEl = document.getElementById('checkout_phone');
+    var altEl = document.getElementById('checkout_alt_phone');
+    var pinEl = document.getElementById('location_pin_url');
+
+    if (!nameEl || !nameEl.value.trim()) {
+        setFieldError('full_name', i18n.err_required_field || 'This field is required.');
+        ok = false;
+    }
+    if (!phoneEl || !isValidSlPhone(phoneEl.value)) {
+        setFieldError('phone', i18n.err_invalid_phone || 'Please enter a valid phone number.');
+        ok = false;
+    }
+    if (checkoutIsGuest) {
+        if (!altEl || !isValidSlPhone(altEl.value)) {
+            setFieldError('alt_phone', i18n.err_invalid_phone || 'Please enter a valid phone number.');
+            ok = false;
+        } else if (normSlPhone(phoneEl.value) === normSlPhone(altEl.value)) {
+            setFieldError('alt_phone', i18n.err_phones_must_differ || 'Primary and alternative phone numbers must be different.');
+            ok = false;
+        }
+        if (!pinEl || !pinEl.value.trim()) {
+            setFieldError('location_pin_url', i18n.err_location_required || 'Please provide your GPS location or Google Maps link.');
+            ok = false;
+        }
+    } else if (altEl && altEl.value.trim() && !isValidSlPhone(altEl.value)) {
+        setFieldError('alt_phone', i18n.err_invalid_phone || 'Please enter a valid phone number.');
+        ok = false;
+    }
+    if (!checkoutWithinCoverage) {
+        ok = false;
+    }
+    if (!ok) {
+        var firstErr = document.querySelector('.field-err-msg[style*="block"]');
+        if (firstErr) {
+            firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
+    return ok;
+}
+
 function placeOrderWhatsApp(e) {
     e.preventDefault();
+    if (!validateCheckoutBeforeSubmit()) return;
 
     var btn = document.querySelector('.btn-whatsapp-order');
-    if (btn.dataset.submitting === 'true') return;
+    if (!btn || btn.dataset.submitting === 'true') return;
     btn.dataset.submitting = 'true';
     btn.style.opacity = '0.7';
     btn.style.pointerEvents = 'none';
@@ -940,13 +1204,33 @@ function placeOrderWhatsApp(e) {
     })
     .then(function(data) {
         if (data.success) {
+            try {
+                localStorage.setItem('anycart_last_guest_order', JSON.stringify({
+                    order_number: data.order_number,
+                    phone: data.primary_phone || '',
+                    total: data.total || 0,
+                    saved_at: new Date().toISOString()
+                }));
+            } catch (ignore) {}
+
+            var refBox = document.getElementById('guestOrderRefBox');
+            var refCode = document.getElementById('guestOrderRefCode');
+            var trackLink = document.getElementById('guestTrackLink');
+            if (refBox && refCode) {
+                refCode.textContent = data.order_number;
+                if (trackLink) {
+                    trackLink.href = '<?php echo BASE_URL; ?>track-order.php?order_number=' + encodeURIComponent(data.order_number) + '&phone=' + encodeURIComponent(data.primary_phone || '');
+                }
+                refBox.style.display = 'block';
+            }
+
             var webUrl = data.whatsapp_url || '';
             var appUrl = data.whatsapp_app_url || '';
             var apiUrl = data.whatsapp_api_url || '';
             if (!webUrl && data.whatsapp_message) {
-                webUrl = 'https://wa.me/<?php echo STORE_WHATSAPP; ?>?text=' + encodeURIComponent(data.whatsapp_message);
-                apiUrl = 'https://api.whatsapp.com/send?phone=<?php echo STORE_WHATSAPP; ?>&text=' + encodeURIComponent(data.whatsapp_message);
-                appUrl = 'whatsapp://send?phone=<?php echo STORE_WHATSAPP; ?>&text=' + encodeURIComponent(data.whatsapp_message);
+                webUrl = 'https://wa.me/94714545006?text=' + encodeURIComponent(data.whatsapp_message);
+                apiUrl = 'https://api.whatsapp.com/send?phone=94714545006&text=' + encodeURIComponent(data.whatsapp_message);
+                appUrl = 'whatsapp://send?phone=94714545006&text=' + encodeURIComponent(data.whatsapp_message);
             }
 
             if (isMobileDevice()) {

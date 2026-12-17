@@ -48,7 +48,7 @@ $businessReg = store_business_reg();
 <p>Accepted methods may include Cash on Delivery (where available), bank transfer, QR payments, and online card payments shown at checkout. Online payments are processed through secure encrypted connections.</p>
 
 <h2>9. Shipping and Delivery</h2>
-<p><?php echo htmlspecialchars($storeName); ?> provides <strong>islandwide delivery within Sri Lanka</strong>. Full details are in our <a href="<?php echo BASE_URL; ?>shipping-policy.php">Shipping Policy</a>.</p>
+<p><?php echo htmlspecialchars($storeName); ?> provides <strong><?php echo htmlspecialchars(t('delivery_10km_notice')); ?></strong> Full details are in our <a href="<?php echo BASE_URL; ?>shipping-policy.php">Shipping Policy</a>.</p>
 
 <h2>10. Returns and Refunds</h2>
 <p>Returns and refunds are handled in accordance with our <a href="<?php echo BASE_URL; ?>refund-policy.php">Refund Policy</a> and applicable consumer protection laws in Sri Lanka.</p>

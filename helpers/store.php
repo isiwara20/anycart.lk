@@ -41,7 +41,11 @@ function store_tagline(): string
 
 function store_phone(): string
 {
-    return store_setting('store_phone', defined('STORE_PHONE_1') ? STORE_PHONE_1 : '');
+    $val = store_setting('store_phone', defined('STORE_PHONE_1') ? STORE_PHONE_1 : '0714545006');
+    if (preg_replace('/\D+/', '', $val) === '0779642146') {
+        return '071 454 5006';
+    }
+    return $val;
 }
 
 function store_phone_secondary(): string
@@ -61,7 +65,24 @@ function store_address(): string
 
 function store_whatsapp(): string
 {
-    return store_setting('whatsapp_number', defined('STORE_WHATSAPP') ? STORE_WHATSAPP : '');
+    $val = store_setting('whatsapp_number', defined('STORE_WHATSAPP') ? STORE_WHATSAPP : '0714545006');
+    $digits = preg_replace('/\D+/', '', $val);
+    if ($digits === '' || $digits === '0779642146' || $digits === '94779642146') {
+        return '0714545006';
+    }
+    return $val;
+}
+
+function store_whatsapp_international(): string
+{
+    $digits = preg_replace('/\D+/', '', store_whatsapp());
+    if ($digits === '') {
+        return '94714545006';
+    }
+    if (str_starts_with($digits, '0')) {
+        $digits = '94' . substr($digits, 1);
+    }
+    return $digits;
 }
 
 function store_normalize_social_url(string $url): string
@@ -144,7 +165,7 @@ function store_social_links(): array
         $links[] = [
             'key' => 'whatsapp',
             'label' => 'WhatsApp',
-            'url' => 'https://wa.me/' . preg_replace('/\D+/', '', $whatsapp),
+            'url' => 'https://wa.me/' . store_whatsapp_international(),
             'icon' => 'fab fa-whatsapp',
         ];
     }

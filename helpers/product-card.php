@@ -75,11 +75,18 @@ if (!function_exists('ezymart_product_card_metrics')) {
     function ezymart_product_card_metrics(array $prod, array $context): array
     {
         $productId = (int)($prod['id'] ?? 0);
-        $price = (float)($prod['price'] ?? 0);
-        $originalPrice = isset($prod['original_price']) ? (float)$prod['original_price'] : 0;
-        $hasDiscount = $originalPrice > $price && $originalPrice > 0;
-        $discountPct = $hasDiscount ? (int)round((($originalPrice - $price) / $originalPrice) * 100) : 0;
-        $saveAmount = $hasDiscount ? ($originalPrice - $price) : 0;
+        $rawPrice = (float)($prod['price'] ?? 0);
+        $rawOriginal = isset($prod['original_price']) ? (float)$prod['original_price'] : 0;
+        $isPromoProduct = $rawOriginal > $rawPrice && $rawOriginal > 0;
+        $isLoggedIn = function_exists('anycart_is_customer_logged_in') ? anycart_is_customer_logged_in() : false;
+
+        $isMemberPromoForGuest = $isPromoProduct && !$isLoggedIn;
+        $price = $isMemberPromoForGuest ? $rawOriginal : $rawPrice;
+        $originalPrice = $isMemberPromoForGuest ? 0.0 : $rawOriginal;
+        $memberPromoPrice = $isPromoProduct ? $rawPrice : 0.0;
+        $hasDiscount = !$isMemberPromoForGuest && $isPromoProduct;
+        $discountPct = $isPromoProduct ? (int)round((($rawOriginal - $rawPrice) / $rawOriginal) * 100) : 0;
+        $saveAmount = $hasDiscount ? ($rawOriginal - $rawPrice) : 0;
         $stock = max(0, (int)($prod['stock'] ?? 0));
         $soldCount = (int)($context['soldCounts'][$productId] ?? 0);
         $ratingRow = $context['ratings'][$productId] ?? ['avg_rating' => 0, 'total' => 0];
@@ -95,6 +102,9 @@ if (!function_exists('ezymart_product_card_metrics')) {
             'price',
             'originalPrice',
             'hasDiscount',
+            'isPromoProduct',
+            'isMemberPromoForGuest',
+            'memberPromoPrice',
             'discountPct',
             'saveAmount',
             'stock',

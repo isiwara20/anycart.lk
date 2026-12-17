@@ -670,7 +670,7 @@ $isAllProductsView = $viewAllProducts && empty($selectedCategory) && empty($sear
                 <div class="sidebar-help">
                     <h4>Need Help?</h4>
                     <p>Have a question about this product? Contact us.</p>
-                    <a href="https://wa.me/<?php echo STORE_WHATSAPP; ?>" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                    <a href="https://wa.me/94714545006" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
                         <i class="fab fa-whatsapp"></i> WhatsApp Us
                     </a>
                 </div>

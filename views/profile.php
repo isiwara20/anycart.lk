@@ -80,6 +80,12 @@ try {
     $defaultAddress = $addressDAL->getDefault($userId);
 } catch (Exception $e) {}
 
+$loyaltySummary = [];
+try {
+    $loyaltySummary = anycart_loyalty_user_summary((int)$userId);
+    $rewardPoints = (int)($loyaltySummary['points'] ?? $rewardPoints);
+} catch (Throwable $e) {}
+
 // Flash messages
 $successMsg = $_SESSION['profile_success'] ?? '';
 $errorMsg = $_SESSION['profile_error'] ?? '';
@@ -121,6 +127,9 @@ $activeSection = $_GET['section'] ?? 'profile';
                         </a>
                         <a href="<?php echo BASE_URL; ?>my-orders.php" class="profile-nav-item">
                             <i class="fas fa-box"></i> My Orders
+                        </a>
+                        <a href="#" class="profile-nav-item <?php echo $activeSection === 'loyalty' ? 'active' : ''; ?>" data-section="section-loyalty">
+                            <i class="fas fa-award"></i> <?php echo htmlspecialchars(t('loyalty_rewards')); ?>
                         </a>
                         <a href="<?php echo BASE_URL; ?>wishlist.php" class="profile-nav-item">
                             <i class="far fa-heart"></i> Wishlist
@@ -472,6 +481,114 @@ $activeSection = $_GET['section'] ?? 'profile';
                                 <p>Your saved payment methods will appear here for faster checkout.</p>
                             </div>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Section: Loyalty Points, Rewards & Badges -->
+                <div id="section-loyalty" class="profile-content-section <?php echo $activeSection === 'loyalty' ? 'active' : ''; ?>">
+                    <?php
+                    $curBadge = $loyaltySummary['current_badge'] ?? null;
+                    $nxtBadge = $loyaltySummary['next_badge'] ?? null;
+                    $ruleProg = $loyaltySummary['rule_progress'] ?? [];
+                    $availClaims = $loyaltySummary['available_claims'] ?? [];
+                    $ptsHistory = $loyaltySummary['history'] ?? [];
+                    $delivPlan = $loyaltySummary['delivery_membership_plan'] ?? 'Standard (Pay-per-delivery)';
+                    ?>
+                    <div class="profile-card" style="margin-bottom:20px;">
+                        <div class="profile-card-header">
+                            <h2><i class="fas fa-award" style="color:#F1592A;"></i> <?php echo htmlspecialchars(t('loyalty_rewards')); ?></h2>
+                        </div>
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:20px;">
+                            <div style="padding:18px;border-radius:14px;background:linear-gradient(135deg,#FFF6F2,#fff);border:1.5px solid #F3D7C8;">
+                                <div style="font-size:12px;font-weight:700;color:#9a3412;text-transform:uppercase;"><?php echo htmlspecialchars(t('current_balance')); ?></div>
+                                <div style="font-size:28px;font-weight:800;color:#1E1510;margin:6px 0;"><?php echo number_format($rewardPoints); ?> <span style="font-size:14px;color:#F1592A;">pts</span></div>
+                                <div style="font-size:12px;color:#64748b;">Completed Orders: <strong><?php echo (int)($loyaltySummary['completed_orders'] ?? 0); ?></strong> &bull; Confirmed Prepayments: <strong><?php echo (int)($loyaltySummary['confirmed_prepayments'] ?? 0); ?></strong></div>
+                            </div>
+
+                            <div style="padding:18px;border-radius:14px;background:#fff;border:1.5px solid <?php echo htmlspecialchars($curBadge['badge_color'] ?? '#F1592A'); ?>;">
+                                <div style="font-size:12px;font-weight:700;color:#64748b;text-transform:uppercase;"><?php echo htmlspecialchars(t('loyalty_badge')); ?></div>
+                                <div style="display:flex;align-items:center;gap:10px;margin:8px 0;">
+                                    <span style="width:40px;height:40px;border-radius:10px;background:<?php echo htmlspecialchars($curBadge['badge_color'] ?? '#F1592A'); ?>;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;">
+                                        <i class="fas <?php echo htmlspecialchars($curBadge['badge_icon'] ?? 'fa-award'); ?>"></i>
+                                    </span>
+                                    <strong style="font-size:20px;color:#1E1510;"><?php echo htmlspecialchars($curBadge['name'] ?? 'Member'); ?></strong>
+                                </div>
+                                <p style="font-size:12px;color:#475569;margin:0;"><?php echo htmlspecialchars($curBadge['benefits_text'] ?? ''); ?></p>
+                                <?php if ($nxtBadge): ?>
+                                <div style="margin-top:10px;padding-top:8px;border-top:1px dashed #e2e8f0;font-size:11.5px;color:#64748b;">
+                                    <strong><?php echo htmlspecialchars(t('next_badge')); ?>: <?php echo htmlspecialchars($nxtBadge['name']); ?></strong> —
+                                    Need <?php echo max(0, (int)$nxtBadge['min_points'] - $rewardPoints); ?> more pts &amp;
+                                    <?php echo max(0, (int)$nxtBadge['min_orders'] - (int)($loyaltySummary['completed_orders'] ?? 0)); ?> more orders.
+                                </div>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+
+                        <h3 style="font-size:15px;margin:0 0 12px;color:#1E1510;"><?php echo htmlspecialchars(t('next_reward_progress')); ?></h3>
+                        <div style="display:grid;gap:12px;margin-bottom:20px;">
+                            <?php foreach ($ruleProg as $rp): $r = $rp['rule']; ?>
+                            <div style="padding:14px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                                    <strong style="font-size:13.5px;color:#1e293b;"><?php echo htmlspecialchars($r['name']); ?></strong>
+                                    <span style="font-size:12px;font-weight:700;color:#F1592A;"><?php echo $rp['progress']; ?> / <?php echo $rp['target']; ?> (<?php echo $rp['remaining']; ?> remaining)</span>
+                                </div>
+                                <div style="height:8px;border-radius:999px;background:#e2e8f0;overflow:hidden;">
+                                    <div style="height:100%;width:<?php echo (int)$rp['percent']; ?>%;background:linear-gradient(90deg,#F1592A,#f59e0b);"></div>
+                                </div>
+                                <p style="font-size:12px;color:#64748b;margin:6px 0 0;"><?php echo htmlspecialchars($r['description'] ?? ''); ?></p>
+                            </div>
+                            <?php endforeach; ?>
+                        </div>
+
+                        <?php if (!empty($availClaims)): ?>
+                        <h3 style="font-size:15px;margin:0 0 10px;color:#1E1510;">Available Unlocked Rewards</h3>
+                        <div style="display:grid;gap:8px;margin-bottom:20px;">
+                            <?php foreach ($availClaims as $cl): ?>
+                            <div style="padding:10px 14px;border-radius:10px;background:#ecfdf5;border:1px solid #86efac;color:#065f46;font-size:13px;display:flex;justify-content:space-between;align-items:center;">
+                                <span><i class="fas fa-gift"></i> <strong><?php echo htmlspecialchars($cl['rule_name'] ?? 'Loyalty Reward'); ?></strong></span>
+                                <span style="font-weight:700;"><?php echo $cl['reward_type'] === 'discount_percent' ? $cl['reward_value'] . '% OFF' : 'LKR ' . number_format((float)$cl['reward_value'], 2); ?></span>
+                            </div>
+                            <?php endforeach; ?>
+                        </div>
+                        <?php endif; ?>
+
+                        <div style="padding:14px 16px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;margin-bottom:20px;">
+                            <div style="font-size:12px;font-weight:700;color:#1d4ed8;text-transform:uppercase;"><?php echo htmlspecialchars(t('delivery_membership')); ?></div>
+                            <div style="font-size:15px;font-weight:700;color:#1e293b;margin:4px 0;"><?php echo htmlspecialchars($delivPlan); ?></div>
+                            <p style="font-size:12px;color:#475569;margin:0;"><?php echo htmlspecialchars(t('delivery_membership_note')); ?></p>
+                        </div>
+
+                        <h3 style="font-size:15px;margin:0 0 10px;color:#1E1510;"><?php echo htmlspecialchars(t('points_history')); ?></h3>
+                        <?php if (empty($ptsHistory)): ?>
+                        <p style="font-size:13px;color:#64748b;">No loyalty points transactions yet.</p>
+                        <?php else: ?>
+                        <div style="overflow-x:auto;">
+                            <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+                                <thead>
+                                    <tr style="border-bottom:1px solid #e2e8f0;text-align:left;color:#64748b;">
+                                        <th style="padding:8px;">Date</th>
+                                        <th style="padding:8px;">Type</th>
+                                        <th style="padding:8px;">Description</th>
+                                        <th style="padding:8px;text-align:right;">Points</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php foreach ($ptsHistory as $ph):
+                                        $isMinus = in_array($ph['type'], ['redeemed', 'reversed'], true);
+                                    ?>
+                                    <tr style="border-bottom:1px solid #f1f5f9;">
+                                        <td style="padding:8px;color:#64748b;"><?php echo date('M d, Y', strtotime($ph['created_at'])); ?></td>
+                                        <td style="padding:8px;font-weight:600;text-transform:capitalize;"><?php echo htmlspecialchars($ph['type']); ?></td>
+                                        <td style="padding:8px;color:#334155;"><?php echo htmlspecialchars($ph['description'] ?? ''); ?></td>
+                                        <td style="padding:8px;text-align:right;font-weight:700;color:<?php echo $isMinus ? '#dc2626' : '#16a34a'; ?>;">
+                                            <?php echo $isMinus ? '-' : '+'; ?><?php echo (int)$ph['points']; ?>
+                                        </td>
+                                    </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                        <?php endif; ?>
                     </div>
                 </div>
 

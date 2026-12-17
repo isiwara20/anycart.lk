@@ -436,4 +436,25 @@ class ProductDAL {
             return $ok ? (int)$this->conn->lastInsertId() : false;
         }
     }
+
+    /**
+     * Fetch all active discounted products (where original_price > price).
+     */
+    public function getPromotionalProducts(int $limit = 16): array
+    {
+        $stmt = $this->conn->prepare("
+            SELECT p.*, c.name AS category_name
+            FROM " . $this->table . " p
+            LEFT JOIN categories c ON c.id = p.category_id
+            WHERE p.status = 'active'
+              AND p.approval_status = 'approved'
+              AND p.original_price IS NOT NULL
+              AND p.original_price > p.price
+            ORDER BY ((p.original_price - p.price) / p.original_price) DESC, p.created_at DESC
+            LIMIT :lim
+        ");
+        $stmt->bindValue(':lim', $limit, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

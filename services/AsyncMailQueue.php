@@ -204,6 +204,10 @@ class AsyncMailQueue {
         while (ob_get_level() > 0) {
             ob_end_clean();
         }
+        if (!headers_sent()) {
+            header('Connection: close');
+            header('Content-Length: 0');
+        }
         if (function_exists('flush')) {
             flush();
         }

@@ -5,19 +5,32 @@
 require_once __DIR__ . '/config/app.php';
 require_once __DIR__ . '/dal/OrderDAL.php';
 
-$pageTitle = "Track Order - " . SITE_NAME;
+$pageTitle = t('track_order') . " - " . SITE_NAME;
 $order = null;
 $items = [];
 $searched = false;
+$searchError = '';
+$lastGuestOrder = $_SESSION['last_guest_order'] ?? null;
 
-if (isset($_GET['order_number']) && !empty($_GET['order_number'])) {
+$queryOrderNum = trim((string)($_GET['order_number'] ?? ''));
+$queryPhone = trim((string)($_GET['phone'] ?? ''));
+
+if ($queryOrderNum !== '') {
     $searched = true;
-    $orderNumber = trim($_GET['order_number']);
     try {
         $orderDAL = new OrderDAL();
-        $order = $orderDAL->getByOrderNumber($orderNumber);
+        if ($queryPhone !== '') {
+            $order = $orderDAL->getByOrderNumberAndPhone($queryOrderNum, $queryPhone);
+        } elseif (anycart_is_customer_logged_in()) {
+            $candidate = $orderDAL->getByOrderNumber($queryOrderNum);
+            if ($candidate && (int)$candidate['user_id'] === (int)$_SESSION['user_id']) {
+                $order = $candidate;
+            }
+        }
         if ($order) {
             $items = $orderDAL->getOrderItems($order['id']);
+        } elseif ($queryPhone === '' && !anycart_is_customer_logged_in()) {
+            $searchError = t('err_invalid_phone');
         }
     } catch (Exception $e) {}
 }
@@ -546,9 +559,9 @@ require_once __DIR__ . '/views/partials/header.php';
     <div class="track-hero-overlay" aria-hidden="true"></div>
     <div class="container">
         <div class="track-hero-inner">
-            <span class="track-hero-badge"><i class="fas fa-shipping-fast"></i> Order Tracking</span>
-            <h1>Track Your Order</h1>
-            <p>Enter your order number to check delivery status in real-time</p>
+            <span class="track-hero-badge"><i class="fas fa-shipping-fast"></i> <?php echo htmlspecialchars(t('track_order')); ?></span>
+            <h1><?php echo htmlspecialchars(t('track_your_order')); ?></h1>
+            <p><?php echo htmlspecialchars(t('track_order_subtitle')); ?></p>
         </div>
     </div>
 </header>
@@ -558,10 +571,20 @@ require_once __DIR__ . '/views/partials/header.php';
         <div class="track-container">
             <!-- Search -->
             <div class="track-search">
-                <form method="GET" class="track-search-form">
-                    <input type="text" name="order_number" placeholder="Enter Order Number (e.g. AB250612XXXX)" value="<?php echo htmlspecialchars($_GET['order_number'] ?? ''); ?>" required>
-                    <button type="submit"><i class="fas fa-search"></i> Track</button>
+                <?php if (!empty($lastGuestOrder['order_number']) && !$searched): ?>
+                <div style="background:#FFF6F2;border:1px solid #F3D7C8;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                    <span><i class="fas fa-receipt" style="color:#F1592A;"></i> <?php echo htmlspecialchars(t('order_reference')); ?>: <strong><?php echo htmlspecialchars($lastGuestOrder['order_number']); ?></strong></span>
+                    <a href="<?php echo BASE_URL; ?>track-order.php?order_number=<?php echo urlencode($lastGuestOrder['order_number']); ?>&phone=<?php echo urlencode($lastGuestOrder['phone'] ?? ''); ?>" style="color:#F1592A;font-weight:700;text-decoration:none;"><?php echo htmlspecialchars(t('track_now')); ?> &rarr;</a>
+                </div>
+                <?php endif; ?>
+                <form method="GET" class="track-search-form" id="trackOrderForm">
+                    <input type="text" name="order_number" id="trackOrderNumberInput" placeholder="<?php echo htmlspecialchars(t('enter_order_ref')); ?>" value="<?php echo htmlspecialchars($queryOrderNum ?: ($lastGuestOrder['order_number'] ?? '')); ?>" required>
+                    <input type="tel" name="phone" id="trackPhoneInput" placeholder="<?php echo htmlspecialchars(t('enter_primary_phone')); ?>" value="<?php echo htmlspecialchars($queryPhone ?: ($lastGuestOrder['phone'] ?? '')); ?>" required style="text-transform:none;">
+                    <button type="submit"><i class="fas fa-search"></i> <?php echo htmlspecialchars(t('track_now')); ?></button>
                 </form>
+                <?php if ($searchError): ?>
+                <p style="color:#dc2626;font-size:12.5px;margin:8px 0 0;"><?php echo htmlspecialchars($searchError); ?></p>
+                <?php endif; ?>
             </div>
 
             <?php if (!$searched): ?>
@@ -608,27 +631,32 @@ require_once __DIR__ . '/views/partials/header.php';
 
                 <!-- Status Timeline -->
                 <?php
-                $statusSteps = ['pending' => 1, 'receipt_uploaded' => 1, 'awaiting_admin_verification' => 1, 'processing' => 2, 'shipped' => 3, 'in_transit' => 3, 'delivered' => 4, 'completed' => 4, 'cancelled' => 0, 'refund_requested' => 0, 'refunded' => 0, 'disputed' => 0];
+                $statusSteps = ['pending' => 1, 'confirmed' => 2, 'receipt_uploaded' => 1, 'awaiting_admin_verification' => 1, 'processing' => 2, 'shipped' => 3, 'in_transit' => 3, 'delivered' => 4, 'completed' => 4, 'cancelled' => 0, 'refund_requested' => 0, 'refunded' => 0, 'disputed' => 0];
                 $currentStep = $statusSteps[$order['order_status']] ?? 1;
                 $isCancelled = $order['order_status'] === 'cancelled';
                 $stepClass = $isCancelled ? 'cancelled' : 'step-' . $currentStep;
                 ?>
+                <div style="text-align:center;margin-bottom:14px;">
+                    <span style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;background:#FFF6F2;color:#D4471B;border:1px solid #F3D7C8;">
+                        <?php echo htmlspecialchars(t('order_status')); ?>: <?php echo htmlspecialchars(t_status($order['order_status'])); ?>
+                    </span>
+                </div>
                 <div class="status-timeline <?php echo $stepClass; ?>">
                     <div class="timeline-step <?php echo $currentStep >= 1 && !$isCancelled ? 'active' : ''; ?> <?php echo $isCancelled ? 'cancelled' : ''; ?>">
                         <div class="timeline-dot"><i class="fas fa-clipboard-check"></i></div>
-                        <span class="timeline-label">Order Placed</span>
+                        <span class="timeline-label"><?php echo htmlspecialchars(t('order_placed')); ?></span>
                     </div>
                     <div class="timeline-step <?php echo $currentStep >= 2 && !$isCancelled ? 'active' : ''; ?>">
                         <div class="timeline-dot"><i class="fas fa-cog"></i></div>
-                        <span class="timeline-label">Processing</span>
+                        <span class="timeline-label"><?php echo htmlspecialchars(t('processing')); ?></span>
                     </div>
                     <div class="timeline-step <?php echo $currentStep >= 3 && !$isCancelled ? 'active' : ''; ?>">
                         <div class="timeline-dot"><i class="fas fa-truck"></i></div>
-                        <span class="timeline-label">Shipped</span>
+                        <span class="timeline-label"><?php echo htmlspecialchars(t('shipped')); ?></span>
                     </div>
                     <div class="timeline-step <?php echo $currentStep >= 4 && !$isCancelled ? 'active' : ''; ?>">
                         <div class="timeline-dot"><i class="fas fa-check-circle"></i></div>
-                        <span class="timeline-label">Delivered</span>
+                        <span class="timeline-label"><?php echo htmlspecialchars(t('delivered')); ?></span>
                     </div>
                 </div>
 
@@ -641,26 +669,39 @@ require_once __DIR__ . '/views/partials/header.php';
                 <!-- Details -->
                 <div class="track-details">
                     <div class="track-detail-card">
-                        <h4>Delivery Address</h4>
+                        <h4><?php echo htmlspecialchars(t('delivery_address')); ?></h4>
                         <p>
                             <strong><?php echo htmlspecialchars($order['full_name']); ?></strong><br>
+                            <?php echo htmlspecialchars($order['phone']); ?><?php if (!empty($order['alt_phone'])): ?> / <?php echo htmlspecialchars($order['alt_phone']); ?><?php endif; ?><br>
                             <?php echo htmlspecialchars($order['address_1']); ?><br>
                             <?php echo htmlspecialchars($order['city']); ?>, <?php echo htmlspecialchars($order['district']); ?>
+                            <?php if (!empty($order['location_pin_url'])): ?>
+                            <br><a href="<?php echo htmlspecialchars($order['location_pin_url']); ?>" target="_blank" rel="noopener noreferrer" style="color:#F1592A;font-weight:600;font-size:12px;"><i class="fas fa-map-pin"></i> Location Pin</a>
+                            <?php endif; ?>
+                            <?php if (!empty($order['rider_name'])): ?>
+                            <br><span style="color:#065f46;font-weight:600;font-size:12px;"><i class="fas fa-motorcycle"></i> Rider: <?php echo htmlspecialchars($order['rider_name']); ?> (<?php echo htmlspecialchars($order['rider_phone'] ?? ''); ?>)</span>
+                            <?php endif; ?>
                         </p>
                     </div>
                     <div class="track-detail-card">
-                        <h4>Order Info</h4>
+                        <h4><?php echo htmlspecialchars(t('order_summary')); ?></h4>
                         <p>
-                            <strong>Payment:</strong> <?php echo $order['payment_method'] === 'cod' ? 'Cash on Delivery' : 'Card Payment'; ?><br>
-                            <strong>Status:</strong> <?php echo ucfirst($order['payment_status']); ?><br>
-                            <strong>Total:</strong> LKR <?php echo number_format($order['total'], 0); ?>
+                            <strong><?php echo htmlspecialchars(t('subtotal')); ?>:</strong> <?php echo format_price((float)$order['subtotal']); ?><br>
+                            <strong><?php echo htmlspecialchars(t('delivery_fee')); ?>:</strong> <?php echo format_price((float)$order['delivery_fee']); ?><br>
+                            <?php if ((float)($order['additional_charges'] ?? 0) > 0): ?>
+                            <strong><?php echo htmlspecialchars(t('additional_charges')); ?>:</strong> <?php echo format_price((float)$order['additional_charges']); ?><br>
+                            <?php endif; ?>
+                            <?php if ((float)$order['discount'] > 0): ?>
+                            <strong><?php echo htmlspecialchars(t('applicable_discounts')); ?>:</strong> -<?php echo format_price((float)$order['discount']); ?><br>
+                            <?php endif; ?>
+                            <strong><?php echo htmlspecialchars(t('final_total')); ?>:</strong> <?php echo format_price((float)$order['total']); ?>
                         </p>
                     </div>
                 </div>
 
                 <!-- Items -->
                 <div class="track-items">
-                    <h3>Order Items</h3>
+                    <h3><?php echo htmlspecialchars(t('ordered_items')); ?></h3>
                     <?php foreach ($items as $item): ?>
                     <div class="track-item">
                         <div class="track-item-img"><i class="fas fa-box-open"></i></div>
@@ -733,12 +774,26 @@ require_once __DIR__ . '/views/partials/header.php';
                 <div class="track-not-found">
                     <i class="fas fa-search"></i>
                     <h3>Order Not Found</h3>
-                    <p>We couldn't find an order with that number. Please check and try again.</p>
+                    <p><?php echo htmlspecialchars(t('order_not_found')); ?></p>
                 </div>
             </div>
             <?php endif; ?>
         </div>
     </div>
 </section>
+
+<script>
+(function() {
+    try {
+        var raw = localStorage.getItem('anycart_last_guest_order');
+        if (!raw) return;
+        var saved = JSON.parse(raw);
+        var numEl = document.getElementById('trackOrderNumberInput');
+        var phEl = document.getElementById('trackPhoneInput');
+        if (numEl && !numEl.value && saved.order_number) numEl.value = saved.order_number;
+        if (phEl && !phEl.value && saved.phone) phEl.value = saved.phone;
+    } catch (e) {}
+})();
+</script>
 
 <?php require_once __DIR__ . '/views/partials/footer.php'; ?>

@@ -279,23 +279,56 @@ require_once __DIR__ . '/partials/header.php';
             </aside>
 
             <div class="partner-profile-panel">
-                <h2>Products from <?php echo htmlspecialchars($partnerName); ?></h2>
+                <?php
+                $isPartnerOpen = anycart_is_partner_open($partner);
+                $hoursText = anycart_partner_hours_label($partner);
+                ?>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                    <h2 style="margin:0;"><?php echo htmlspecialchars(t('browse_menu')); ?> — <?php echo htmlspecialchars($partnerName); ?></h2>
+                    <span style="padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;background:<?php echo $isPartnerOpen ? '#ecfdf5' : '#fef2f2'; ?>;color:<?php echo $isPartnerOpen ? '#065f46' : '#991b1b'; ?>;border:1px solid <?php echo $isPartnerOpen ? '#86efac' : '#fecaca'; ?>;">
+                        <?php echo htmlspecialchars($isPartnerOpen ? t('open_now') : t('closed_now')); ?> (<?php echo htmlspecialchars($hoursText); ?>)
+                    </span>
+                </div>
+                <?php if (!$isPartnerOpen): ?>
+                    <div style="padding:12px 14px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:13px;font-weight:600;margin-bottom:14px;">
+                        <i class="fas fa-store-slash"></i> <?php echo htmlspecialchars(t('shop_closed_notice')); ?>
+                    </div>
+                <?php endif; ?>
                 <?php if (empty($partnerProducts)): ?>
                     <div class="partner-empty">No live products from this partner yet.</div>
                 <?php else: ?>
                     <div class="partner-products-grid">
-                        <?php foreach ($partnerProducts as $p): ?>
-                            <a class="partner-product-card" href="<?php echo BASE_URL; ?>product.php?slug=<?php echo htmlspecialchars($p['slug']); ?>">
-                                <?php if (!empty($p['image'])): ?>
-                                    <img src="<?php echo htmlspecialchars(function_exists('media_image_url') ? media_image_url($p['image']) : (BASE_URL . ltrim($p['image'], '/'))); ?>" alt="<?php echo htmlspecialchars($p['name']); ?>">
-                                <?php else: ?>
-                                    <div class="ph"><i class="fas fa-camera"></i></div>
-                                <?php endif; ?>
-                                <div class="body">
-                                    <h3><?php echo htmlspecialchars($p['name']); ?></h3>
-                                    <div class="price"><?php echo function_exists('format_price') ? format_price($p['price']) : ('LKR ' . number_format((float)$p['price'], 2)); ?></div>
+                        <?php foreach ($partnerProducts as $p):
+                            $inStock = (int)($p['stock'] ?? 0) > 0;
+                            $canOrder = $isPartnerOpen && $inStock;
+                        ?>
+                            <div class="partner-product-card" style="display:flex;flex-direction:column;">
+                                <a href="<?php echo BASE_URL; ?>product.php?slug=<?php echo htmlspecialchars($p['slug']); ?>" style="text-decoration:none;color:inherit;">
+                                    <?php if (!empty($p['image'])): ?>
+                                        <img src="<?php echo htmlspecialchars(function_exists('media_image_url') ? media_image_url($p['image']) : (BASE_URL . ltrim($p['image'], '/'))); ?>" alt="<?php echo htmlspecialchars($p['name']); ?>">
+                                    <?php else: ?>
+                                        <div class="ph"><i class="fas fa-camera"></i></div>
+                                    <?php endif; ?>
+                                </a>
+                                <div class="body" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+                                    <div>
+                                        <h3><?php echo htmlspecialchars($p['name']); ?></h3>
+                                        <div class="price"><?php echo function_exists('format_price') ? format_price($p['price']) : ('LKR ' . number_format((float)$p['price'], 2)); ?></div>
+                                        <div style="font-size:11.5px;margin:4px 0 8px;font-weight:600;color:<?php echo $inStock ? '#065f46' : '#dc2626'; ?>;">
+                                            <?php echo htmlspecialchars($inStock ? t('in_stock') . ' (' . (int)$p['stock'] . ')' : t('out_of_stock')); ?>
+                                        </div>
+                                    </div>
+                                    <form action="<?php echo BASE_URL; ?>controllers/CartController.php" method="POST">
+                                        <input type="hidden" name="action" value="add">
+                                        <input type="hidden" name="product_id" value="<?php echo (int)$p['id']; ?>">
+                                        <input type="hidden" name="quantity" value="1">
+                                        <input type="hidden" name="redirect_url" value="<?php echo htmlspecialchars($_SERVER['REQUEST_URI'] ?? (BASE_URL . 'partners.php')); ?>">
+                                        <button type="submit" <?php echo $canOrder ? '' : 'disabled'; ?> style="width:100%;padding:8px 10px;border:0;border-radius:8px;font-size:12px;font-weight:700;cursor:<?php echo $canOrder ? 'pointer' : 'not-allowed'; ?>;background:<?php echo $canOrder ? '#F1592A' : '#cbd5e1'; ?>;color:#fff;">
+                                            <i class="fas fa-shopping-cart"></i> <?php echo htmlspecialchars($canOrder ? t('add_to_cart') : ($isPartnerOpen ? t('out_of_stock') : t('closed_now'))); ?>
+                                        </button>
+                                    </form>
                                 </div>
-                            </a>
+                            </div>
                         <?php endforeach; ?>
                     </div>
                 <?php endif; ?>

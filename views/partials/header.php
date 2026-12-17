@@ -22,6 +22,14 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && (!isset($_SESSION
             $headerCartTotal += $hItem['price'] * $hItem['quantity'];
         }
     } catch (Exception $e) {}
+} else {
+    try {
+        $guestItems = function_exists('anycart_guest_cart_items') ? anycart_guest_cart_items() : [];
+        foreach ($guestItems as $gItem) {
+            $headerCartCount += (int)$gItem['quantity'];
+            $headerCartTotal += (float)$gItem['price'] * (int)$gItem['quantity'];
+        }
+    } catch (Throwable $e) {}
 }
 
 // Active navigation page detection
@@ -87,6 +95,12 @@ if ($currentNavScript === 'shop.php' || strpos($currentNavPath, '/shop.php') !==
     <meta name="lumak-cart-total" content="<?php echo htmlspecialchars(format_price($headerCartTotal, 2)); ?>">
     <meta name="lumak-wish-count" content="<?php echo (int)$headerWishCount; ?>">
     <meta name="lumak-currency" content="<?php echo htmlspecialchars(get_current_currency()); ?>">
+    <script>
+        window.ANYCART_BASE_URL = <?php echo json_encode(BASE_URL); ?>;
+        window.ANYCART_LANG = <?php echo json_encode(current_lang()); ?>;
+        window.ANYCART_IS_LOGGED_IN = <?php echo anycart_is_customer_logged_in() ? 'true' : 'false'; ?>;
+        window.ANYCART_I18N = <?php echo json_encode(i18n_js_translations(), JSON_UNESCAPED_UNICODE); ?>;
+    </script>
 
     <?php ezymart_render_google_analytics_head(); ?>
     
@@ -267,6 +281,41 @@ if ($currentNavScript === 'shop.php' || strpos($currentNavPath, '/shop.php') !==
             #site-chrome{--lumak-navbar-h:64px}
             .logo img{height:52px!important;max-height:56px!important}
         }
+        /* Sinhala & Tamil text overflow/clipping prevention in header */
+        html[lang="si"] .top-bar-slot,
+        html[lang="ta"] .top-bar-slot{height:auto!important;min-height:var(--lumak-topbar-real)}
+        html[lang="si"] #site-chrome.is-scrolled .top-bar-slot,
+        html[lang="ta"] #site-chrome.is-scrolled .top-bar-slot{height:0!important;min-height:0!important;overflow:hidden}
+        html[lang="si"] .top-bar,
+        html[lang="ta"] .top-bar{height:auto!important;min-height:var(--lumak-topbar-real);padding:6px 0}
+        html[lang="si"] .top-bar-content,
+        html[lang="ta"] .top-bar-content{flex-wrap:wrap!important;white-space:normal!important;gap:4px 12px!important}
+        html[lang="si"] .top-bar-left,
+        html[lang="ta"] .top-bar-left{flex-wrap:wrap!important;white-space:normal!important;flex:1 1 auto;min-width:0}
+        html[lang="si"] .top-bar-left span,
+        html[lang="ta"] .top-bar-left span{white-space:normal!important;line-height:1.35;font-size:11px}
+        html[lang="si"] .top-bar-right,
+        html[lang="ta"] .top-bar-right{flex-wrap:wrap!important;white-space:normal!important;gap:2px 0}
+        html[lang="si"] .top-bar-right a,
+        html[lang="ta"] .top-bar-right a,
+        html[lang="si"] .top-bar-right .top-link,
+        html[lang="ta"] .top-bar-right .top-link{font-size:11px;line-height:1.35}
+        html[lang="si"] .top-bar-divider,
+        html[lang="ta"] .top-bar-divider{margin:0 6px}
+        html[lang="si"] .category-nav,
+        html[lang="ta"] .category-nav{height:auto!important;max-height:none!important;min-height:var(--lumak-catnav-h)}
+        html[lang="si"] .category-nav .category-nav-content,
+        html[lang="ta"] .category-nav .category-nav-content{height:auto!important;min-height:var(--lumak-catnav-h)!important;white-space:normal!important;gap:8px!important}
+        html[lang="si"] .category-nav .all-categories-btn,
+        html[lang="ta"] .category-nav .all-categories-btn{height:auto!important;white-space:normal!important;line-height:1.3;padding:8px 12px!important;font-size:12px!important;text-align:left}
+        html[lang="si"] .category-nav .category-links,
+        html[lang="ta"] .category-nav .category-links{flex-wrap:wrap!important;white-space:normal!important;overflow-x:visible!important;height:auto!important;padding:4px!important;gap:2px 4px!important}
+        html[lang="si"] .category-nav .cat-link,
+        html[lang="ta"] .category-nav .cat-link{height:auto!important;min-height:34px;padding:6px 10px!important;font-size:12px!important;line-height:1.35}
+        html[lang="si"] .nav-action-text strong,
+        html[lang="ta"] .nav-action-text strong,
+        html[lang="si"] .nav-action-text span,
+        html[lang="ta"] .nav-action-text span{font-size:11.5px;line-height:1.35}
 
 <?php
 $isCurrentHomePage = !empty($isHomePage);
@@ -699,28 +748,33 @@ if ($isCurrentHomePage):
             <div class="mobile-search" style="position:relative;">
                 <div class="search-input-wrap">
                     <i class="fas fa-search search-icon-inside"></i>
-                    <input type="text" id="mobileSearchInput" placeholder="Search products..." autocomplete="off" oninput="handleMobileSearch(this.value)" onkeypress="if(event.key==='Enter')submitMobileSearch()">
+                    <input type="text" id="mobileSearchInput" placeholder="<?php echo htmlspecialchars(t('search_placeholder')); ?>" autocomplete="off" oninput="handleMobileSearch(this.value)" onkeypress="if(event.key==='Enter')submitMobileSearch()">
                 </div>
                 <div class="search-suggestions" id="mobileSearchSuggestions"></div>
             </div>
+            <div style="display:flex;gap:6px;padding:6px 0 10px;border-bottom:1px solid #eef2f6;margin-bottom:6px;">
+                <button type="button" onclick="switchLang('en', event)" style="flex:1;padding:6px 8px;border-radius:8px;border:1px solid <?php echo current_lang()==='en'?'#F1592A':'#e5e7eb'; ?>;background:<?php echo current_lang()==='en'?'#FFF6F2':'#fff'; ?>;font-size:12px;font-weight:600;cursor:pointer;">English</button>
+                <button type="button" onclick="switchLang('si', event)" style="flex:1;padding:6px 8px;border-radius:8px;border:1px solid <?php echo current_lang()==='si'?'#F1592A':'#e5e7eb'; ?>;background:<?php echo current_lang()==='si'?'#FFF6F2':'#fff'; ?>;font-size:12px;font-weight:600;cursor:pointer;">සිංහල</button>
+                <button type="button" onclick="switchLang('ta', event)" style="flex:1;padding:6px 8px;border-radius:8px;border:1px solid <?php echo current_lang()==='ta'?'#F1592A':'#e5e7eb'; ?>;background:<?php echo current_lang()==='ta'?'#FFF6F2':'#fff'; ?>;font-size:12px;font-weight:600;cursor:pointer;">தமிழ்</button>
+            </div>
             <div class="mobile-menu-links">
                 <?php if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && (!isset($_SESSION['is_admin']) || !$_SESSION['is_admin'])): ?>
-                <a href="<?php echo BASE_URL; ?>my-orders.php" class="mobile-menu-item">
+                <a href="<?php echo BASE_URL; ?>profile.php" class="mobile-menu-item">
                     <i class="far fa-user"></i>
-                    <span>Hi, <?php echo htmlspecialchars(explode(' ', $_SESSION['user_name'])[0]); ?></span>
+                    <span><?php echo htmlspecialchars(t('my_profile')); ?> (<?php echo htmlspecialchars(explode(' ', $_SESSION['user_name'])[0]); ?>)</span>
                 </a>
                 <a href="<?php echo BASE_URL; ?>my-orders.php" class="mobile-menu-item">
                     <i class="fas fa-box"></i>
-                    <span>My Orders</span>
+                    <span><?php echo htmlspecialchars(t('my_orders')); ?></span>
                 </a>
                 <a href="<?php echo BASE_URL; ?>controllers/AuthController.php?action=logout" class="mobile-menu-item" data-turbo="false">
                     <i class="fas fa-sign-out-alt"></i>
-                    <span>Logout</span>
+                    <span><?php echo htmlspecialchars(t('logout')); ?></span>
                 </a>
                 <?php else: ?>
                 <a href="<?php echo BASE_URL; ?>login.php" class="mobile-menu-item">
                     <i class="far fa-user"></i>
-                    <span>Login / Register</span>
+                    <span><?php echo htmlspecialchars(t('register_login')); ?></span>
                 </a>
                 <?php endif; ?>
                 <a href="<?php echo BASE_URL; ?>wishlist.php" class="mobile-menu-item">

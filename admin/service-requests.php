@@ -10,7 +10,12 @@ if (!isset($_SESSION['is_admin']) || $_SESSION['is_admin'] !== true) {
 
 $dal = new ServiceRequestDAL();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $dal->updateStatus((int)($_POST['id'] ?? 0), (string)($_POST['status'] ?? 'pending'), trim($_POST['admin_notes'] ?? ''));
+    $reqId = (int)($_POST['id'] ?? 0);
+    if (($_POST['form_action'] ?? '') === 'set_quote') {
+        $dal->setQuotation($reqId, (float)($_POST['quoted_product_price'] ?? 0), (float)($_POST['quoted_delivery_fee'] ?? 0), trim($_POST['admin_notes'] ?? ''));
+    } else {
+        $dal->updateStatus($reqId, (string)($_POST['status'] ?? 'pending'), trim($_POST['admin_notes'] ?? ''));
+    }
     header('Location: ' . BASE_URL . 'admin/service-requests.php?type=' . urlencode((string)($_GET['type'] ?? '')));
     exit;
 }
@@ -86,17 +91,28 @@ $rows = $dal->getAll($filter !== '' ? $filter : null);
                                 <?php if (!empty($row['budget'])): ?><div>Budget / qty: <?php echo htmlspecialchars($row['budget']); ?></div><?php endif; ?>
                                 <?php if (!empty($row['preferred_date'])): ?><div>Date: <?php echo htmlspecialchars($row['preferred_date']); ?></div><?php endif; ?>
                             </td>
-                            <td style="min-width:200px;">
-                                <form method="post" action="service-requests.php?type=<?php echo urlencode($filter); ?>">
+                            <td style="min-width:240px;">
+                                <form method="post" action="service-requests.php?type=<?php echo urlencode($filter); ?>" style="margin-bottom:10px;">
                                     <input type="hidden" name="id" value="<?php echo (int)$row['id']; ?>">
                                     <select name="status" style="width:100%; margin-bottom:8px; padding:8px;">
-                                        <?php foreach (['pending','confirmed','in_progress','completed','cancelled'] as $status): ?>
+                                        <?php foreach (['pending','quoted','approved','confirmed','picked_up','in_progress','in_transit','delivered','completed','cancelled'] as $status): ?>
                                             <option value="<?php echo $status; ?>" <?php echo $row['status'] === $status ? 'selected' : ''; ?>><?php echo ucwords(str_replace('_', ' ', $status)); ?></option>
                                         <?php endforeach; ?>
                                     </select>
-                                    <textarea name="admin_notes" rows="3" style="width:100%; margin-bottom:8px;" placeholder="Notes for the team"><?php echo htmlspecialchars($row['admin_notes'] ?? ''); ?></textarea>
-                                    <button type="submit" style="background:#F1592A; color:#fff; border:0; border-radius:8px; padding:8px 12px; font-weight:700;">Save</button>
+                                    <textarea name="admin_notes" rows="2" style="width:100%; margin-bottom:8px;" placeholder="Notes for the team"><?php echo htmlspecialchars($row['admin_notes'] ?? ''); ?></textarea>
+                                    <button type="submit" style="background:#F1592A; color:#fff; border:0; border-radius:8px; padding:7px 12px; font-weight:700;">Update Status</button>
                                 </form>
+                                <?php if ($row['type'] === 'buy_for_me'): ?>
+                                <form method="post" action="service-requests.php?type=<?php echo urlencode($filter); ?>" style="padding-top:8px;border-top:1px dashed #e2e8f0;">
+                                    <input type="hidden" name="id" value="<?php echo (int)$row['id']; ?>">
+                                    <input type="hidden" name="form_action" value="set_quote">
+                                    <div style="display:flex;gap:6px;margin-bottom:6px;">
+                                        <input type="number" step="0.01" name="quoted_product_price" placeholder="Item LKR" value="<?php echo htmlspecialchars((string)($row['quoted_product_price'] ?? '')); ?>" style="width:50%;padding:6px;font-size:12px;">
+                                        <input type="number" step="0.01" name="quoted_delivery_fee" placeholder="Delivery LKR" value="<?php echo htmlspecialchars((string)($row['quoted_delivery_fee'] ?? '')); ?>" style="width:50%;padding:6px;font-size:12px;">
+                                    </div>
+                                    <button type="submit" style="background:#1E1510; color:#fff; border:0; border-radius:6px; padding:6px 10px; font-size:12px; font-weight:600;">Send Quotation</button>
+                                </form>
+                                <?php endif; ?>
                             </td>
                         </tr>
                     <?php endforeach; ?>

@@ -63,11 +63,25 @@ function partner_ensure_schema(): void
             email VARCHAR(150) DEFAULT NULL,
             title VARCHAR(200) NOT NULL,
             details TEXT NOT NULL,
+            quantity INT(11) DEFAULT 1,
+            shop_name VARCHAR(150) DEFAULT NULL,
+            product_url VARCHAR(500) DEFAULT NULL,
             pickup_address TEXT DEFAULT NULL,
             dropoff_address TEXT DEFAULT NULL,
+            delivery_lat DECIMAL(10,7) DEFAULT NULL,
+            delivery_lng DECIMAL(10,7) DEFAULT NULL,
+            location_pin_url VARCHAR(500) DEFAULT NULL,
+            recipient_name VARCHAR(150) DEFAULT NULL,
+            recipient_phone VARCHAR(30) DEFAULT NULL,
+            parcel_weight VARCHAR(50) DEFAULT NULL,
+            parcel_size VARCHAR(80) DEFAULT NULL,
+            is_fragile TINYINT(1) NOT NULL DEFAULT 0,
             budget VARCHAR(80) DEFAULT NULL,
+            quoted_product_price DECIMAL(10,2) DEFAULT NULL,
+            quoted_delivery_fee DECIMAL(10,2) DEFAULT NULL,
+            customer_approval ENUM('pending','approved','cancelled') NOT NULL DEFAULT 'pending',
             preferred_date DATE DEFAULT NULL,
-            status ENUM('pending','confirmed','in_progress','completed','cancelled') NOT NULL DEFAULT 'pending',
+            status VARCHAR(30) NOT NULL DEFAULT 'pending',
             admin_notes TEXT DEFAULT NULL,
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
             updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -75,6 +89,35 @@ function partner_ensure_schema(): void
             UNIQUE KEY request_number (request_number),
             KEY idx_service_type_status (type, status)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+
+        $srCols = [];
+        foreach ($db->query('SHOW COLUMNS FROM service_requests') as $row) {
+            $srCols[$row['Field']] = true;
+        }
+        $srAdds = [
+            'quantity' => 'ALTER TABLE service_requests ADD COLUMN quantity INT(11) DEFAULT 1',
+            'shop_name' => 'ALTER TABLE service_requests ADD COLUMN shop_name VARCHAR(150) DEFAULT NULL',
+            'product_url' => 'ALTER TABLE service_requests ADD COLUMN product_url VARCHAR(500) DEFAULT NULL',
+            'delivery_lat' => 'ALTER TABLE service_requests ADD COLUMN delivery_lat DECIMAL(10,7) DEFAULT NULL',
+            'delivery_lng' => 'ALTER TABLE service_requests ADD COLUMN delivery_lng DECIMAL(10,7) DEFAULT NULL',
+            'location_pin_url' => 'ALTER TABLE service_requests ADD COLUMN location_pin_url VARCHAR(500) DEFAULT NULL',
+            'recipient_name' => 'ALTER TABLE service_requests ADD COLUMN recipient_name VARCHAR(150) DEFAULT NULL',
+            'recipient_phone' => 'ALTER TABLE service_requests ADD COLUMN recipient_phone VARCHAR(30) DEFAULT NULL',
+            'parcel_weight' => 'ALTER TABLE service_requests ADD COLUMN parcel_weight VARCHAR(50) DEFAULT NULL',
+            'parcel_size' => 'ALTER TABLE service_requests ADD COLUMN parcel_size VARCHAR(80) DEFAULT NULL',
+            'is_fragile' => 'ALTER TABLE service_requests ADD COLUMN is_fragile TINYINT(1) NOT NULL DEFAULT 0',
+            'quoted_product_price' => 'ALTER TABLE service_requests ADD COLUMN quoted_product_price DECIMAL(10,2) DEFAULT NULL',
+            'quoted_delivery_fee' => 'ALTER TABLE service_requests ADD COLUMN quoted_delivery_fee DECIMAL(10,2) DEFAULT NULL',
+            'customer_approval' => "ALTER TABLE service_requests ADD COLUMN customer_approval ENUM('pending','approved','cancelled') NOT NULL DEFAULT 'pending'",
+        ];
+        foreach ($srAdds as $col => $sql) {
+            if (!isset($srCols[$col])) {
+                $db->exec($sql);
+            }
+        }
+        try {
+            $db->exec("ALTER TABLE service_requests MODIFY COLUMN status VARCHAR(30) NOT NULL DEFAULT 'pending'");
+        } catch (Throwable $e) {}
     } catch (Throwable $e) {
         // Schema setup must never block the storefront.
     }
@@ -912,4 +955,34 @@ function partner_store_banner_html(): string
     $html .= '</div><a class="partner-banner-exit" href="' . htmlspecialchars(partner_store_exit_url()) . '" style="font-weight:700;font-size:13px;text-decoration:none;color:#F1592A;">Back to AnyCart</a>'
         . '</div></div>';
     return $html;
+}
+
+function anycart_is_partner_open(array $sup): bool
+{
+    if (!empty($sup['is_temporarily_closed'])) {
+        return false;
+    }
+    $open = trim((string)($sup['opening_time'] ?? ''));
+    $close = trim((string)($sup['closing_time'] ?? ''));
+    if ($open === '' || $close === '') {
+        return true; // No hours configured -> open by default
+    }
+    $tz = new DateTimeZone('Asia/Colombo');
+    $now = new DateTime('now', $tz);
+    $nowTime = $now->format('H:i:s');
+    if ($open <= $close) {
+        return $nowTime >= $open && $nowTime <= $close;
+    }
+    // Overnight hours (e.g. 18:00 to 02:00)
+    return $nowTime >= $open || $nowTime <= $close;
+}
+
+function anycart_partner_hours_label(array $sup): string
+{
+    $open = trim((string)($sup['opening_time'] ?? ''));
+    $close = trim((string)($sup['closing_time'] ?? ''));
+    if ($open !== '' && $close !== '') {
+        return date('g:i A', strtotime($open)) . ' – ' . date('g:i A', strtotime($close));
+    }
+    return trim((string)($sup['opening_hours'] ?? '8:00 AM – 9:00 PM'));
 }

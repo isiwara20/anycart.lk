@@ -75,10 +75,14 @@ try {
     exit;
 }
 
-// Calculate discount percentage
+// Calculate discount percentage & guest vs registered price display
+$isProductPromo = !empty($product['original_price']) && (float)$product['original_price'] > (float)$product['price'];
+$isCustomerLoggedIn = anycart_is_customer_logged_in();
+$isGuestPromoView = $isProductPromo && !$isCustomerLoggedIn;
+$displaySellingPrice = $isGuestPromoView ? (float)$product['original_price'] : (float)$product['price'];
 $discountPercent = 0;
-if ($product['original_price'] && $product['original_price'] > $product['price']) {
-    $discountPercent = round((($product['original_price'] - $product['price']) / $product['original_price']) * 100);
+if ($isProductPromo) {
+    $discountPercent = round((((float)$product['original_price'] - (float)$product['price']) / (float)$product['original_price']) * 100);
 }
 
 $restockUserEmail = '';
@@ -1081,12 +1085,18 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
 
                 <!-- Price -->
                 <div class="product-price-section" id="productPriceSection">
-                    <span class="product-price" id="productPriceDisplay"><?php echo format_price($product['price']); ?></span>
-                    <?php if ($product['original_price'] && $product['original_price'] > $product['price']): ?>
+                    <span class="product-price" id="productPriceDisplay"><?php echo format_price($displaySellingPrice); ?></span>
+                    <?php if (!$isGuestPromoView && $isProductPromo): ?>
                     <span class="product-original-price" id="productOriginalPriceDisplay"><?php echo format_price($product['original_price']); ?></span>
-                    <span class="product-discount-badge" id="productDiscountBadge"><?php echo $discountPercent; ?>% OFF</span>
+                    <span class="product-discount-badge" id="productDiscountBadge"><?php echo $discountPercent; ?>% <?php echo htmlspecialchars(t('off')); ?></span>
                     <?php endif; ?>
                 </div>
+                <?php if ($isGuestPromoView): ?>
+                <div style="margin:8px 0 14px;padding:10px 14px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;font-size:12.5px;color:#9a3412;">
+                    <div><i class="fas fa-tag" style="color:#F1592A;margin-right:6px;"></i> <strong><?php echo htmlspecialchars(t('member_price')); ?>: <?php echo format_price($product['price']); ?></strong> (<?php echo $discountPercent; ?>% <?php echo htmlspecialchars(t('off')); ?>)</div>
+                    <div style="margin-top:4px;"><?php echo htmlspecialchars(t('promo_guest_message')); ?> <a href="<?php echo BASE_URL; ?>login.php?redirect=<?php echo urlencode($_SERVER['REQUEST_URI'] ?? (BASE_URL . 'product.php?slug=' . $slug)); ?>" style="color:#F1592A;font-weight:700;"><?php echo htmlspecialchars(t('register_login')); ?> &rarr;</a></div>
+                </div>
+                <?php endif; ?>
 
                 <!-- Share Product -->
                 <div class="product-share">

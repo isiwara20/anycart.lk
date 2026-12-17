@@ -9,10 +9,21 @@ require_once __DIR__ . '/../dal/ProductDAL.php';
 $pageTitle = 'Our Partners - ' . store_display_name();
 $activeNav = 'partners';
 
+$typeFilter = strtolower(trim((string)($_GET['type'] ?? 'all')));
 $partners = [];
 $partnerProductPreviews = [];
 try {
-    $partners = (new SupplierDAL())->getPublicVerifiedPartners(200);
+    $allPartners = (new SupplierDAL())->getPublicVerifiedPartners(200);
+    foreach ($allPartners as $row) {
+        $pType = strtolower((string)($row['partner_type'] ?? 'shop'));
+        if ($typeFilter === 'restaurant' && $pType !== 'restaurant') {
+            continue;
+        }
+        if ($typeFilter === 'shop' && $pType === 'restaurant') {
+            continue;
+        }
+        $partners[] = $row;
+    }
     $productDAL = new ProductDAL();
     foreach ($partners as $partnerRow) {
         $pid = (int)($partnerRow['id'] ?? 0);
@@ -338,6 +349,17 @@ function partners_display_name(array $partner): string
     </div>
 
     <div class="container">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+            <a href="<?php echo BASE_URL; ?>partners.php" class="partner-btn <?php echo $typeFilter === 'all' ? 'partner-btn-primary' : 'partner-btn-secondary'; ?>" style="flex:0 0 auto;">
+                <?php echo htmlspecialchars(t('partners')); ?>
+            </a>
+            <a href="<?php echo BASE_URL; ?>partners.php?type=restaurant" class="partner-btn <?php echo $typeFilter === 'restaurant' ? 'partner-btn-primary' : 'partner-btn-secondary'; ?>" style="flex:0 0 auto;">
+                <i class="fas fa-utensils"></i> <?php echo htmlspecialchars(t('food_restaurants')); ?>
+            </a>
+            <a href="<?php echo BASE_URL; ?>partners.php?type=shop" class="partner-btn <?php echo $typeFilter === 'shop' ? 'partner-btn-primary' : 'partner-btn-secondary'; ?>" style="flex:0 0 auto;">
+                <i class="fas fa-store"></i> <?php echo htmlspecialchars(t('local_shops')); ?>
+            </a>
+        </div>
         <?php if (empty($partners)): ?>
             <div class="partners-empty">
                 <div><i class="fas fa-store"></i></div>
@@ -372,6 +394,10 @@ function partners_display_name(array $partner): string
                             <div>
                                 <h2><?php echo htmlspecialchars($name); ?></h2>
                                 <div class="partner-meta">
+                                    <?php $isOpen = anycart_is_partner_open($partner); ?>
+                                    <span class="partner-pill" style="background:<?php echo $isOpen ? '#ecfdf5' : '#fef2f2'; ?>;color:<?php echo $isOpen ? '#065f46' : '#991b1b'; ?>;border-color:<?php echo $isOpen ? '#86efac' : '#fecaca'; ?>;">
+                                        <i class="fas fa-circle" style="font-size:8px;"></i> <?php echo htmlspecialchars($isOpen ? t('open_now') : t('closed_now')); ?>
+                                    </span>
                                     <?php if ($district !== ''): ?>
                                         <span class="partner-pill"><i class="fas fa-map-marker-alt"></i> <?php echo htmlspecialchars($district); ?></span>
                                     <?php endif; ?>

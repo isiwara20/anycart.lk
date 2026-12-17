@@ -1333,8 +1333,8 @@ require_once __DIR__ . '/partials/header.php';
                         <div class="etr-about-highlight-item">
                             <i class="fas fa-shipping-fast"></i>
                             <div>
-                                <strong><?php echo $isPartnerStore ? 'AnyCart Delivery' : 'Islandwide Doorstep Delivery'; ?></strong>
-                                <span><?php echo $isPartnerStore ? 'Orders delivered through the AnyCart fulfilment network.' : 'Prompt delivery straight to your location anywhere in Sri Lanka.'; ?></span>
+                                <strong><?php echo $isPartnerStore ? 'AnyCart Delivery' : 'Delivery available within 10 KM of Deniyaya.'; ?></strong>
+                                <span><?php echo $isPartnerStore ? 'Orders delivered through the AnyCart fulfilment network.' : 'Prompt doorstep delivery within a 10 KM radius around Deniyaya.'; ?></span>
                             </div>
                         </div>
                         <div class="etr-about-highlight-item">
@@ -1363,7 +1363,7 @@ require_once __DIR__ . '/partials/header.php';
                 <div class="etr-about-stat-icon"><i class="fas fa-shipping-fast"></i></div>
                 <div class="etr-about-stat-info">
                     <strong>Fast</strong>
-                    <span>Islandwide Delivery</span>
+                    <span><?php echo htmlspecialchars(t('delivery_area_banner')); ?></span>
                 </div>
             </div>
             <div class="etr-about-stat">
@@ -1400,7 +1400,7 @@ require_once __DIR__ . '/partials/header.php';
                             <i class="fas fa-truck-fast"></i>
                             <div>
                                 <strong>Doorstep Delivery</strong>
-                                <span>Islandwide Service</span>
+                                <span><?php echo htmlspecialchars(t('delivery_area_banner')); ?></span>
                             </div>
                         </div>
                     </div>
@@ -1548,7 +1548,7 @@ require_once __DIR__ . '/partials/header.php';
                         <div class="etr-about-value-icon"><i class="fas fa-bolt"></i></div>
                         <div class="etr-about-value-body">
                             <h3>Fast Doorstep Delivery</h3>
-                            <p>Islandwide fulfilment with clear order tracking from confirmation to delivery.</p>
+                            <p><?php echo htmlspecialchars(t('delivery_area_banner')); ?> Clear order tracking from confirmation to delivery.</p>
                         </div>
                     </div>
                     <div class="etr-about-value-card">
@@ -1693,7 +1693,7 @@ require_once __DIR__ . '/partials/header.php';
                                     <a href="mailto:<?php echo htmlspecialchars($email); ?>"><i class="fas fa-envelope"></i> <?php echo htmlspecialchars($email); ?></a>
                                 <?php endif; ?>
                                 <?php if ($whatsapp !== ''): ?>
-                                    <a href="https://wa.me/<?php echo preg_replace('/\D+/', '', $whatsapp); ?>" target="_blank" rel="noopener" class="etr-about-wa-link"><i class="fab fa-whatsapp"></i> <?php echo htmlspecialchars($whatsapp); ?></a>
+                                    <a href="https://wa.me/<?php echo store_whatsapp_international(); ?>" target="_blank" rel="noopener" class="etr-about-wa-link"><i class="fab fa-whatsapp"></i> <?php echo htmlspecialchars($whatsapp); ?></a>
                                 <?php endif; ?>
                                 <?php if ($email === '' && $whatsapp === ''): ?>
                                     <span>Contact details will be updated soon.</span>

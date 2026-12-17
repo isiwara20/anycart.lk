@@ -30,8 +30,8 @@ $address = store_address();
         <p><?php echo htmlspecialchars($storeName); ?> brings a wide selection of quality groceries, authentic Ceylon spices, teas, household essentials, lifestyle goods, and daily essentials right to your doorstep.</p>
     </details>
     <details class="etr-policy-faq-item">
-        <summary>Do you deliver islandwide across Sri Lanka?</summary>
-        <p>Yes! We deliver across all 25 districts in Sri Lanka with reliable courier partners. Fast shipping and tracked door-to-door delivery are standard for every order.</p>
+        <summary>Where do you deliver?</summary>
+        <p><?php echo htmlspecialchars(t('delivery_10km_notice')); ?></p>
     </details>
 </div>
 
@@ -39,7 +39,7 @@ $address = store_address();
 <div class="etr-policy-faq-list">
     <details class="etr-policy-faq-item" open>
         <summary>Do I need an account to place an order?</summary>
-        <p><strong>Yes.</strong> You need a registered account to add items to your cart and complete checkout. <a href="<?php echo BASE_URL; ?>register.php">Create a free account</a> or <a href="<?php echo BASE_URL; ?>login.php">log in</a> to start shopping.</p>
+        <p><strong>No.</strong> You can <a href="<?php echo BASE_URL; ?>login.php?guest=1">Continue as Guest</a> to browse, add items to cart, and order via WhatsApp. Registered customers also unlock promotional discounts and loyalty rewards.</p>
     </details>
     <details class="etr-policy-faq-item">
         <summary>How do I place an order?</summary>

@@ -1327,7 +1327,7 @@ foreach ([
             </div>
         </div>
         <?php if ($contactWhatsapp !== ''): ?>
-        <a href="https://wa.me/<?php echo preg_replace('/\D+/', '', $contactWhatsapp); ?>" target="_blank" rel="noopener" class="etr-contact-quick-item">
+        <a href="https://wa.me/<?php echo store_whatsapp_international(); ?>" target="_blank" rel="noopener" class="etr-contact-quick-item">
             <i class="fab fa-whatsapp"></i>
             <div class="etr-contact-quick-content">
                 <strong>WhatsApp</strong>

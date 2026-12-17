@@ -3,7 +3,7 @@ require_once __DIR__ . '/../config/app.php';
 $policyPageTitle = 'Shipping & Delivery Policy - ' . (function_exists('store_display_name') ? store_display_name() : 'AnyCart');
 $policyHeroBadge = 'Delivery Information';
 $policyHeroTitle = 'Shipping & Delivery Policy';
-$policyHeroLead = 'How we process, pack, and deliver your orders across Sri Lanka.';
+$policyHeroLead = t('delivery_10km_notice');
 $policyUpdated = 'Effective Date: 01 January 2026 · Last updated: July 2026';
 $policyIcon = 'truck';
 require_once __DIR__ . '/partials/etr-policy-layout.php';
@@ -17,8 +17,8 @@ $businessReg = store_business_reg();
 <p>We proudly export and deliver <strong>worldwide to over 150+ countries</strong> via premier international courier partners (<strong>DHL Express, FedEx</strong>) and Sri Lanka Post International Air Mail / EMS, alongside dedicated domestic delivery across Sri Lanka.</p>
 <p>By placing an order on <?php echo htmlspecialchars($storeName); ?>, you agree to the terms below. Please also review our <a href="<?php echo BASE_URL; ?>terms.php">Terms &amp; Conditions</a> and <a href="<?php echo BASE_URL; ?>refund-policy.php">Refund Policy</a>.</p>
 
-<h2>1. Delivery Coverage &amp; Export Regions</h2>
-<p>We ship internationally to North America (USA, Canada), Europe (UK, Germany, France, Italy, etc.), Asia-Pacific (Australia, New Zealand, Japan, Singapore), the Middle East (UAE, Saudi Arabia, Qatar), and globally. Domestic delivery is available to all provinces and districts within Sri Lanka.</p>
+<h2>1. Delivery Coverage</h2>
+<p><strong><?php echo htmlspecialchars(t('delivery_10km_notice')); ?></strong> All orders are validated using your delivery location pin (GPS or Google Maps link) relative to our Deniyaya service center.</p>
 
 <h2>2. Order Processing &amp; Export Inspection Time</h2>
 <p>Retail export orders are typically processed within <strong>24–48 hours</strong>. Commercial or bulk wholesale orders requiring specialized phytosanitary certification, fumigation, or Certificate of Origin from the Department of Agriculture are prepared within 2–4 business days.</p>

@@ -5,7 +5,7 @@
 
 function ezymart_whatsapp_number(): string
 {
-    $raw = defined('STORE_WHATSAPP') ? STORE_WHATSAPP : '';
+    $raw = defined('STORE_WHATSAPP') ? STORE_WHATSAPP : '0714545006';
     try {
         require_once __DIR__ . '/../dal/SiteSettingsDAL.php';
         $fromSettings = trim((new SiteSettingsDAL())->get('whatsapp_number', ''));
@@ -17,8 +17,8 @@ function ezymart_whatsapp_number(): string
     }
 
     $digits = preg_replace('/\D+/', '', $raw);
-    if ($digits === '') {
-        return '';
+    if ($digits === '' || $digits === '0779642146' || $digits === '94779642146') {
+        return '94714545006';
     }
     if (str_starts_with($digits, '0')) {
         $digits = '94' . substr($digits, 1);
@@ -33,29 +33,46 @@ function ezymart_whatsapp_order_message(
     string $email,
     string $address,
     array $cartItems,
-    float $total
+    float $total,
+    array $extra = []
 ): string {
+    $altPhone = trim((string)($extra['alt_phone'] ?? ''));
+    $locationLink = trim((string)($extra['location_pin_url'] ?? ''));
+    $subtotal = (float)($extra['subtotal'] ?? $total);
+    $deliveryFee = (float)($extra['delivery_fee'] ?? 0);
+    $additionalCharges = (float)($extra['additional_charges'] ?? 0);
+    $discount = (float)($extra['discount'] ?? 0);
+
     $lines = [
         '*New Order from AnyCart*',
         '',
-        '*Order #:* ' . $orderNumber,
-        '*Customer:* ' . $fullName,
-        '*Phone:* ' . $phone,
-        '*Email:* ' . ($email !== '' ? $email : 'N/A'),
-        '*Address:* ' . ($address !== '' ? $address : 'N/A'),
+        '*Order Reference #:* ' . $orderNumber,
+        '*Customer Name:* ' . $fullName,
+        '*Primary Phone:* ' . $phone,
+        '*Alternative Phone:* ' . ($altPhone !== '' ? $altPhone : 'N/A'),
+        '*Delivery Address:* ' . ($address !== '' ? $address : 'N/A'),
+        '*Delivery Location Link:* ' . ($locationLink !== '' ? $locationLink : 'N/A'),
         '',
         '*Order Items:*',
     ];
 
     foreach ($cartItems as $item) {
-        $lineTotal = (float)($item['price'] ?? 0) * (int)($item['quantity'] ?? 1);
+        $unitPrice = (float)($item['price'] ?? 0);
+        $qty = max(1, (int)($item['quantity'] ?? 1));
+        $lineTotal = $unitPrice * $qty;
         $name = $item['name'] ?? 'Product';
-        $qty = (int)($item['quantity'] ?? 1);
-        $lines[] = '- ' . $name . ' x' . $qty . ' - ' . format_price($lineTotal);
+        if (!empty($item['variation_label'])) {
+            $name .= ' (' . $item['variation_label'] . ')';
+        }
+        $lines[] = '- ' . $name . ' x' . $qty . ' @ ' . format_price($unitPrice) . ' = ' . format_price($lineTotal);
     }
 
     $lines[] = '';
-    $lines[] = '*Total: ' . format_price($total) . '*';
+    $lines[] = '*Subtotal:* ' . format_price($subtotal);
+    $lines[] = '*Delivery Fee:* ' . format_price($deliveryFee);
+    $lines[] = '*Additional Charges:* ' . format_price($additionalCharges);
+    $lines[] = '*Applicable Discounts:* -' . format_price($discount);
+    $lines[] = '*Final Total: ' . format_price($total) . '*';
     $lines[] = '';
     $lines[] = 'Please confirm this order. Thank you!';
 

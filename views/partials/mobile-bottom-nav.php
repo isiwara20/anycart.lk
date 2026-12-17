@@ -21,32 +21,32 @@ try {
         <a href="<?php echo BASE_URL; ?>" class="mobile-nav-item<?php echo $mobileNavHomeActive ? ' is-active' : ''; ?>" data-nav="home">
             <span class="mobile-nav-dot" aria-hidden="true"></span>
             <i class="fas fa-home"></i>
-            <span class="mobile-nav-label">Home</span>
+            <span class="mobile-nav-label"><?php echo htmlspecialchars(t('home')); ?></span>
         </a>
 
         <button type="button" class="mobile-nav-item" id="mobileNavCategoriesBtn" data-nav="categories" aria-expanded="false" aria-controls="mobileCatSheet">
             <span class="mobile-nav-dot" aria-hidden="true"></span>
             <i class="fas fa-th"></i>
-            <span class="mobile-nav-label">Categories</span>
+            <span class="mobile-nav-label"><?php echo htmlspecialchars(t('collections')); ?></span>
         </button>
 
         <a href="<?php echo BASE_URL; ?>shop.php" class="mobile-nav-item mobile-nav-item--shop<?php echo $mobileNavShopActive ? ' is-active' : ''; ?>" data-nav="shop">
             <span class="mobile-nav-shop-ring">
                 <i class="fas fa-shopping-bag"></i>
             </span>
-            <span class="mobile-nav-label">Shop</span>
+            <span class="mobile-nav-label"><?php echo htmlspecialchars(t('shop')); ?></span>
         </a>
 
         <a href="<?php echo BASE_URL; ?>wishlist.php" class="mobile-nav-item<?php echo $mobileNavWishActive ? ' is-active' : ''; ?>" data-nav="wishlist">
             <span class="mobile-nav-dot" aria-hidden="true"></span>
             <i class="far fa-heart"></i>
-            <span class="mobile-nav-label">Wishlist</span>
+            <span class="mobile-nav-label"><?php echo htmlspecialchars(t('wishlist')); ?></span>
         </a>
 
         <a href="<?php echo $mobileNavAccountUrl; ?>" class="mobile-nav-item<?php echo $mobileNavAccountActive ? ' is-active' : ''; ?>" data-nav="account"<?php echo !$mobileNavLoggedIn ? ' data-turbo="false"' : ''; ?>>
             <span class="mobile-nav-dot" aria-hidden="true"></span>
             <i class="far fa-user"></i>
-            <span class="mobile-nav-label">Account</span>
+            <span class="mobile-nav-label"><?php echo htmlspecialchars(t('my_account')); ?></span>
         </a>
     </div>
 </nav>
@@ -54,20 +54,20 @@ try {
 <div class="mobile-cat-overlay" id="mobileCatOverlay" hidden></div>
 <div class="mobile-cat-sheet" id="mobileCatSheet" role="dialog" aria-modal="true" aria-labelledby="mobileCatSheetTitle" hidden>
     <div class="mobile-cat-sheet-header">
-        <h3 id="mobileCatSheetTitle">Categories</h3>
-        <button type="button" class="mobile-cat-sheet-close" id="mobileCatSheetClose" aria-label="Close categories">
+        <h3 id="mobileCatSheetTitle"><?php echo htmlspecialchars(t('all_categories')); ?></h3>
+        <button type="button" class="mobile-cat-sheet-close" id="mobileCatSheetClose" aria-label="<?php echo htmlspecialchars(t('close')); ?>">
             <i class="fas fa-times"></i>
         </button>
     </div>
     <div class="mobile-cat-sheet-body">
         <a href="<?php echo BASE_URL; ?>shop.php" class="mobile-cat-sheet-item mobile-cat-sheet-all">
             <i class="fas fa-store"></i>
-            <span>All Products</span>
+            <span><?php echo htmlspecialchars(t('all_categories')); ?></span>
             <i class="fas fa-chevron-right"></i>
         </a>
         <?php foreach ($mobileNavCategories as $mCat): ?>
         <a href="<?php echo BASE_URL; ?>shop.php?category=<?php echo htmlspecialchars($mCat['slug']); ?>" class="mobile-cat-sheet-item">
-            <span><?php echo htmlspecialchars($mCat['name']); ?></span>
+            <span><?php echo htmlspecialchars(t_category($mCat['name'])); ?></span>
             <i class="fas fa-chevron-right"></i>
         </a>
         <?php endforeach; ?>

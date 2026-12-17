@@ -109,12 +109,12 @@ function absolute_url(string $path = ''): string
 }
 
 // Store contact details (defaults — override in Admin → Site Settings)
-define('STORE_PHONE_1', '0779642146');
+define('STORE_PHONE_1', '0714545006');
 define('STORE_PHONE_2', '');
 define('STORE_EMAIL', 'info@anycart.lk');
 define('STORE_DOMAIN', 'anycart.lk');
 define('STORE_LOCATION', 'No:35, Jana udana Gammanaya, Viharahena RD, Deniyaya');
-define('STORE_WHATSAPP', '0779642146');
+define('STORE_WHATSAPP', '0714545006');
 
 // Map defaults (override in Admin → Site Settings → Store Location & Map)
 define('STORE_MAP_URL', '');
@@ -146,6 +146,9 @@ require_once __DIR__ . '/../helpers/partner_store.php';
 require_once __DIR__ . '/../helpers/schema.php';
 anycart_ensure_core_tables();
 partner_store_boot();
+require_once __DIR__ . '/../helpers/guest_cart.php';
+require_once __DIR__ . '/../helpers/delivery.php';
+require_once __DIR__ . '/../helpers/loyalty.php';
 
 // Error reporting (set to 0 in production)
 error_reporting(E_ALL);

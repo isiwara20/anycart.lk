@@ -23,7 +23,7 @@ $businessReg = store_business_reg();
         <?php endif; ?>
         <?php if ($email !== ''): ?><li><strong>Email:</strong> <a href="mailto:<?php echo htmlspecialchars($email); ?>"><?php echo htmlspecialchars($email); ?></a></li><?php endif; ?>
         <li><strong>Website:</strong> <a href="https://<?php echo STORE_DOMAIN; ?>" target="_blank" rel="noopener"><?php echo STORE_DOMAIN; ?></a></li>
-        <?php if ($whatsapp !== ''): ?><li><strong>WhatsApp:</strong> <a href="https://wa.me/<?php echo preg_replace('/\D+/', '', $whatsapp); ?>" target="_blank" rel="noopener"><?php echo htmlspecialchars($whatsapp); ?></a></li><?php endif; ?>
+        <?php if ($whatsapp !== ''): ?><li><strong>WhatsApp:</strong> <a href="https://wa.me/<?php echo store_whatsapp_international(); ?>" target="_blank" rel="noopener"><?php echo htmlspecialchars($whatsapp); ?></a></li><?php endif; ?>
         <li><strong>Contact form:</strong> <a href="<?php echo BASE_URL; ?>contact.php">Contact Us</a></li>
     </ul>
 </div>

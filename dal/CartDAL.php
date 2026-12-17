@@ -38,6 +38,7 @@ class CartDAL {
     public function getByUser($userId) {
         $stmt = $this->conn->prepare("
             SELECT c.*, p.name, p.slug, p.image, p.author, p.original_price, p.has_variations,
+            p.weight_kg, p.category_charge_type, cat.name AS category_name,
             CASE
                 WHEN c.variation_id > 0 AND pv.price IS NOT NULL THEN pv.price
                 ELSE COALESCE(md.deal_price, p.price)
@@ -54,6 +55,7 @@ class CartDAL {
             pv.sku AS variation_sku
             FROM " . $this->table . " c
             JOIN products p ON c.product_id = p.id
+            LEFT JOIN categories cat ON cat.id = p.category_id
             LEFT JOIN product_variations pv ON pv.id = c.variation_id AND c.variation_id > 0
             LEFT JOIN mega_deals md ON md.product_id = p.id AND md.status = 'active'
                 AND (md.start_date IS NULL OR md.start_date <= CURDATE())

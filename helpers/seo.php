@@ -21,7 +21,7 @@ function ezymart_product_meta_description(string $productName): string
     $domain = defined('STORE_DOMAIN') ? STORE_DOMAIN : 'anycart.lk';
 
     $full = sprintf(
-        '%s Price in Sri Lanka. Buy 100%% original %s at the best price in Sri Lanka with islandwide delivery. Shop at %s.',
+        '%s Price in Sri Lanka. Buy 100%% original %s at the best price with delivery within 10 KM of Deniyaya. Shop at %s.',
         $name,
         $name,
         $domain
@@ -31,7 +31,7 @@ function ezymart_product_meta_description(string $productName): string
     }
 
     $medium = sprintf(
-        '%s Price in Sri Lanka. Buy original %s online with islandwide delivery at %s.',
+        '%s Price in Sri Lanka. Buy original %s online with delivery within 10 KM of Deniyaya at %s.',
         $name,
         $name,
         $domain

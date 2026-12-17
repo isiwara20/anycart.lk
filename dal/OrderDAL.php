@@ -64,7 +64,7 @@ class OrderDAL {
             "ALTER TABLE orders ADD COLUMN payment_method VARCHAR(20) DEFAULT 'cod' AFTER delivery_method",
             "ALTER TABLE orders ADD COLUMN payment_status ENUM('pending', 'paid', 'failed') DEFAULT 'pending' AFTER payment_method",
             "ALTER TABLE orders ADD COLUMN order_status ENUM('pending', 'receipt_uploaded', 'awaiting_admin_verification', 'processing', 'shipped', 'in_transit', 'delivered', 'completed', 'cancelled', 'refund_requested', 'refunded', 'disputed') DEFAULT 'pending' AFTER payment_status",
-            "ALTER TABLE orders MODIFY COLUMN order_status ENUM('pending', 'receipt_uploaded', 'awaiting_admin_verification', 'processing', 'shipped', 'in_transit', 'delivered', 'completed', 'cancelled', 'refund_requested', 'refunded', 'disputed') NOT NULL DEFAULT 'pending'",
+            "ALTER TABLE orders MODIFY COLUMN order_status ENUM('pending', 'confirmed', 'receipt_uploaded', 'awaiting_admin_verification', 'processing', 'shipped', 'in_transit', 'delivered', 'completed', 'cancelled', 'refund_requested', 'refunded', 'disputed') NOT NULL DEFAULT 'pending'",
             "ALTER TABLE orders ADD COLUMN points_earned INT DEFAULT 0 AFTER order_status",
             "ALTER TABLE order_items ADD COLUMN variation_id INT NULL",
             "ALTER TABLE order_items ADD COLUMN variation_label VARCHAR(255) NULL",
@@ -89,6 +89,46 @@ class OrderDAL {
         $stmt = $this->conn->prepare("INSERT INTO orders (order_number, user_id, full_name, email, phone, shipping_country, district, city, postal_code, address_1, address_2, notes, subtotal, discount, delivery_fee, total, coupon_code, delivery_method, payment_method, payment_status, order_status, points_earned) VALUES (:order_number, :user_id, :full_name, :email, :phone, :shipping_country, :district, :city, :postal_code, :address_1, :address_2, :notes, :subtotal, :discount, :delivery_fee, :total, :coupon_code, :delivery_method, :payment_method, :payment_status, :order_status, :points_earned)");
         $stmt->execute($data);
         return $this->conn->lastInsertId();
+    }
+
+    public function updateExtendedFields(int $orderId, array $fields): void {
+        $allowed = ['is_guest', 'alt_phone', 'delivery_lat', 'delivery_lng', 'location_pin_url', 'delivery_distance_km', 'additional_charges', 'submission_token', 'loyalty_discount'];
+        $sets = [];
+        $params = [':id' => $orderId];
+        foreach ($allowed as $col) {
+            if (array_key_exists($col, $fields)) {
+                $sets[] = "`$col` = :$col";
+                $params[":$col"] = $fields[$col];
+            }
+        }
+        if ($sets) {
+            $stmt = $this->conn->prepare("UPDATE orders SET " . implode(', ', $sets) . " WHERE id = :id");
+            $stmt->execute($params);
+        }
+    }
+
+    public function getBySubmissionToken(string $token): ?array {
+        if ($token === '') return null;
+        $stmt = $this->conn->prepare("SELECT * FROM orders WHERE submission_token = :token LIMIT 1");
+        $stmt->execute([':token' => $token]);
+        $row = $stmt->fetch();
+        return $row ?: null;
+    }
+
+    public function getByOrderNumberAndPhone(string $orderNumber, string $phone): ?array {
+        $normPhone = preg_replace('/\D+/', '', $phone);
+        if (str_starts_with($normPhone, '94') && strlen($normPhone) === 11) {
+            $normPhone = '0' . substr($normPhone, 2);
+        }
+        $stmt = $this->conn->prepare("SELECT * FROM orders WHERE UPPER(order_number) = UPPER(:num) LIMIT 1");
+        $stmt->execute([':num' => trim($orderNumber)]);
+        $order = $stmt->fetch();
+        if (!$order) return null;
+        $orderPhone = preg_replace('/\D+/', '', (string)($order['phone'] ?? ''));
+        if (str_starts_with($orderPhone, '94') && strlen($orderPhone) === 11) {
+            $orderPhone = '0' . substr($orderPhone, 2);
+        }
+        return ($normPhone !== '' && $orderPhone === $normPhone) ? $order : null;
     }
 
     public function addOrderItem($orderId, $productId, $productName, $price, $quantity, $variationId = null, $variationLabel = null) {
@@ -167,19 +207,26 @@ class OrderDAL {
     }
 
     public function updateOrderStatus($orderId, $status) {
-        // Enforce Mandatory Pending Order Rule from SRS Section 8.2:
-        // Order must remain Pending until courier receipt is uploaded.
         if (in_array($status, ['shipped', 'in_transit', 'delivered', 'completed'], true)) {
-            $chk = $this->conn->prepare("SELECT courier_receipt_path FROM orders WHERE id = :id");
+            $chk = $this->conn->prepare("SELECT courier_receipt_path, delivery_method, payment_method FROM orders WHERE id = :id");
             $chk->execute([':id' => $orderId]);
-            $rpath = $chk->fetchColumn();
-            if (empty($rpath)) {
+            $row = $chk->fetch(PDO::FETCH_ASSOC);
+            $isLocal = $row && (($row['delivery_method'] ?? '') === 'deniyaya_local' || ($row['payment_method'] ?? '') === 'whatsapp');
+            if (!$isLocal && empty($row['courier_receipt_path'])) {
                 throw new InvalidArgumentException("Cannot move order to '$status' without an uploaded courier receipt!");
             }
         }
 
         $stmt = $this->conn->prepare("UPDATE orders SET order_status = :status WHERE id = :id");
-        return $stmt->execute([':status' => $status, ':id' => $orderId]);
+        $ok = $stmt->execute([':status' => $status, ':id' => $orderId]);
+        if ($ok) {
+            if (in_array($status, ['confirmed', 'delivered', 'completed'], true) && function_exists('anycart_loyalty_award_for_order')) {
+                anycart_loyalty_award_for_order((int)$orderId);
+            } elseif (in_array($status, ['cancelled', 'refunded'], true) && function_exists('anycart_loyalty_reverse_for_order')) {
+                anycart_loyalty_reverse_for_order((int)$orderId);
+            }
+        }
+        return $ok;
     }
 
     public function getBySupplier(int $supplierId, int $limit = 50) {

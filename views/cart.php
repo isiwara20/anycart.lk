@@ -5,15 +5,19 @@ require_once __DIR__ . '/../dal/CartDAL.php';
 require_once __DIR__ . '/../dal/ProductDAL.php';
 require_once __DIR__ . '/../dal/CouponDAL.php';
 
+$isLoggedIn = anycart_is_customer_logged_in();
+$savedSelectionMap = (isset($_SESSION['checkout_selected_items']) && is_array($_SESSION['checkout_selected_items']))
+    ? array_flip($_SESSION['checkout_selected_items'])
+    : null;
 $cartItems = [];
 $cartCount = 0;
 $subtotal = 0;
 $discount = 0;
 $couponMessage = '';
 $couponError = '';
-$appliedCode = $_SESSION['applied_coupon'] ?? '';
+$appliedCode = $isLoggedIn ? ($_SESSION['applied_coupon'] ?? '') : '';
 
-if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true && (!isset($_SESSION['is_admin']) || !$_SESSION['is_admin'])) {
+if ($isLoggedIn) {
     try {
         $cartDAL = new CartDAL();
         $cartItems = $cartDAL->getByUser($_SESSION['user_id']);
@@ -24,11 +28,19 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true && (!isset(
     } catch (Exception $e) {
         $cartItems = [];
     }
+} else {
+    $cartItems = anycart_guest_cart_items();
+    $cartCount = count($cartItems);
+    foreach ($cartItems as $item) {
+        $subtotal += $item['price'] * $item['quantity'];
+    }
 }
 
-// Handle coupon apply/remove
+// Handle coupon apply/remove (registered customers only)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['coupon_action'])) {
-    if ($_POST['coupon_action'] === 'apply') {
+    if (!$isLoggedIn) {
+        $couponError = t('promo_guest_message');
+    } elseif ($_POST['coupon_action'] === 'apply') {
         $code = trim($_POST['promo_code'] ?? '');
         if (!empty($code)) {
             try {
@@ -51,8 +63,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['coupon_action'])) {
     }
 }
 
-// Calculate discount if coupon is applied
-if (!empty($appliedCode) && $subtotal > 0) {
+// Calculate discount if coupon is applied (registered customers only)
+if ($isLoggedIn && !empty($appliedCode) && $subtotal > 0) {
     try {
         $couponDAL = new CouponDAL();
         $result = $couponDAL->validateCoupon($appliedCode, $subtotal);
@@ -65,13 +77,11 @@ if (!empty($appliedCode) && $subtotal > 0) {
     } catch (Exception $e) {}
 }
 
-// Delivery fee from admin settings
-require_once __DIR__ . '/../dal/SiteSettingsDAL.php';
-$settingsDAL = new SiteSettingsDAL();
-$deliveryFeeAmount = (int)$settingsDAL->get('delivery_fee', '250');
-$freeDeliveryThreshold = (int)$settingsDAL->get('free_delivery_threshold', '2500');
-$deliveryFee = ($freeDeliveryThreshold > 0 && $subtotal >= $freeDeliveryThreshold) ? 0 : $deliveryFeeAmount;
-$total = $subtotal - $discount + $deliveryFee;
+// Delivery fee & additional charges from Deniyaya pricing rules
+$deliveryBreakdown = anycart_calculate_delivery_breakdown($cartItems, null, !$isLoggedIn, (float)$subtotal);
+$deliveryFee = (float)$deliveryBreakdown['delivery_fee'];
+$additionalCharges = (float)$deliveryBreakdown['additional_charges'];
+$total = max(0, $subtotal - $discount + $deliveryFee + $additionalCharges);
 
 // Get random products for "You May Also Like"
 try {
@@ -101,11 +111,16 @@ try {
 .cart-table-wrap::-webkit-scrollbar-thumb:hover { background: var(--purple-primary, var(--cl-gold)); }
 .cart-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .cart-table thead th { background: linear-gradient(135deg, var(--cl-gold-hover), var(--cl-gold)); color: #fff; padding: 14px 18px; font-size: 12px; font-weight: 600; text-align: left; text-transform: uppercase; letter-spacing: 0.5px; position: sticky; top: 0; z-index: 2; }
-.cart-table thead th:nth-child(1) { width: 40%; }
-.cart-table thead th:nth-child(2) { width: 18%; }
-.cart-table thead th:nth-child(3) { width: 18%; }
-.cart-table thead th:nth-child(4) { width: 16%; }
-.cart-table thead th:nth-child(5) { width: 8%; }
+.cart-table thead th:nth-child(1) { width: 46px; text-align: center; padding: 14px 8px; }
+.cart-table thead th:nth-child(2) { width: 38%; }
+.cart-table thead th:nth-child(3) { width: 17%; }
+.cart-table thead th:nth-child(4) { width: 17%; }
+.cart-table thead th:nth-child(5) { width: 16%; }
+.cart-table thead th:nth-child(6) { width: 8%; }
+.cart-select-cell { text-align: center; padding: 18px 8px !important; }
+.cart-checkbox { width: 18px; height: 18px; accent-color: #16a34a; cursor: pointer; vertical-align: middle; }
+.cart-table tbody tr.cart-row-unselected { opacity: 0.55; }
+.btn-checkout.disabled, .btn-checkout:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
 .cart-table tbody td { padding: 18px; border-bottom: 1px solid #FFF6F2; vertical-align: middle; }
 .cart-table tbody tr:last-child td { border-bottom: none; }
 .cart-table tbody tr:hover { background: var(--purple-soft, #FFFCFA); }
@@ -225,15 +240,16 @@ try {
 .cart-table, .cart-table tbody { display: block; width: 100%; }
 .cart-table tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px; margin-bottom: 12px; background: #fff; border: 1px solid #eee; border-radius: 12px; position: relative; }
 .cart-table tbody td { display: block; padding: 0; border: none; }
-.cart-table tbody td:first-child { width: 100%; }
+.cart-table tbody td:nth-child(1) { width: auto; padding: 0 !important; }
+.cart-table tbody td:nth-child(2) { flex: 1; min-width: calc(100% - 36px); }
 .cart-product { gap: 12px; }
 .cart-product-img { width: 55px; height: 55px; min-width: 55px; }
 .cart-product-info h4 { font-size: 12px; }
 .cart-product-info .cart-author { font-size: 10px; }
-.cart-table tbody td:nth-child(2) { order: 2; font-size: 13px; }
-.cart-table tbody td:nth-child(3) { order: 3; }
-.cart-table tbody td:nth-child(4) { order: 4; margin-left: auto; font-size: 13px; font-weight: 700; }
-.cart-table tbody td:nth-child(5) { order: 5; position: absolute; top: 12px; right: 12px; }
+.cart-table tbody td:nth-child(3) { order: 2; font-size: 13px; }
+.cart-table tbody td:nth-child(4) { order: 3; }
+.cart-table tbody td:nth-child(5) { order: 4; margin-left: auto; font-size: 13px; font-weight: 700; }
+.cart-table tbody td:nth-child(6) { order: 5; position: absolute; top: 12px; right: 12px; }
 .cart-qty button { width: 28px; height: 28px; font-size: 12px; }
 .cart-qty span { width: 30px; font-size: 12px; line-height: 28px; }
 .cart-header { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -288,27 +304,27 @@ try {
 <!-- Breadcrumb -->
 <div class="product-page-breadcrumb">
     <div class="container">
-        <a href="<?php echo BASE_URL; ?>">Home</a>
+        <a href="<?php echo BASE_URL; ?>"><?php echo htmlspecialchars(t('home')); ?></a>
         <span class="separator"><i class="fas fa-chevron-right"></i></span>
-        <span>Cart</span>
+        <span><?php echo htmlspecialchars(t('cart')); ?></span>
     </div>
 </div>
 
 <section class="cart-section">
     <div class="container">
         <div class="cart-header">
-            <h1>Your Cart <span>(<?php echo $cartCount; ?> Item<?php echo $cartCount !== 1 ? 's' : ''; ?>)</span></h1>
+            <h1><?php echo htmlspecialchars(t('your_cart')); ?> <span>(<?php echo $cartCount; ?>)</span></h1>
             <a href="<?php echo BASE_URL; ?>shop.php" class="continue-shopping">
-                <i class="fas fa-arrow-left"></i> Continue Shopping
+                <i class="fas fa-arrow-left"></i> <?php echo htmlspecialchars(t('continue_shopping')); ?>
             </a>
         </div>
 
         <?php if (empty($cartItems)): ?>
         <div class="empty-cart">
             <i class="fas fa-shopping-cart"></i>
-            <h3>Your cart is empty</h3>
-            <p>Looks like you haven't added any products yet.</p>
-            <a href="<?php echo BASE_URL; ?>shop.php"><i class="fas fa-store"></i> Browse Products</a>
+            <h3><?php echo htmlspecialchars(t('cart_empty')); ?></h3>
+            <p><?php echo htmlspecialchars(t('cart_empty_desc')); ?></p>
+            <a href="<?php echo BASE_URL; ?>shop.php"><i class="fas fa-store"></i> <?php echo htmlspecialchars(t('browse_products')); ?></a>
         </div>
         <?php else: ?>
         <div class="cart-layout">
@@ -318,10 +334,11 @@ try {
                     <table class="cart-table">
                         <thead>
                             <tr>
-                                <th>Product</th>
-                                <th>Price</th>
-                                <th>Quantity</th>
-                                <th>Total</th>
+                                <th><input type="checkbox" id="cartSelectAll" class="cart-checkbox" checked title="Select All"></th>
+                                <th><?php echo htmlspecialchars(t('product_col')); ?></th>
+                                <th><?php echo htmlspecialchars(t('price')); ?></th>
+                                <th><?php echo htmlspecialchars(t('quantity')); ?></th>
+                                <th><?php echo htmlspecialchars(t('total_col')); ?></th>
                                 <th></th>
                             </tr>
                         </thead>
@@ -329,11 +346,24 @@ try {
                             <?php foreach ($cartItems as $item):
                                 $variationId = (int)($item['variation_id'] ?? 0);
                                 $cartLineKey = $item['product_id'] . '_' . $variationId;
+                                $isItemSelected = ($savedSelectionMap === null) ? true : isset($savedSelectionMap[$cartLineKey]);
                                 $itemTotal = $item['price'] * $item['quantity'];
                                 $discount = ($item['original_price'] && $item['original_price'] > $item['price']) 
                                     ? round((($item['original_price'] - $item['price']) / $item['original_price']) * 100) : 0;
+                                $itemWeightKg = isset($item['weight_kg']) && is_numeric($item['weight_kg']) ? (float)$item['weight_kg'] : 0.5;
+                                $chargeType = strtolower(trim((string)($item['category_charge_type'] ?? '')));
+                                $nameLower = strtolower((string)($item['name'] ?? ''));
+                                $catLower = strtolower((string)($item['category_name'] ?? ''));
+                                if ($chargeType === '' && strpos($nameLower, 'gas') !== false || strpos($catLower, 'gas') !== false) {
+                                    $chargeType = 'gas';
+                                } elseif ($chargeType === '' && (strpos($nameLower, 'cement') !== false || strpos($catLower, 'cement') !== false)) {
+                                    $chargeType = 'cement';
+                                }
                             ?>
-                            <tr>
+                            <tr class="cart-item-row<?php echo $isItemSelected ? '' : ' cart-row-unselected'; ?>" data-line-key="<?php echo htmlspecialchars($cartLineKey); ?>" data-price="<?php echo (float)$item['price']; ?>" data-weight-kg="<?php echo $itemWeightKg; ?>" data-charge-type="<?php echo htmlspecialchars($chargeType); ?>">
+                                <td class="cart-select-cell">
+                                    <input type="checkbox" class="cart-checkbox cart-item-checkbox" value="<?php echo htmlspecialchars($cartLineKey); ?>" <?php echo $isItemSelected ? 'checked' : ''; ?> aria-label="Select <?php echo htmlspecialchars($item['name']); ?>">
+                                </td>
                                 <td>
                                     <div class="cart-product">
                                         <?php if ($item['image']): ?>
@@ -386,46 +416,57 @@ try {
 
                 <form action="<?php echo BASE_URL; ?>controllers/CartController.php" method="POST" style="display:inline;">
                     <input type="hidden" name="action" value="clear">
-                    <button type="submit" class="clear-cart-btn" onclick="return confirm('Clear all items from cart?')">
-                        <i class="fas fa-trash"></i> Clear Cart
+                    <button type="submit" class="clear-cart-btn" onclick="return confirm('<?php echo htmlspecialchars(t('clear_cart'), ENT_QUOTES); ?>?')">
+                        <i class="fas fa-trash"></i> <?php echo htmlspecialchars(t('clear_cart')); ?>
                     </button>
                 </form>
             </div>
 
             <!-- Order Summary -->
             <div class="order-summary">
-                <h3>Order Summary</h3>
+                <h3><?php echo htmlspecialchars(t('order_summary')); ?></h3>
                 <div class="summary-row">
-                    <span>Subtotal (<?php echo $cartCount; ?> Items)</span>
+                    <span><?php echo htmlspecialchars(t('subtotal')); ?> (<span id="cartSelectedCount"><?php echo $cartCount; ?></span>)</span>
                     <strong class="cart-subtotal-value"><?php echo format_price($subtotal); ?></strong>
                 </div>
                 <?php if ($discount > 0): ?>
                 <div class="summary-row discount">
-                    <span>Discount</span>
+                    <span><?php echo htmlspecialchars(t('applicable_discounts')); ?></span>
                     <strong>- <?php echo format_price($discount); ?></strong>
                 </div>
                 <?php endif; ?>
-                <?php if ($deliveryFee === 0): ?>
+                <?php if ($deliveryFee == 0): ?>
                 <div class="summary-row discount">
-                    <span>Delivery Fee</span>
-                    <strong class="cart-delivery-value">FREE</strong>
+                    <span><?php echo htmlspecialchars(t('delivery_fee')); ?></span>
+                    <strong class="cart-delivery-value"><?php echo htmlspecialchars(t('free')); ?></strong>
                 </div>
                 <?php else: ?>
                 <div class="summary-row">
-                    <span>Delivery Fee</span>
+                    <span><?php echo htmlspecialchars(t('delivery_fee')); ?></span>
                     <strong class="cart-delivery-value"><?php echo format_price($deliveryFee); ?></strong>
                 </div>
                 <?php endif; ?>
-                <p style="font-size:10px; color:#888; margin:-4px 0 8px;">Sri Lanka estimate. International shipping is calculated at checkout.</p>
+                <?php if ($additionalCharges > 0): ?>
+                <div class="summary-row">
+                    <span><?php echo htmlspecialchars(t('additional_charges')); ?></span>
+                    <strong class="cart-additional-value"><?php echo format_price($additionalCharges); ?></strong>
+                </div>
+                <?php endif; ?>
+                <p style="font-size:11px; color:#64748b; margin:2px 0 10px;"><i class="fas fa-map-marker-alt" style="color:#F1592A;"></i> <?php echo htmlspecialchars(t('delivery_10km_notice')); ?></p>
                 <div class="summary-row total">
-                    <span>Total</span>
+                    <span><?php echo htmlspecialchars(t('final_total')); ?></span>
                     <strong class="cart-total-value"><?php echo format_price($total); ?></strong>
                 </div>
 
-                <a href="<?php echo BASE_URL; ?>checkout.php" class="btn-checkout">
-                    Proceed to Checkout <i class="fas fa-arrow-right"></i>
-                </a>
+                <form id="proceedCheckoutForm" action="<?php echo BASE_URL; ?>checkout.php" method="POST" data-turbo="false" style="margin:0;">
+                    <div id="proceedCheckoutInputs"></div>
+                    <button type="submit" class="btn-checkout" id="btnProceedCheckout">
+                        <?php echo htmlspecialchars(t('proceed_to_checkout')); ?> <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+                <p id="cartSelectWarning" style="display:none;color:#dc2626;font-size:12px;margin-top:8px;text-align:center;font-weight:500;">Please select at least one item to proceed to checkout.</p>
 
+                <?php if ($isLoggedIn): ?>
                 <div class="promo-section">
                     <h4>Have a Promo Code?</h4>
                     <?php if ($couponMessage): ?>
@@ -456,6 +497,11 @@ try {
                     </form>
                     <?php endif; ?>
                 </div>
+                <?php else: ?>
+                <div class="promo-section">
+                    <p style="font-size:12px;color:#64748b;margin:0;"><i class="fas fa-tag" style="color:#F1592A;"></i> <?php echo htmlspecialchars(t('promo_guest_message')); ?> <a href="<?php echo BASE_URL; ?>login.php?redirect=<?php echo urlencode(BASE_URL . 'cart.php'); ?>" style="color:#F1592A;font-weight:600;"><?php echo htmlspecialchars(t('register_login')); ?></a></p>
+                </div>
+                <?php endif; ?>
 
                 <div class="checkout-trust">
                     <div class="checkout-trust-item">
@@ -537,6 +583,199 @@ try {
 <?php endif; ?>
 
 <script>
+var cartDeliveryCfg = <?php echo json_encode(anycart_delivery_config()); ?>;
+var cartIsGuest = <?php echo $isLoggedIn ? 'false' : 'true'; ?>;
+var cartDiscount = <?php echo (float)$discount; ?>;
+
+function formatCartMoney(amount) {
+    if (typeof formatStorePrice === 'function') return formatStorePrice(amount);
+    return 'LKR ' + Number(amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function recalculateCartSummary() {
+    var checkboxes = document.querySelectorAll('.cart-item-checkbox');
+    var selectAll = document.getElementById('cartSelectAll');
+    var selectedCount = 0;
+    var subtotal = 0;
+    var totalWeightKg = 0;
+    var gasUnits = 0;
+    var cementUnits = 0;
+
+    checkboxes.forEach(function(cb) {
+        var row = cb.closest('tr');
+        if (!row) return;
+        if (cb.checked) {
+            row.classList.remove('cart-row-unselected');
+            selectedCount++;
+            var key = row.getAttribute('data-line-key');
+            var price = parseFloat(row.getAttribute('data-price') || '0');
+            var qtyInput = document.getElementById('qty-' + key);
+            var qty = qtyInput ? Math.max(1, parseInt(qtyInput.value || '1', 10)) : 1;
+            subtotal += price * qty;
+
+            var weightKg = parseFloat(row.getAttribute('data-weight-kg') || '0.5');
+            totalWeightKg += weightKg * qty;
+            var chargeType = row.getAttribute('data-charge-type') || '';
+            if (chargeType === 'gas') gasUnits += qty;
+            else if (chargeType === 'cement') cementUnits += qty;
+        } else {
+            row.classList.add('cart-row-unselected');
+        }
+    });
+
+    if (selectAll) {
+        selectAll.checked = checkboxes.length > 0 && selectedCount === checkboxes.length;
+        selectAll.indeterminate = selectedCount > 0 && selectedCount < checkboxes.length;
+    }
+
+    var deliveryFee = 0;
+    var additionalCharges = 0;
+    if (selectedCount > 0) {
+        deliveryFee = Number(cartDeliveryCfg.tier1_fee || 200);
+        if (cartIsGuest) {
+            deliveryFee += Number(cartDeliveryCfg.guest_extra_fee || 0);
+        } else {
+            deliveryFee = Math.max(0, deliveryFee - Number(cartDeliveryCfg.registered_discount_fee || 0));
+            var freeT = Number(cartDeliveryCfg.free_delivery_threshold || 0);
+            if (freeT > 0 && subtotal >= freeT) deliveryFee = 0;
+        }
+
+        var weightThreshold = Number(cartDeliveryCfg.weight_threshold_kg || 5);
+        if (totalWeightKg > weightThreshold) {
+            additionalCharges += Math.ceil(totalWeightKg - weightThreshold) * Number(cartDeliveryCfg.weight_extra_per_kg || 0);
+        }
+        additionalCharges += gasUnits * Number(cartDeliveryCfg.gas_surcharge || 0);
+        additionalCharges += cementUnits * Number(cartDeliveryCfg.cement_surcharge || 0);
+    }
+
+    var appliedDiscount = selectedCount > 0 ? cartDiscount : 0;
+    var finalTotal = selectedCount > 0 ? Math.max(0, subtotal - appliedDiscount + deliveryFee + additionalCharges) : 0;
+
+    var countEl = document.getElementById('cartSelectedCount');
+    if (countEl) countEl.textContent = selectedCount;
+
+    document.querySelectorAll('.cart-subtotal-value').forEach(function(el) {
+        el.textContent = formatCartMoney(subtotal);
+    });
+    document.querySelectorAll('.cart-delivery-value').forEach(function(el) {
+        el.textContent = (selectedCount > 0 && deliveryFee === 0) ? 'FREE' : formatCartMoney(deliveryFee);
+    });
+    document.querySelectorAll('.cart-additional-value').forEach(function(el) {
+        el.textContent = formatCartMoney(additionalCharges);
+    });
+    document.querySelectorAll('.cart-total-value').forEach(function(el) {
+        el.textContent = formatCartMoney(finalTotal);
+    });
+
+    var btn = document.getElementById('btnProceedCheckout');
+    var warn = document.getElementById('cartSelectWarning');
+    if (btn) {
+        btn.disabled = selectedCount === 0;
+        btn.classList.toggle('disabled', selectedCount === 0);
+    }
+    if (warn && selectedCount > 0) {
+        warn.style.display = 'none';
+    }
+}
+
+var CART_SELECTION_STORAGE_KEY = 'anycart_cart_selected_state';
+
+function loadCartSelectionState() {
+    try {
+        var raw = localStorage.getItem(CART_SELECTION_STORAGE_KEY);
+        if (!raw) return null;
+        var parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : null;
+    } catch (e) {
+        return null;
+    }
+}
+
+function saveCartSelectionState(syncServer) {
+    var state = {};
+    var selectedKeys = [];
+    document.querySelectorAll('.cart-item-checkbox').forEach(function(cb) {
+        state[cb.value] = !!cb.checked;
+        if (cb.checked) selectedKeys.push(cb.value);
+    });
+    try {
+        localStorage.setItem(CART_SELECTION_STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+
+    if (syncServer) {
+        var body = new URLSearchParams();
+        body.append('action', 'sync_selection');
+        selectedKeys.forEach(function(k) {
+            body.append('selected_items[]', k);
+        });
+        fetch('<?php echo BASE_URL; ?>controllers/CartController.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: body.toString(),
+            credentials: 'same-origin',
+            keepalive: true
+        }).catch(function() {});
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    var savedState = loadCartSelectionState();
+    var hasSessionSelection = <?php echo $savedSelectionMap !== null ? 'true' : 'false'; ?>;
+    if (!hasSessionSelection && savedState) {
+        document.querySelectorAll('.cart-item-checkbox').forEach(function(cb) {
+            if (Object.prototype.hasOwnProperty.call(savedState, cb.value)) {
+                cb.checked = !!savedState[cb.value];
+            }
+        });
+        saveCartSelectionState(true);
+    } else {
+        saveCartSelectionState(false);
+    }
+
+    var selectAll = document.getElementById('cartSelectAll');
+    if (selectAll) {
+        selectAll.addEventListener('change', function() {
+            var checked = this.checked;
+            document.querySelectorAll('.cart-item-checkbox').forEach(function(cb) {
+                cb.checked = checked;
+            });
+            saveCartSelectionState(true);
+            recalculateCartSummary();
+        });
+    }
+
+    document.querySelectorAll('.cart-item-checkbox').forEach(function(cb) {
+        cb.addEventListener('change', function() {
+            saveCartSelectionState(true);
+            recalculateCartSummary();
+        });
+    });
+
+    var checkoutForm = document.getElementById('proceedCheckoutForm');
+    if (checkoutForm) {
+        checkoutForm.addEventListener('submit', function(e) {
+            var container = document.getElementById('proceedCheckoutInputs');
+            var warn = document.getElementById('cartSelectWarning');
+            container.innerHTML = '';
+            var checkedBoxes = document.querySelectorAll('.cart-item-checkbox:checked');
+            if (checkedBoxes.length === 0) {
+                e.preventDefault();
+                if (warn) warn.style.display = 'block';
+                return;
+            }
+            checkedBoxes.forEach(function(cb) {
+                var input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'selected_items[]';
+                input.value = cb.value;
+                container.appendChild(input);
+            });
+        });
+    }
+
+    recalculateCartSummary();
+});
+
 function updateCartQty(productId, variationId, newQty) {
     if (newQty < 1) newQty = 1;
     variationId = variationId || 0;
@@ -557,19 +796,9 @@ function updateCartQty(productId, variationId, newQty) {
             var totalEl = document.querySelector('[data-total-id="' + lineKey + '"]');
             if (priceEl && totalEl) {
                 var price = parseFloat(priceEl.getAttribute('data-price'));
-                totalEl.textContent = typeof formatStorePrice === 'function' ? formatStorePrice(price * newQty) : ('LKR ' + (price * newQty).toLocaleString());
+                totalEl.textContent = formatCartMoney(price * newQty);
             }
-            
-            // Update summary with server-calculated values
-            document.querySelectorAll('.cart-subtotal-value').forEach(function(el) {
-                el.textContent = typeof formatStorePrice === 'function' ? formatStorePrice(data.subtotal) : ('LKR ' + Number(data.subtotal).toLocaleString());
-            });
-            document.querySelectorAll('.cart-delivery-value').forEach(function(el) {
-                el.textContent = data.delivery_fee === 0 ? 'FREE' : (typeof formatStorePrice === 'function' ? formatStorePrice(data.delivery_fee) : ('LKR ' + Number(data.delivery_fee).toLocaleString()));
-            });
-            document.querySelectorAll('.cart-total-value').forEach(function(el) {
-                el.textContent = typeof formatStorePrice === 'function' ? formatStorePrice(data.total) : ('LKR ' + Number(data.total).toLocaleString());
-            });
+            recalculateCartSummary();
         }
     });
 }

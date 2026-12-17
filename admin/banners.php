@@ -13,6 +13,46 @@ $adminName = $_SESSION['user_name'] ?? 'Admin';
 $flash = admin_flash_consume();
 $message = $flash['message'];
 
+function admin_upload_banner_image(string $fieldName): string
+{
+    if (!isset($_FILES[$fieldName]) || $_FILES[$fieldName]['error'] !== UPLOAD_ERR_OK) {
+        return '';
+    }
+    $file = $_FILES[$fieldName];
+    $allowed = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!in_array($file['type'], $allowed, true) || $file['size'] >= 8 * 1024 * 1024) {
+        return '';
+    }
+    $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+    $filename = 'banner_' . $fieldName . '_' . time() . '_' . uniqid() . '.' . $ext;
+    $dest = __DIR__ . '/../assets/uploads/banners/' . $filename;
+    if (move_uploaded_file($file['tmp_name'], $dest)) {
+        require_once __DIR__ . '/../services/ImageOptimizer.php';
+        $optimizedPath = ImageOptimizer::optimizeBanner($dest);
+        return 'assets/uploads/banners/' . basename($optimizedPath);
+    }
+    return '';
+}
+
+// Handle translation / localized image update for existing banner
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'update_translations') {
+    $bid = (int)($_POST['id'] ?? 0);
+    if ($bid > 0) {
+        $payload = [
+            'title_si' => trim((string)($_POST['title_si'] ?? '')) ?: null,
+            'subtitle_si' => trim((string)($_POST['subtitle_si'] ?? '')) ?: null,
+            'title_ta' => trim((string)($_POST['title_ta'] ?? '')) ?: null,
+            'subtitle_ta' => trim((string)($_POST['subtitle_ta'] ?? '')) ?: null,
+        ];
+        $siImg = admin_upload_banner_image('banner_image_si');
+        if ($siImg !== '') $payload['image_si'] = $siImg;
+        $taImg = admin_upload_banner_image('banner_image_ta');
+        if ($taImg !== '') $payload['image_ta'] = $taImg;
+        $bannerDAL->updateTranslations($bid, $payload);
+        admin_redirect_after_post('admin/banners.php', 'success', 'Banner language versions updated!');
+    }
+}
+
 // Handle upload
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'upload') {
     $uploadMessage = 'An error occurred while saving the banner.';
@@ -26,23 +66,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'uploa
     $sortOrder = (int)($_POST['sort_order'] ?? 0);
     $videoUrl = trim($_POST['video_url'] ?? '');
 
-    $bannerImagePath = '';
-
-    // Handle Image Upload or Poster
-    if (isset($_FILES['banner_image']) && $_FILES['banner_image']['error'] === UPLOAD_ERR_OK) {
-        $file = $_FILES['banner_image'];
-        $allowed = ['image/jpeg', 'image/png', 'image/webp'];
-        if (in_array($file['type'], $allowed) && $file['size'] < 8 * 1024 * 1024) {
-            $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-            $filename = 'banner_' . time() . '_' . uniqid() . '.' . $ext;
-            $dest = __DIR__ . '/../assets/uploads/banners/' . $filename;
-            if (move_uploaded_file($file['tmp_name'], $dest)) {
-                require_once __DIR__ . '/../services/ImageOptimizer.php';
-                $optimizedPath = ImageOptimizer::optimizeBanner($dest);
-                $bannerImagePath = 'assets/uploads/banners/' . basename($optimizedPath);
-            }
-        }
-    }
+    $bannerImagePath = admin_upload_banner_image('banner_image');
+    $i18nData = [
+        'title_si' => trim((string)($_POST['title_si'] ?? '')) ?: null,
+        'subtitle_si' => trim((string)($_POST['subtitle_si'] ?? '')) ?: null,
+        'title_ta' => trim((string)($_POST['title_ta'] ?? '')) ?: null,
+        'subtitle_ta' => trim((string)($_POST['subtitle_ta'] ?? '')) ?: null,
+        'image_si' => admin_upload_banner_image('banner_image_si') ?: null,
+        'image_ta' => admin_upload_banner_image('banner_image_ta') ?: null,
+    ];
 
     if ($mediaType === 'video') {
         $finalVideoPath = '';
@@ -68,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'uploa
 
         if (!empty($finalVideoPath)) {
             $bannerImagePath = $bannerImagePath ?: '';
-            $bannerDAL->create($title, $bannerImagePath, $link, $sortOrder, $finalVideoPath, 'video', $subtitle, $buttonText);
+            $bannerDAL->create($title, $bannerImagePath, $link, $sortOrder, $finalVideoPath, 'video', $subtitle, $buttonText, $i18nData);
             $uploadMessage = 'Video banner saved successfully!';
             $uploadType = 'success';
         } else if (empty($uploadMessage) || $uploadMessage === 'An error occurred while saving the banner.') {
@@ -77,7 +109,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'uploa
     } else {
         // Image banner
         if (!empty($bannerImagePath)) {
-            $bannerDAL->create($title, $bannerImagePath, $link, $sortOrder, null, 'image', $subtitle, $buttonText);
+            $bannerDAL->create($title, $bannerImagePath, $link, $sortOrder, null, 'image', $subtitle, $buttonText, $i18nData);
             $uploadMessage = 'Banner image uploaded successfully!';
             $uploadType = 'success';
         } else {
@@ -173,10 +205,26 @@ $banners = $bannerDAL->getAll();
 
                         <!-- Image Banner Input Block -->
                         <div id="imageBlock" style="margin-bottom:16px;">
-                            <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">
-                                Banner Image (Recommended: 1920x650 or 1200x500, Max 8MB)
-                            </label>
-                            <input type="file" name="banner_image" id="bannerImageInput" accept="image/*" style="width:100%; padding:10px; border:1.5px solid #e4e8f0; border-radius:10px; font-size:12px; background:#fafafa;">
+                            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+                                <div>
+                                    <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">
+                                        English / Default Banner Image * (Max 8MB)
+                                    </label>
+                                    <input type="file" name="banner_image" id="bannerImageInput" accept="image/*" style="width:100%; padding:10px; border:1.5px solid #e4e8f0; border-radius:10px; font-size:12px; background:#fafafa;">
+                                </div>
+                                <div>
+                                    <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">
+                                        Sinhala Banner Image (සිංහල — Optional)
+                                    </label>
+                                    <input type="file" name="banner_image_si" accept="image/*" style="width:100%; padding:10px; border:1.5px solid #e4e8f0; border-radius:10px; font-size:12px; background:#fafafa;">
+                                </div>
+                                <div>
+                                    <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">
+                                        Tamil Banner Image (தமிழ் — Optional)
+                                    </label>
+                                    <input type="file" name="banner_image_ta" accept="image/*" style="width:100%; padding:10px; border:1.5px solid #e4e8f0; border-radius:10px; font-size:12px; background:#fafafa;">
+                                </div>
+                            </div>
                         </div>
 
                         <!-- Video Banner Input Block -->
@@ -208,12 +256,32 @@ $banners = $bannerDAL->getAll();
                         <!-- Common Metadata Inputs -->
                         <div class="banner-inputs-grid" style="margin-bottom:12px;">
                             <div>
-                                <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Banner Title / Heading (optional)</label>
+                                <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Banner Title (English)</label>
                                 <input type="text" name="title" placeholder="e.g. AnyCart Mega Deals - Up to 50% Off" style="width:100%; padding:10px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px;">
                             </div>
                             <div>
-                                <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Subtitle / Description (optional)</label>
-                                <input type="text" name="subtitle" placeholder="e.g. Sourced directly from certified Sri Lankan artisans" style="width:100%; padding:10px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px;">
+                                <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Subtitle (English)</label>
+                                <input type="text" name="subtitle" placeholder="e.g. Delivery within 10 KM around Deniyaya" style="width:100%; padding:10px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px;">
+                            </div>
+                        </div>
+                        <div class="banner-inputs-grid" style="margin-bottom:12px;">
+                            <div>
+                                <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Banner Title (සිංහල)</label>
+                                <input type="text" name="title_si" placeholder="සිංහල ශීර්ෂය" style="width:100%; padding:10px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px;">
+                            </div>
+                            <div>
+                                <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Subtitle (සිංහල)</label>
+                                <input type="text" name="subtitle_si" placeholder="සිංහල උප ශීර්ෂය" style="width:100%; padding:10px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px;">
+                            </div>
+                        </div>
+                        <div class="banner-inputs-grid" style="margin-bottom:12px;">
+                            <div>
+                                <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Banner Title (தமிழ்)</label>
+                                <input type="text" name="title_ta" placeholder="தமிழ் தலைப்பு" style="width:100%; padding:10px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px;">
+                            </div>
+                            <div>
+                                <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Subtitle (தமிழ்)</label>
+                                <input type="text" name="subtitle_ta" placeholder="தமிழ் துணைத் தலைப்பு" style="width:100%; padding:10px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px;">
                             </div>
                         </div>
                         <div class="banner-inputs-grid">
@@ -298,12 +366,33 @@ $banners = $bannerDAL->getAll();
                                     <span style="color:#F1592A; font-weight:600;">(<?php echo htmlspecialchars($b['button_text'] ?: 'Explore Now'); ?>)</span>
                                 </span>
                                 <?php endif; ?>
-                                <div style="display:flex; align-items:center; gap:10px; margin-top:6px;">
+                                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:6px;">
                                     <span style="font-size:11px; color:<?php echo $b['status'] === 'active' ? '#16a34a' : '#ef4444'; ?>; font-weight:700; background:<?php echo $b['status'] === 'active' ? '#ecfdf5' : '#fef2f2'; ?>; padding:3px 8px; border-radius:6px;">
                                         <i class="fas fa-circle" style="font-size:7px; vertical-align:middle; margin-right:3px;"></i> <?php echo ucfirst($b['status']); ?>
                                     </span>
                                     <span style="font-size:11px; color:#888;">Order: <?php echo (int)($b['sort_order'] ?? 0); ?></span>
+                                    <span style="font-size:10px; padding:2px 6px; border-radius:4px; background:#eff6ff; color:#1d4ed8; font-weight:700;">EN</span>
+                                    <?php if (!empty($b['image_si']) || !empty($b['title_si'])): ?>
+                                    <span style="font-size:10px; padding:2px 6px; border-radius:4px; background:#ecfdf5; color:#065f46; font-weight:700;">SI</span>
+                                    <?php endif; ?>
+                                    <?php if (!empty($b['image_ta']) || !empty($b['title_ta'])): ?>
+                                    <span style="font-size:10px; padding:2px 6px; border-radius:4px; background:#fff7ed; color:#c2410c; font-weight:700;">TA</span>
+                                    <?php endif; ?>
                                 </div>
+                                <details style="margin-top:10px;font-size:11.5px;">
+                                    <summary style="cursor:pointer;color:#F1592A;font-weight:600;">Edit SI / TA Banner &amp; Text</summary>
+                                    <form method="POST" enctype="multipart/form-data" style="margin-top:8px;display:grid;gap:6px;">
+                                        <input type="hidden" name="action" value="update_translations">
+                                        <input type="hidden" name="id" value="<?php echo (int)$b['id']; ?>">
+                                        <input type="text" name="title_si" placeholder="Title (සිංහල)" value="<?php echo htmlspecialchars($b['title_si'] ?? ''); ?>" style="padding:6px 8px;border:1px solid #e4e8f0;border-radius:6px;font-size:11.5px;">
+                                        <input type="text" name="subtitle_si" placeholder="Subtitle (සිංහල)" value="<?php echo htmlspecialchars($b['subtitle_si'] ?? ''); ?>" style="padding:6px 8px;border:1px solid #e4e8f0;border-radius:6px;font-size:11.5px;">
+                                        <label style="font-size:10.5px;color:#666;">SI Image: <input type="file" name="banner_image_si" accept="image/*" style="font-size:11px;"></label>
+                                        <input type="text" name="title_ta" placeholder="Title (தமிழ்)" value="<?php echo htmlspecialchars($b['title_ta'] ?? ''); ?>" style="padding:6px 8px;border:1px solid #e4e8f0;border-radius:6px;font-size:11.5px;">
+                                        <input type="text" name="subtitle_ta" placeholder="Subtitle (தமிழ்)" value="<?php echo htmlspecialchars($b['subtitle_ta'] ?? ''); ?>" style="padding:6px 8px;border:1px solid #e4e8f0;border-radius:6px;font-size:11.5px;">
+                                        <label style="font-size:10.5px;color:#666;">TA Image: <input type="file" name="banner_image_ta" accept="image/*" style="font-size:11px;"></label>
+                                        <button type="submit" style="padding:6px 10px;background:#1E1510;color:#fff;border:0;border-radius:6px;font-size:11.5px;font-weight:600;cursor:pointer;">Save SI/TA</button>
+                                    </form>
+                                </details>
                             </div>
                             <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px; padding-top:10px; border-top:1px solid #FAF0E4;">
                                 <form method="POST" style="display:inline;">

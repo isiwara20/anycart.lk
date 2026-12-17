@@ -3,6 +3,18 @@ $pageTitle = "Login - AnyCart";
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../helpers/sms.php';
 
+if (isset($_GET['guest']) && $_GET['guest'] === '1') {
+    anycart_enable_guest_mode();
+    $guestDest = trim((string)($_GET['redirect'] ?? $_SESSION['redirect_after_login'] ?? (BASE_URL . 'shop.php')));
+    unset($_SESSION['redirect_after_login']);
+    header('Location: ' . $guestDest);
+    exit;
+}
+
+if (!empty($_GET['redirect'])) {
+    $_SESSION['redirect_after_login'] = trim((string)$_GET['redirect']);
+}
+
 $pagePreloadImages = [asset_image_url('assets/images/login-couple.png')];
 require_once __DIR__ . '/partials/header.php';
 
@@ -21,8 +33,8 @@ unset($_SESSION['login_error'], $_SESSION['login_email']);
         <div class="login-wrapper">
             <!-- Left: Login Form -->
             <div class="login-form-container">
-                <h1>Welcome Back!</h1>
-                <p class="login-subtitle">Login to your AnyCart account</p>
+                <h1><?php echo htmlspecialchars(t('welcome_back')); ?></h1>
+                <p class="login-subtitle"><?php echo htmlspecialchars(t('login_subtitle')); ?></p>
 
                 <?php if ($loginError): ?>
                     <div class="alert alert-error login-inline-alert login-flash-alert" id="loginFlashAlert" role="alert">
@@ -180,8 +192,16 @@ unset($_SESSION['login_error'], $_SESSION['login_email']);
                 </div>
                 <?php endif; ?>
 
+                <div style="margin-top:16px;padding-top:16px;border-top:1px dashed #e2e8f0;">
+                    <a href="<?php echo BASE_URL; ?>login.php?guest=1" class="btn-login" style="background:#fff;color:#1E1510;border:1.5px solid #F1592A;box-shadow:none;justify-content:center;text-decoration:none;" data-turbo="false">
+                        <i class="fas fa-user-clock" style="color:#F1592A;margin-right:8px;"></i>
+                        <span><?php echo htmlspecialchars(t('continue_as_guest')); ?></span>
+                    </a>
+                    <p style="font-size:12px;color:#64748b;text-align:center;margin:8px 0 0;"><?php echo htmlspecialchars(t('guest_mode_note')); ?></p>
+                </div>
+
                 <p class="register-link">
-                    Don't have an account? <a href="<?php echo BASE_URL; ?>register.php">Register Now</a>
+                    <?php echo htmlspecialchars(t('no_account')); ?> <a href="<?php echo BASE_URL; ?>register.php"><?php echo htmlspecialchars(t('create_account')); ?></a>
                 </p>
             </div>
 

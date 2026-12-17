@@ -35,7 +35,7 @@ $imageUrl = !empty($prod['image']) ? media_image_url($prod['image']) : '';
     data-has-variations="<?php echo $m['hasVariations'] ? '1' : '0'; ?>"
     data-category="<?php echo htmlspecialchars($prod['category_name'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
     <div class="ez-product-card__media">
-        <a href="<?php echo htmlspecialchars($productUrl); ?>" class="ez-product-card__image-link" aria-label="<?php echo htmlspecialchars($prod['name'] ?? ''); ?>">
+        <a href="<?php echo htmlspecialchars($productUrl); ?>" class="ez-product-card__image-link" aria-label="<?php echo htmlspecialchars($prod['name'] ?? ''); ?>" <?php if (!empty($m['isMemberPromoForGuest'])): ?>onclick="event.preventDefault();anycartShowPromoGuestPopup('<?php echo htmlspecialchars($productUrl, ENT_QUOTES); ?>', null);"<?php endif; ?>>
             <?php if ($imageUrl): ?>
             <img src="<?php echo htmlspecialchars($imageUrl); ?>" alt="<?php echo htmlspecialchars($prod['name'] ?? ''); ?>" class="ez-product-card__image" loading="lazy">
             <?php else: ?>
@@ -93,11 +93,11 @@ $imageUrl = !empty($prod['image']) ? media_image_url($prod['image']) : '';
 
     <div class="ez-product-card__body">
         <?php if ($cardShowCategory && !empty($prod['category_name'])): ?>
-        <span class="ez-product-card__category"><?php echo htmlspecialchars($prod['category_name']); ?></span>
+        <span class="ez-product-card__category"><?php echo htmlspecialchars(t_category($prod['category_name'])); ?></span>
         <?php endif; ?>
 
         <h3 class="ez-product-card__title">
-            <a href="<?php echo htmlspecialchars($productUrl); ?>"><?php echo htmlspecialchars($prod['name'] ?? ''); ?></a>
+            <a href="<?php echo htmlspecialchars($productUrl); ?>" <?php if (!empty($m['isMemberPromoForGuest'])): ?>onclick="event.preventDefault();anycartShowPromoGuestPopup('<?php echo htmlspecialchars($productUrl, ENT_QUOTES); ?>', null);"<?php endif; ?>><?php echo htmlspecialchars($prod['name'] ?? ''); ?></a>
         </h3>
 
         <div class="ez-product-card__rating">
@@ -108,7 +108,9 @@ $imageUrl = !empty($prod['image']) ? media_image_url($prod['image']) : '';
 
         <div class="ez-product-card__pricing">
             <span class="ez-product-card__price"><?php echo format_price($m['price']); ?></span>
-            <?php if ($m['hasDiscount']): ?>
+            <?php if (!empty($m['isMemberPromoForGuest'])): ?>
+            <span style="font-size:11px;color:#F1592A;font-weight:700;"><?php echo htmlspecialchars(t('member_price')); ?>: <?php echo format_price($m['memberPromoPrice']); ?></span>
+            <?php elseif ($m['hasDiscount']): ?>
             <span class="ez-product-card__original"><?php echo format_price($m['originalPrice']); ?></span>
             <?php if ($m['discountPct'] >= 5): ?>
             <span class="ez-product-card__discount-tag"><?php echo $m['discountPct']; ?>% OFF</span>
@@ -130,10 +132,10 @@ $imageUrl = !empty($prod['image']) ? media_image_url($prod['image']) : '';
             $stockLabel = '';
             $stockClass = 'ez-product-card__stock';
             if ($m['stock'] <= 0) {
-                $stockLabel = 'Out of Stock';
+                $stockLabel = t('out_of_stock');
                 $stockClass .= ' ez-product-card__stock--out';
             } elseif ($m['stock'] <= 50) {
-                $stockLabel = 'Only ' . number_format($m['stock']) . ' Left';
+                $stockLabel = number_format($m['stock']) . ' ' . t('in_stock_label');
             }
             ?>
             <span class="<?php echo $stockClass; ?><?php echo $stockLabel === '' ? ' is-empty' : ''; ?>">
@@ -143,22 +145,22 @@ $imageUrl = !empty($prod['image']) ? media_image_url($prod['image']) : '';
 
         <div class="ez-product-card__actions">
             <?php if ($m['stock'] > 0 && !$m['hasVariations']): ?>
-            <form action="<?php echo BASE_URL; ?>controllers/CartController.php" method="POST" class="ez-product-card__cart-form" data-card-overlay>
+            <form action="<?php echo BASE_URL; ?>controllers/CartController.php" method="POST" class="ez-product-card__cart-form" data-card-overlay <?php if (!empty($m['isMemberPromoForGuest'])): ?>onsubmit="if(this.dataset.promoConfirmed!=='1'){event.preventDefault();anycartShowPromoGuestPopup('<?php echo htmlspecialchars($productUrl, ENT_QUOTES); ?>', this);}"<?php endif; ?>>
                 <input type="hidden" name="action" value="add">
                 <input type="hidden" name="product_id" value="<?php echo $m['productId']; ?>">
                 <input type="hidden" name="quantity" value="1">
                 <input type="hidden" name="redirect_url" value="<?php echo htmlspecialchars($m['redirectUrl']); ?>">
                 <button type="submit" class="ez-product-card__btn ez-product-card__btn--cart">
-                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                    <i class="fas fa-shopping-cart"></i> <?php echo htmlspecialchars(t('add_to_cart')); ?>
                 </button>
             </form>
-            <form action="<?php echo BASE_URL; ?>controllers/CartController.php" method="POST" class="ez-product-card__cart-form" data-card-overlay>
+            <form action="<?php echo BASE_URL; ?>controllers/CartController.php" method="POST" class="ez-product-card__cart-form" data-card-overlay <?php if (!empty($m['isMemberPromoForGuest'])): ?>onsubmit="if(this.dataset.promoConfirmed!=='1'){event.preventDefault();anycartShowPromoGuestPopup('<?php echo htmlspecialchars($productUrl, ENT_QUOTES); ?>', this);}"<?php endif; ?>>
                 <input type="hidden" name="action" value="add">
                 <input type="hidden" name="product_id" value="<?php echo $m['productId']; ?>">
                 <input type="hidden" name="quantity" value="1">
                 <input type="hidden" name="redirect_url" value="<?php echo BASE_URL; ?>checkout.php">
                 <button type="submit" class="ez-product-card__btn ez-product-card__btn--buy">
-                    <i class="fas fa-bolt"></i> Buy Now
+                    <i class="fas fa-bolt"></i> <?php echo htmlspecialchars(t('buy_now')); ?>
                 </button>
             </form>
             <?php elseif ($m['stock'] > 0): ?>

@@ -409,7 +409,7 @@ require_once __DIR__ . '/views/partials/category-nav.php';
                 <div class="rfq-contact-box">
                     <h4><i class="fas fa-building" style="color:#F1592A;"></i> AnyCart</h4>
                     <p><i class="fas fa-map-marker-alt" style="color:#F1592A; width:14px;"></i> No:35, Jana udana Gammanaya, Viharahena RD, Deniyaya, Sri Lanka</p>
-                    <p><i class="fab fa-whatsapp" style="color:#25D366; width:14px;"></i> <strong>WhatsApp / Call:</strong> <a href="https://wa.me/94779642146" target="_blank">0779642146</a></p>
+                    <p><i class="fab fa-whatsapp" style="color:#25D366; width:14px;"></i> <strong>WhatsApp / Call:</strong> <a href="https://wa.me/94714545006" target="_blank">071 454 5006</a></p>
                     <p><i class="fas fa-envelope" style="color:#F1592A; width:14px;"></i> <strong>Email:</strong> <a href="mailto:info@anycart.lk">info@anycart.lk</a></p>
                 </div>
             </div>

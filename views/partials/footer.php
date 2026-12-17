@@ -41,7 +41,7 @@
                             if ($partnerStoreFooter) {
                                 echo htmlspecialchars(($partnerStoreFooter['business_name'] ?: 'This partner') . ' store on AnyCart — cart, checkout and delivery stay with ' . STORE_DOMAIN . '.');
                             } else {
-                                echo STORE_DOMAIN . ' is your trusted online shopping destination. Delivering quality products right at your doorstep across Sri Lanka with fast, secure and reliable service.';
+                                echo STORE_DOMAIN . ' — ' . htmlspecialchars(t('delivery_area_banner'));
                             }
                         ?></p>
                         <div class="footer-contact">
@@ -55,6 +55,10 @@
                                 <a href="tel:<?php echo preg_replace('/\s+/', '', store_phone()); ?>"><?php echo htmlspecialchars(store_phone()); ?></a><?php if (store_phone_secondary() !== ''): ?> / <a href="tel:<?php echo preg_replace('/\s+/', '', store_phone_secondary()); ?>"><?php echo htmlspecialchars(store_phone_secondary()); ?></a><?php endif; ?>
                             </p>
                             <?php endif; ?>
+                            <p class="footer-contact-line">
+                                <i class="fab fa-whatsapp" aria-hidden="true" style="color:#25D366;"></i>
+                                <a href="https://wa.me/94714545006" target="_blank" rel="noopener noreferrer">WhatsApp: 071 454 5006</a>
+                            </p>
                             <?php if (store_email() !== ''): ?>
                             <p class="footer-contact-line"><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:<?php echo htmlspecialchars(store_email()); ?>"><?php echo htmlspecialchars(store_email()); ?></a></p>
                             <?php endif; ?>
@@ -72,7 +76,7 @@
                     <!-- Shop Column -->
                     <div class="footer-col">
                         <details class="footer-accordion" open>
-                            <summary>Collections</summary>
+                            <summary><?php echo htmlspecialchars(t('collections')); ?></summary>
                             <ul>
                             <?php
                             if (!class_exists('CategoryDAL')) {
@@ -82,10 +86,10 @@
                                 $footerCatDAL = new CategoryDAL();
                                 $footerCats = array_slice($footerCatDAL->getActive(), 0, 4);
                                 foreach ($footerCats as $fCat) {
-                                    echo '<li><a href="' . BASE_URL . 'shop.php?category=' . htmlspecialchars($fCat['slug']) . '">' . htmlspecialchars($fCat['name']) . '</a></li>';
+                                    echo '<li><a href="' . BASE_URL . 'shop.php?category=' . htmlspecialchars($fCat['slug']) . '">' . htmlspecialchars(t_category($fCat['name'])) . '</a></li>';
                                 }
                             } catch (Exception $e) {
-                                echo '<li><a href="' . BASE_URL . 'shop.php">All Products</a></li>';
+                                echo '<li><a href="' . BASE_URL . 'shop.php">' . htmlspecialchars(t('all_categories')) . '</a></li>';
                             }
                             ?>
                             </ul>
@@ -95,16 +99,16 @@
                     <!-- Useful Links Column -->
                     <div class="footer-col">
                         <details class="footer-accordion" open>
-                            <summary>Customer Service</summary>
+                            <summary><?php echo htmlspecialchars(t('customer_service')); ?></summary>
                             <ul>
-                            <li><a href="<?php echo BASE_URL; ?>about.php">About Us</a></li>
-                            <li><a href="<?php echo BASE_URL; ?>contact.php">Contact Us</a></li>
+                            <li><a href="<?php echo BASE_URL; ?>about.php"><?php echo htmlspecialchars(t('about')); ?></a></li>
+                            <li><a href="<?php echo BASE_URL; ?>contact.php"><?php echo htmlspecialchars(t('contact')); ?></a></li>
                             <?php if (!(function_exists('partner_store_current') && partner_store_current())): ?>
-                            <li><a href="<?php echo BASE_URL; ?>partners.php">Partners</a></li>
+                            <li><a href="<?php echo BASE_URL; ?>partners.php"><?php echo htmlspecialchars(t('partners')); ?></a></li>
                             <?php endif; ?>
                             <li><a href="<?php echo BASE_URL; ?>shipping-policy.php">Shipping Policy</a></li>
                             <li><a href="<?php echo BASE_URL; ?>refund-policy.php">Refund Policy</a></li>
-                            <li><a href="<?php echo BASE_URL; ?>track-order.php">Track Order</a></li>
+                            <li><a href="<?php echo BASE_URL; ?>track-order.php"><?php echo htmlspecialchars(t('track_order')); ?></a></li>
                             <li><a href="<?php echo BASE_URL; ?>terms.php">Terms &amp; Conditions</a></li>
                             <li><a href="<?php echo BASE_URL; ?>privacy.php">Privacy Policy</a></li>
                             </ul>
@@ -114,12 +118,12 @@
                     <!-- My Account Column -->
                     <div class="footer-col">
                         <details class="footer-accordion" open>
-                            <summary>My Account</summary>
+                            <summary><?php echo htmlspecialchars(t('my_account')); ?></summary>
                             <ul>
-                            <li><a href="<?php echo BASE_URL; ?>login.php">Login / Register</a></li>
-                            <li><a href="<?php echo BASE_URL; ?>my-orders.php">My Orders</a></li>
-                            <li><a href="<?php echo BASE_URL; ?>wishlist.php">Wishlist</a></li>
-                            <li><a href="<?php echo BASE_URL; ?>track-order.php">Track Order</a></li>
+                            <li><a href="<?php echo BASE_URL; ?>login.php"><?php echo htmlspecialchars(t('register_login')); ?></a></li>
+                            <li><a href="<?php echo BASE_URL; ?>my-orders.php"><?php echo htmlspecialchars(t('my_orders')); ?></a></li>
+                            <li><a href="<?php echo BASE_URL; ?>wishlist.php"><?php echo htmlspecialchars(t('wishlist')); ?></a></li>
+                            <li><a href="<?php echo BASE_URL; ?>track-order.php"><?php echo htmlspecialchars(t('track_order')); ?></a></li>
                             </ul>
                         </details>
                     </div>
@@ -127,13 +131,13 @@
                     <!-- Stay Updated Column -->
                     <div class="footer-col footer-newsletter-col">
                         <details class="footer-accordion" open>
-                            <summary>Stay Updated</summary>
+                            <summary><?php echo htmlspecialchars(t('stay_updated')); ?></summary>
                             <div class="footer-accordion-body">
                         <p>Subscribe to get updates on new arrivals, offers and more.</p>
                         <form class="newsletter-form" data-ajax onsubmit="handleNewsletterSubscribe(event)">
                             <div class="newsletter-input-wrap">
-                                <input type="email" id="newsletterEmail" placeholder="Enter your email" aria-label="Email for newsletter" required>
-                                <button type="submit" class="btn-subscribe">Subscribe</button>
+                                <input type="email" id="newsletterEmail" placeholder="<?php echo htmlspecialchars(t('enter_your_email')); ?>" aria-label="Email for newsletter" required>
+                                <button type="submit" class="btn-subscribe"><?php echo htmlspecialchars(t('subscribe')); ?></button>
                             </div>
                         </form>
                         <div class="payment-section">
@@ -198,17 +202,71 @@
         </div>
     </div>
 
+    <!-- Guest Promotional Product Modal -->
+    <div class="logout-overlay" id="anycartPromoGuestOverlay" onclick="if(event.target===this)anycartClosePromoGuestPopup()">
+        <div class="logout-modal" role="dialog" aria-modal="true" style="max-width:430px;width:calc(100% - 24px);">
+            <div class="logout-modal-icon" style="background:#FFF6F2;color:#F1592A;">
+                <i class="fas fa-tags"></i>
+            </div>
+            <h3><?php echo htmlspecialchars(t('promo_guest_title')); ?></h3>
+            <p style="font-size:14px;color:#334155;font-weight:500;"><?php echo htmlspecialchars(t('promo_guest_message')); ?></p>
+            <div class="logout-modal-actions" style="flex-direction:column;gap:10px;">
+                <a href="<?php echo BASE_URL; ?>login.php" id="promoGuestLoginBtn" class="logout-confirm-btn" style="background:linear-gradient(135deg,#F1592A,#D4471B);justify-content:center;width:100%;" data-turbo="false">
+                    <i class="fas fa-user-plus" style="margin-right:8px;"></i> <?php echo htmlspecialchars(t('register_login')); ?>
+                </a>
+                <button type="button" id="promoGuestContinueBtn" class="logout-cancel-btn" style="width:100%;background:#f8fafc;border:1px solid #cbd5e1;color:#1e293b;">
+                    <?php echo htmlspecialchars(t('continue_regular_price')); ?>
+                </button>
+            </div>
+        </div>
+    </div>
+    <script>
+    (function() {
+        var pendingPromoUrl = '';
+        var pendingPromoForm = null;
+        window.anycartShowPromoGuestPopup = function(targetUrl, formEl) {
+            pendingPromoUrl = targetUrl || '';
+            pendingPromoForm = formEl || null;
+            var loginBtn = document.getElementById('promoGuestLoginBtn');
+            if (loginBtn) {
+                var redir = pendingPromoUrl || window.location.href;
+                loginBtn.href = (window.ANYCART_BASE_URL || '/anycart.lk/') + 'login.php?redirect=' + encodeURIComponent(redir);
+            }
+            var overlay = document.getElementById('anycartPromoGuestOverlay');
+            if (overlay) overlay.classList.add('show');
+        };
+        window.anycartClosePromoGuestPopup = function() {
+            var overlay = document.getElementById('anycartPromoGuestOverlay');
+            if (overlay) overlay.classList.remove('show');
+        };
+        var continueBtn = document.getElementById('promoGuestContinueBtn');
+        if (continueBtn) {
+            continueBtn.addEventListener('click', function() {
+                window.anycartClosePromoGuestPopup();
+                if (pendingPromoForm) {
+                    pendingPromoForm.dataset.promoConfirmed = '1';
+                    pendingPromoForm.submit();
+                    return;
+                }
+                if (pendingPromoUrl) {
+                    window.location.href = pendingPromoUrl;
+                }
+            });
+        }
+    })();
+    </script>
+
     <!-- Logout Confirmation Modal -->
     <div class="logout-overlay" id="logoutOverlay">
         <div class="logout-modal">
             <div class="logout-modal-icon">
                 <i class="fas fa-sign-out-alt"></i>
             </div>
-            <h3>Confirm Logout</h3>
-            <p>Are you sure you want to log out of your account?</p>
+            <h3><?php echo htmlspecialchars(t('confirm_logout')); ?></h3>
+            <p><?php echo htmlspecialchars(t('confirm_logout_msg')); ?></p>
             <div class="logout-modal-actions">
-                <button class="logout-cancel-btn" onclick="hideLogoutConfirm()">Cancel</button>
-                <a href="<?php echo BASE_URL; ?>controllers/AuthController.php?action=logout" class="logout-confirm-btn" data-turbo="false" onclick="clearRestockWaitingStorage()">Yes, Logout</a>
+                <button class="logout-cancel-btn" onclick="hideLogoutConfirm()"><?php echo htmlspecialchars(t('cancel')); ?></button>
+                <a href="<?php echo BASE_URL; ?>controllers/AuthController.php?action=logout" class="logout-confirm-btn" data-turbo="false" onclick="clearRestockWaitingStorage()"><?php echo htmlspecialchars(t('yes_logout')); ?></a>
             </div>
         </div>
     </div>
@@ -375,6 +433,7 @@
         document.addEventListener('submit', function(e) {
             var form = e.target;
             if (form.tagName !== 'FORM') return;
+            if (e.defaultPrevented) return;
             
             // Skip AJAX-handled forms (newsletter, etc.) - they handle their own state
             if (form.hasAttribute('data-ajax')) return;

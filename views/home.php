@@ -30,8 +30,9 @@ try {
 $pagePreloadImages = [];
 $firstIsVid = !empty($banners[0]) && (($banners[0]['media_type'] ?? '') === 'video' || !empty($banners[0]['video_url']));
 if (!$firstIsVid) {
-    if (!empty($banners[0]['image'])) {
-        $pagePreloadImages[] = asset_image_url(ltrim($banners[0]['image'], '/'));
+    $firstBannerLang = !empty($banners[0]) ? anycart_banner_for_lang($banners[0]) : ['image' => ''];
+    if (!empty($firstBannerLang['image'])) {
+        $pagePreloadImages[] = asset_image_url(ltrim($firstBannerLang['image'], '/'));
     } else {
         $pagePreloadImages[] = asset_image_url('assets/images/pic02.png');
     }
@@ -581,7 +582,13 @@ try {
 .mega-deal-btn { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px; background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; border: none; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.2s; width: 100%; font-family: 'Poppins', sans-serif; }
 .mega-deal-btn:hover { background: linear-gradient(135deg, #dc2626, #b91c1c); }
 @media (max-width: 992px) { .mega-deals-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 768px) { .mega-deals-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } .mega-deal-img-wrap img { height: 120px; } }
+@media (max-width: 768px) {
+    .mega-deals-header { flex-wrap: wrap; gap: 10px; }
+    .mega-deals-header .mega-title { flex-wrap: wrap; gap: 8px; }
+    .mega-deals-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .mega-deal-img-wrap img { height: 120px; }
+    .mega-deal-btn { white-space: normal; line-height: 1.3; padding: 9px 8px; }
+}
 .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 
 /* ===== Skincare split promo ===== */
@@ -1453,19 +1460,17 @@ try {
             $hasLink = !empty($banner['link']);
             $bannerLink = $hasLink ? htmlspecialchars(strpos($banner['link'], 'http') === 0 ? $banner['link'] : BASE_URL . ltrim($banner['link'], '/')) : BASE_URL . 'shop.php';
 
-            // Custom or fallback title, subtitle, button text
-            $bannerTitle = trim($banner['title'] ?? '');
-            $bannerSubtitle = trim($banner['subtitle'] ?? '');
-            $bannerButton = trim($banner['button_text'] ?? '') ?: 'Explore Now';
-            $bannerBadge = $isVid ? 'Quality Shopping' : 'At Your Doorstep';
+            $bannerLang = anycart_banner_for_lang($banner);
+            $bannerImage = $bannerLang['image'];
+            $bannerTitle = $bannerLang['title'];
+            $bannerSubtitle = $bannerLang['subtitle'];
+            $bannerBadge = $isVid ? t('banner_badge_quality') : t('delivery_area_banner');
 
             if (empty($bannerTitle)) {
-                $bannerTitle = $isVid ? 'AnyCart — Everything at Your Doorstep' : 'Quality Shopping Delivered Right to Your Doorstep';
+                $bannerTitle = $isVid ? t('banner_video_title') : t('banner_default_title');
             }
             if (empty($bannerSubtitle)) {
-                $bannerSubtitle = $isVid 
-                    ? 'Explore our wide selection of top quality items with swift doorstep delivery.' 
-                    : 'Discover premium selections, great prices, and fast islandwide delivery delivered directly to your doorstep.';
+                $bannerSubtitle = t('delivery_area_banner');
             }
         ?>
         <div class="banner-slide" data-media-type="<?php echo $isVid ? 'video' : 'image'; ?>">
@@ -1496,7 +1501,7 @@ try {
                         </video>
                     <?php endif; ?>
                 <?php else: ?>
-                    <img src="<?php echo htmlspecialchars(media_image_url($banner['image'])); ?>"
+                    <img src="<?php echo htmlspecialchars(media_image_url($bannerImage)); ?>"
                          alt="<?php echo htmlspecialchars($bannerTitle); ?>"
                          class="banner-slide-img"
                          <?php if ($idx === 0): ?>fetchpriority="high" loading="eager" decoding="sync"<?php else: ?>loading="lazy" decoding="async"<?php endif; ?>>
@@ -1508,14 +1513,11 @@ try {
                 <!-- High-contrast Protective Dark Gradient Overlay -->
                 <div class="banner-slide-overlay"></div>
 
-                <!-- Text Overlay on Image/Video -->
+                <!-- Text Overlay on Image/Video (Explore Now button removed per launch requirements) -->
                 <div class="banner-slide-caption">
                     <span class="banner-badge"><i class="fas <?php echo $isVid ? 'fa-play-circle' : 'fa-certificate'; ?>"></i> <?php echo htmlspecialchars($bannerBadge); ?></span>
                     <h2 class="banner-title"><?php echo htmlspecialchars($bannerTitle); ?></h2>
                     <p class="banner-subtitle"><?php echo htmlspecialchars($bannerSubtitle); ?></p>
-                    <a href="<?php echo $bannerLink; ?>" class="banner-cta-btn">
-                        <?php echo htmlspecialchars($bannerButton); ?> <i class="fas fa-arrow-right"></i>
-                    </a>
                 </div>
             </div>
         </div>
@@ -1535,12 +1537,12 @@ try {
     <div class="lumak-hero-fallback">
         <div class="container lumak-hero-grid">
             <div class="lumak-hero-text">
-                <span class="lumak-hero-badge"><i class="fas fa-shopping-bag"></i> <?php echo htmlspecialchars(store_tagline()); ?></span>
-                <h1>Welcome to <span class="lumak-gradient"><?php echo htmlspecialchars(store_display_name()); ?></span></h1>
-                <p>Your trusted online shopping destination — quality products delivered right at your doorstep.</p>
+                <span class="lumak-hero-badge"><i class="fas fa-shopping-bag"></i> <?php echo htmlspecialchars(t('banner_badge_doorstep')); ?></span>
+                <h1><?php echo htmlspecialchars(t('welcome_to')); ?> <span class="lumak-gradient"><?php echo htmlspecialchars(store_display_name()); ?></span></h1>
+                <p><?php echo htmlspecialchars(t('delivery_area_banner')); ?></p>
                 <div class="lumak-hero-btns">
-                    <a href="<?php echo BASE_URL; ?>shop.php" class="lumak-btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
-                    <a href="<?php echo BASE_URL; ?>shop.php" class="lumak-btn-outline">Explore Collections <i class="fas fa-arrow-right"></i></a>
+                    <a href="<?php echo BASE_URL; ?>shop.php" class="lumak-btn-primary"><?php echo htmlspecialchars(t('shop_now')); ?> <i class="fas fa-arrow-right"></i></a>
+                    <a href="<?php echo BASE_URL; ?>buy-for-me.php" class="lumak-btn-outline"><?php echo htmlspecialchars(t('buy_for_me')); ?> <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
             <div class="lumak-hero-image">
@@ -1623,8 +1625,8 @@ foreach ($categoryIconBarConfig as $cfg) {
             <a href="<?php echo $href; ?>" class="category-icon-item">
                 <div class="category-icon-circle"><i class="fas <?php echo $item['icon']; ?>"></i></div>
                 <span class="category-icon-label">
-                    <span class="label-full"><?php echo htmlspecialchars($item['name']); ?></span>
-                    <span class="label-short"><?php echo htmlspecialchars($item['short'] ?? $item['name']); ?></span>
+                    <span class="label-full"><?php echo htmlspecialchars(t_category($item['name'])); ?></span>
+                    <span class="label-short"><?php echo htmlspecialchars(t_category($item['short'] ?? $item['name'])); ?></span>
                 </span>
             </a>
             <?php endforeach; ?>
@@ -1632,46 +1634,146 @@ foreach ($categoryIconBarConfig as $cfg) {
             </div>
         </div>
 
-<!-- Weekly Deals -->
-<?php if ($megaDealsEnabled && !empty($megaDeals)): ?>
-<section class="home-mega-deals">
+<!-- Mobile-Friendly Main Options & Quick Navigation -->
+<section class="home-quick-hub" style="padding:14px 0 8px;">
+    <div class="container">
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px;">
+            <a href="<?php echo BASE_URL; ?>buy-for-me.php" style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#1E1510,#3b2316);color:#fff;text-decoration:none;box-shadow:0 8px 20px rgba(30,21,16,.14);">
+                <span style="width:42px;height:42px;border-radius:11px;background:rgba(241,89,42,.22);color:#FF9A76;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;"><i class="fas fa-hand-holding-heart"></i></span>
+                <span>
+                    <strong style="display:block;font-size:14px;line-height:1.25;"><?php echo htmlspecialchars(t('buy_for_me')); ?></strong>
+                    <small style="font-size:11px;color:#e2d5ca;"><?php echo htmlspecialchars(t('special_service')); ?></small>
+                </span>
+            </a>
+            <a href="<?php echo BASE_URL; ?>shop.php" style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#F1592A,#D4471B);color:#fff;text-decoration:none;box-shadow:0 8px 20px rgba(241,89,42,.22);">
+                <span style="width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;"><i class="fas fa-shopping-bag"></i></span>
+                <span>
+                    <strong style="display:block;font-size:14px;line-height:1.25;"><?php echo htmlspecialchars(t('online_shopping')); ?></strong>
+                    <small style="font-size:11px;color:#ffedd5;"><?php echo htmlspecialchars(t('shop_now')); ?></small>
+                </span>
+            </a>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;">
+            <a href="<?php echo BASE_URL; ?>shop.php?category=groceries" style="display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:11px;background:#fff;border:1px solid #F1E2CE;color:#1E1510;text-decoration:none;font-size:12.5px;font-weight:600;">
+                <i class="fas fa-shopping-basket" style="color:#F1592A;"></i> <?php echo htmlspecialchars(t('groceries')); ?>
+            </a>
+            <a href="<?php echo BASE_URL; ?>partners.php?type=restaurant" style="display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:11px;background:#fff;border:1px solid #F1E2CE;color:#1E1510;text-decoration:none;font-size:12.5px;font-weight:600;">
+                <i class="fas fa-utensils" style="color:#F1592A;"></i> <?php echo htmlspecialchars(t('food_restaurants')); ?>
+            </a>
+            <a href="<?php echo BASE_URL; ?>partners.php?type=shop" style="display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:11px;background:#fff;border:1px solid #F1E2CE;color:#1E1510;text-decoration:none;font-size:12.5px;font-weight:600;">
+                <i class="fas fa-store" style="color:#F1592A;"></i> <?php echo htmlspecialchars(t('local_shops')); ?>
+            </a>
+            <a href="<?php echo BASE_URL; ?>send-anything.php" style="display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:11px;background:#fff;border:1px solid #F1E2CE;color:#1E1510;text-decoration:none;font-size:12.5px;font-weight:600;">
+                <i class="fas fa-box" style="color:#F1592A;"></i> <?php echo htmlspecialchars(t('send_anything')); ?>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Promotions & Offers -->
+<?php
+$promoMap = [];
+try {
+    if ($megaDealsEnabled && !empty($megaDeals)) {
+        foreach ($megaDeals as $deal) {
+            $pid = (int)($deal['product_id'] ?? 0);
+            if ($pid <= 0) continue;
+            $promoMap[$pid] = [
+                'product_id' => $pid,
+                'name' => $deal['name'] ?? '',
+                'slug' => $deal['slug'] ?? '',
+                'image' => $deal['image'] ?? '',
+                'category_name' => $deal['category_name'] ?? '',
+                'original_price' => (float)($deal['original_price'] ?? $deal['product_price'] ?? 0),
+                'deal_price' => (float)($deal['deal_price'] ?? $deal['product_price'] ?? 0),
+                'stock' => (int)($deal['stock'] ?? 0),
+            ];
+        }
+    }
+    if (isset($productDAL) && method_exists($productDAL, 'getPromotionalProducts')) {
+        foreach ($productDAL->getPromotionalProducts(16) as $fp) {
+            $pid = (int)($fp['id'] ?? 0);
+            if ($pid <= 0 || isset($promoMap[$pid])) continue;
+            $promoMap[$pid] = [
+                'product_id' => $pid,
+                'name' => $fp['name'] ?? '',
+                'slug' => $fp['slug'] ?? '',
+                'image' => $fp['image'] ?? '',
+                'category_name' => $fp['category_name'] ?? '',
+                'original_price' => (float)($fp['original_price'] ?? 0),
+                'deal_price' => (float)($fp['price'] ?? 0),
+                'stock' => (int)($fp['stock'] ?? 0),
+            ];
+        }
+    }
+} catch (Throwable $e) {}
+$promoList = array_values($promoMap);
+$hasPromotions = !empty($promoList);
+$isHomeGuest = !anycart_is_customer_logged_in();
+?>
+<?php if ($hasPromotions): ?>
+<section class="home-mega-deals" id="promotions-offers">
     <div class="container">
         <div class="mega-deals-header anim-reveal">
             <div class="mega-title">
-                <i class="fas fa-fire fire-icon"></i>
-                <h2>Weekly Deals</h2>
-                <span class="mega-badge">HOT</span>
+                <i class="fas fa-tags fire-icon"></i>
+                <h2><?php echo htmlspecialchars(t('promotions_offers')); ?></h2>
+                <span class="mega-badge"><?php echo htmlspecialchars($isHomeGuest ? t('registered_only_badge') : t('promo_badge')); ?></span>
             </div>
-            <a href="<?php echo BASE_URL; ?>shop.php?deals=hot-deals">View All <i class="fas fa-arrow-right"></i></a>
+            <a href="<?php echo BASE_URL; ?>shop.php?deals=hot-deals"><?php echo htmlspecialchars(t('view_all')); ?> <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div style="margin:-8px 0 18px;padding:10px 14px;border-radius:10px;background:<?php echo $isHomeGuest ? '#fff7ed' : '#ecfdf5'; ?>;border:1px solid <?php echo $isHomeGuest ? '#fed7aa' : '#a7f3d0'; ?>;font-size:12.5px;color:<?php echo $isHomeGuest ? '#9a3412' : '#065f46'; ?>;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <?php if ($isHomeGuest): ?>
+                <span><i class="fas fa-lock" style="margin-right:6px;"></i> <?php echo htmlspecialchars(t('promo_guest_message')); ?></span>
+                <a href="<?php echo BASE_URL; ?>login.php?redirect=<?php echo urlencode(BASE_URL); ?>" style="font-weight:700;color:#F1592A;text-decoration:none;"><?php echo htmlspecialchars(t('register_login')); ?> &rarr;</a>
+            <?php else: ?>
+                <span><i class="fas fa-check-circle" style="margin-right:6px;"></i> <?php echo htmlspecialchars(t('promotions_subtitle')); ?></span>
+            <?php endif; ?>
         </div>
         <div class="mega-deals-grid anim-reveal anim-stagger">
-            <?php foreach ($megaDeals as $deal): ?>
+            <?php
+            foreach ($promoList as $deal):
+                $pid = (int)$deal['product_id'];
+                $regPrice = (float)$deal['original_price'];
+                $promoPrice = (float)$deal['deal_price'];
+                $pct = ($regPrice > 0 && $regPrice > $promoPrice) ? round((($regPrice - $promoPrice) / $regPrice) * 100) : 0;
+                $prodUrl = BASE_URL . 'product.php?slug=' . urlencode($deal['slug'] ?? '');
+                $outOfStock = ((int)($deal['stock'] ?? 0)) <= 0;
+            ?>
             <div class="mega-deal-card">
                 <div class="mega-deal-img-wrap">
-                    <a href="<?php echo BASE_URL; ?>product.php?slug=<?php echo htmlspecialchars($deal['slug']); ?>">
-                        <?php if ($deal['image']): ?>
+                    <a href="<?php echo htmlspecialchars($prodUrl); ?>" <?php if ($isHomeGuest): ?>onclick="event.preventDefault();anycartShowPromoGuestPopup('<?php echo htmlspecialchars($prodUrl, ENT_QUOTES); ?>', null);"<?php endif; ?>>
+                        <?php if (!empty($deal['image'])): ?>
                         <img src="<?php echo htmlspecialchars(media_image_url($deal['image'])); ?>" alt="<?php echo htmlspecialchars($deal['name']); ?>" loading="lazy">
                         <?php else: ?>
                         <img src="<?php echo asset_image_url('assets/images/logo.png'); ?>" alt="" style="opacity:0.3;">
                         <?php endif; ?>
                     </a>
-                    <span class="deal-discount"><?php echo round((($deal['original_price'] - $deal['deal_price']) / $deal['original_price']) * 100); ?>% OFF</span>
+                    <?php if ($pct > 0): ?>
+                    <span class="deal-discount"><?php echo $pct; ?>% <?php echo htmlspecialchars(t('off')); ?></span>
+                    <?php endif; ?>
                 </div>
                 <div class="mega-deal-body">
-                    <span class="mega-deal-category"><?php echo htmlspecialchars($deal['category_name'] ?? ''); ?></span>
-                    <a href="<?php echo BASE_URL; ?>product.php?slug=<?php echo htmlspecialchars($deal['slug']); ?>" class="mega-deal-title">
+                    <span class="mega-deal-category"><?php echo htmlspecialchars(t_category($deal['category_name'] ?? '')); ?></span>
+                    <a href="<?php echo htmlspecialchars($prodUrl); ?>" class="mega-deal-title" <?php if ($isHomeGuest): ?>onclick="event.preventDefault();anycartShowPromoGuestPopup('<?php echo htmlspecialchars($prodUrl, ENT_QUOTES); ?>', null);"<?php endif; ?>>
                         <?php echo htmlspecialchars($deal['name']); ?>
                     </a>
                     <div class="mega-deal-pricing">
-                        <span class="deal-price"><?php echo format_price($deal['deal_price']); ?></span>
-                        <span class="original-price"><?php echo format_price($deal['original_price']); ?></span>
+                        <span class="deal-price"><?php echo format_price($isHomeGuest ? $regPrice : $promoPrice); ?></span>
+                        <?php if ($isHomeGuest && $promoPrice < $regPrice): ?>
+                        <span style="font-size:11px;color:#F1592A;font-weight:700;"><?php echo htmlspecialchars(t('member_price')); ?>: <?php echo format_price($promoPrice); ?></span>
+                        <?php elseif ($regPrice > $promoPrice): ?>
+                        <span class="original-price"><?php echo format_price($regPrice); ?></span>
+                        <?php endif; ?>
                     </div>
-                    <form action="<?php echo BASE_URL; ?>controllers/CartController.php" method="POST">
+                    <form action="<?php echo BASE_URL; ?>controllers/CartController.php" method="POST" <?php if ($isHomeGuest && !$outOfStock): ?>onsubmit="if(this.dataset.promoConfirmed!=='1'){event.preventDefault();anycartShowPromoGuestPopup('<?php echo htmlspecialchars($prodUrl, ENT_QUOTES); ?>', this);}"<?php endif; ?>>
                         <input type="hidden" name="action" value="add">
-                        <input type="hidden" name="product_id" value="<?php echo $deal['product_id']; ?>">
+                        <input type="hidden" name="product_id" value="<?php echo $pid; ?>">
                         <input type="hidden" name="quantity" value="1">
                         <input type="hidden" name="redirect_url" value="<?php echo BASE_URL; ?>">
-                        <button type="submit" class="mega-deal-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                        <button type="submit" class="mega-deal-btn" <?php echo $outOfStock ? 'disabled style="opacity:0.55;cursor:not-allowed;"' : ''; ?>>
+                            <i class="fas fa-shopping-cart"></i> <?php echo htmlspecialchars($outOfStock ? t('out_of_stock') : t('add_to_cart')); ?>
+                        </button>
                     </form>
                 </div>
             </div>
@@ -1687,9 +1789,9 @@ foreach ($categoryIconBarConfig as $cfg) {
         <div class="home-section-title anim-reveal">
             <span class="section-title-label">
                 <span class="home-section-icon collections" aria-hidden="true"><i class="fas fa-layer-group"></i></span>
-                Shop By Collection
+                <?php echo htmlspecialchars(t('shop_by_collection')); ?>
             </span>
-            <a href="<?php echo BASE_URL; ?>shop.php">View All Categories <i class="fas fa-arrow-right"></i></a>
+            <a href="<?php echo BASE_URL; ?>shop.php"><?php echo htmlspecialchars(t('view_all_categories')); ?> <i class="fas fa-arrow-right"></i></a>
         </div>
         <div class="categories-grid anim-reveal anim-stagger">
             <?php if (!empty($categories)): ?>
@@ -1704,8 +1806,8 @@ foreach ($categoryIconBarConfig as $cfg) {
                     <?php endif; ?>
                     <div class="category-card-bottom">
                         <div class="category-card-info">
-                            <span class="category-card-name"><?php echo htmlspecialchars($cat['name']); ?></span>
-                            <span class="category-card-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+                            <span class="category-card-name"><?php echo htmlspecialchars(t_category($cat['name'])); ?></span>
+                            <span class="category-card-link"><?php echo htmlspecialchars(t('shop_now')); ?> <i class="fas fa-arrow-right"></i></span>
                         </div>
                     </div>
                 </a>
@@ -1825,7 +1927,7 @@ foreach ($categoryIconBarConfig as $cfg) {
                 <div class="skincare-trust-icon"><i class="fas fa-truck"></i></div>
                 <div class="skincare-trust-body">
                     <strong>Doorstep Delivery</strong>
-                    <span>Fast Islandwide Shipping</span>
+                    <span><?php echo htmlspecialchars(t('delivery_area_banner')); ?></span>
                 </div>
                 <div class="skincare-trust-arrow"><i class="fas fa-chevron-right"></i></div>
             </a>
@@ -1872,7 +1974,7 @@ foreach ($categoryIconBarConfig as $cfg) {
                             <i class="fas fa-truck"></i>
                             <div>
                                 <strong>At Your Doorstep</strong>
-                                <span>Islandwide home delivery</span>
+                                <span><?php echo htmlspecialchars(t('delivery_area_banner')); ?></span>
                             </div>
                         </div>
                         <div class="home-about-fact">
@@ -1929,7 +2031,7 @@ foreach ($categoryIconBarConfig as $cfg) {
                 <i class="fas fa-truck"></i>
                 <div>
                     <strong>Doorstep Delivery</strong>
-                    <span>Fast islandwide home delivery</span>
+                    <span><?php echo htmlspecialchars(t('delivery_area_banner')); ?></span>
                 </div>
             </div>
             <div class="home-about-strip-item">

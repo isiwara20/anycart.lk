@@ -6299,3 +6299,171 @@ body.ez-qv-open {
 .etr-contact-hero-media img {
     object-position: center center;
 }
+
+/* ==========================================================================
+   Sinhala (si) & Tamil (ta) Text Overflow / Clipping Prevention
+   ========================================================================== */
+html[lang="si"] body,
+html[lang="ta"] body {
+    line-height: 1.65;
+}
+
+html[lang="si"] .top-bar,
+html[lang="ta"] .top-bar {
+    height: auto !important;
+    min-height: var(--lumak-topbar-real, 38px);
+}
+
+html[lang="si"] .top-bar-content,
+html[lang="ta"] .top-bar-content {
+    flex-wrap: wrap !important;
+    white-space: normal !important;
+    gap: 4px 12px;
+}
+
+html[lang="si"] .top-bar-left,
+html[lang="ta"] .top-bar-left {
+    flex-wrap: wrap !important;
+    white-space: normal !important;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+html[lang="si"] .top-bar-left span,
+html[lang="ta"] .top-bar-left span {
+    white-space: normal !important;
+    line-height: 1.35;
+    font-size: 11px;
+}
+
+html[lang="si"] .category-nav,
+html[lang="ta"] .category-nav {
+    height: auto !important;
+    max-height: none !important;
+    min-height: var(--lumak-catnav-h, 42px);
+}
+
+html[lang="si"] .category-nav .category-nav-content,
+html[lang="ta"] .category-nav .category-nav-content {
+    height: auto !important;
+    min-height: var(--lumak-catnav-h, 42px) !important;
+    white-space: normal !important;
+}
+
+html[lang="si"] .category-nav .all-categories-btn,
+html[lang="ta"] .category-nav .all-categories-btn {
+    height: auto !important;
+    white-space: normal !important;
+    line-height: 1.3;
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+}
+
+html[lang="si"] .category-nav .category-links,
+html[lang="ta"] .category-nav .category-links {
+    flex-wrap: wrap !important;
+    white-space: normal !important;
+    overflow-x: visible !important;
+    height: auto !important;
+    padding: 4px !important;
+}
+
+html[lang="si"] .category-nav .cat-link,
+html[lang="ta"] .category-nav .cat-link {
+    height: auto !important;
+    min-height: 34px;
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+    line-height: 1.35;
+}
+
+html[lang="si"] button,
+html[lang="ta"] button,
+html[lang="si"] .btn,
+html[lang="ta"] .btn,
+html[lang="si"] a[class*="btn-"],
+html[lang="ta"] a[class*="btn-"] {
+    white-space: normal;
+    line-height: 1.4;
+    height: auto;
+}
+
+html[lang="si"] .ez-product-card__btn,
+html[lang="ta"] .ez-product-card__btn {
+    white-space: normal;
+    line-height: 1.25;
+    font-size: 10.5px;
+    padding: 7px 6px;
+    min-height: 36px;
+    height: auto;
+    text-align: center;
+}
+
+html[lang="si"] .ez-product-card__sold,
+html[lang="ta"] .ez-product-card__sold,
+html[lang="si"] .ez-product-card__stock,
+html[lang="ta"] .ez-product-card__stock {
+    white-space: normal;
+    line-height: 1.3;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+html[lang="si"] .ez-product-card__badge,
+html[lang="ta"] .ez-product-card__badge {
+    white-space: normal;
+    line-height: 1.25;
+    max-width: calc(100% - 16px);
+}
+
+html[lang="si"] .cart-table thead th,
+html[lang="ta"] .cart-table thead th {
+    white-space: normal;
+    line-height: 1.35;
+    font-size: 11px;
+    padding: 12px 10px;
+}
+
+html[lang="si"] .summary-row,
+html[lang="ta"] .summary-row,
+html[lang="si"] .checkout-total-row,
+html[lang="ta"] .checkout-total-row {
+    gap: 10px;
+}
+
+html[lang="si"] .summary-row span,
+html[lang="ta"] .summary-row span,
+html[lang="si"] .checkout-total-row span,
+html[lang="ta"] .checkout-total-row span {
+    line-height: 1.4;
+}
+
+html[lang="si"] .summary-row strong,
+html[lang="ta"] .summary-row strong,
+html[lang="si"] .checkout-total-row strong,
+html[lang="ta"] .checkout-total-row strong {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+html[lang="si"] .mobile-menu-item,
+html[lang="ta"] .mobile-menu-item {
+    white-space: normal;
+    line-height: 1.4;
+    height: auto;
+    min-height: 42px;
+}
+
+@media (max-width: 768px) {
+    html[lang="si"] .top-bar-track-link,
+    html[lang="ta"] .top-bar-track-link {
+        white-space: normal !important;
+        line-height: 1.3;
+    }
+
+    html[lang="si"] .ez-product-card__actions,
+    html[lang="ta"] .ez-product-card__actions {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+}

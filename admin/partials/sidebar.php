@@ -105,6 +105,9 @@
                     <a href="<?php echo BASE_URL; ?>admin/whatsapp-orders.php" class="nav-item <?php echo ($currentPage ?? '') === 'whatsapp-orders' ? 'active' : ''; ?>">
                         <i class="fab fa-whatsapp"></i><span>WhatsApp Orders</span>
                     </a>
+                    <a href="<?php echo BASE_URL; ?>admin/delivery-settings.php" class="nav-item <?php echo ($currentPage ?? '') === 'delivery-settings' ? 'active' : ''; ?>">
+                        <i class="fas fa-motorcycle"></i><span>Delivery &amp; Riders</span>
+                    </a>
                     <?php endif; ?>
                     <?php if ($canFinance): ?>
                     <a href="<?php echo BASE_URL; ?>admin/reports.php" class="nav-item <?php echo ($currentPage ?? '') === 'reports' ? 'active' : ''; ?>">
@@ -130,6 +133,9 @@
                     </a>
                     <a href="<?php echo BASE_URL; ?>admin/mega-deals.php" class="nav-item <?php echo ($currentPage ?? '') === 'mega-deals' ? 'active' : ''; ?>">
                         <i class="fas fa-fire" style="color:#ef4444;"></i><span>Mega Deals</span>
+                    </a>
+                    <a href="<?php echo BASE_URL; ?>admin/loyalty-management.php" class="nav-item <?php echo ($currentPage ?? '') === 'loyalty-management' ? 'active' : ''; ?>">
+                        <i class="fas fa-award" style="color:#f59e0b;"></i><span>Loyalty &amp; Badges</span>
                     </a>
                     <?php endif; ?>
                 </div>

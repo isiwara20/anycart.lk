@@ -45,6 +45,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'])) {
     exit;
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_dispatch'])) {
+    $db = Database::getInstance();
+    if ($db && $orderId > 0) {
+        $partnerRec = !empty($_POST['partner_received']) ? 1 : 0;
+        $partnerAt = $partnerRec ? date('Y-m-d H:i:s') : null;
+        $riderId = (int)($_POST['rider_id'] ?? 0);
+        $riderName = null;
+        $riderPhone = null;
+        if ($riderId > 0) {
+            $rStmt = $db->prepare("SELECT name, phone FROM delivery_riders WHERE id = ? LIMIT 1");
+            $rStmt->execute([$riderId]);
+            $rRow = $rStmt->fetch(PDO::FETCH_ASSOC);
+            if ($rRow) {
+                $riderName = $rRow['name'];
+                $riderPhone = $rRow['phone'];
+            }
+        }
+        $db->prepare("UPDATE orders SET partner_received = ?, partner_received_at = ?, rider_id = ?, rider_name = ?, rider_phone = ? WHERE id = ?")
+           ->execute([$partnerRec, $partnerAt, $riderId ?: null, $riderName, $riderPhone, $orderId]);
+    }
+    header('Location: ' . BASE_URL . 'admin/order-detail.php?id=' . $orderId . ($from ? '&from=' . urlencode($from) : ''));
+    exit;
+}
+
 $order = $orderDAL->getById($orderId);
 
 if (!$order) {
@@ -204,9 +228,12 @@ if ($from === 'whatsapp' || $order['payment_method'] === 'whatsapp') {
                                     <span>Order Status</span>
                                     <select name="order_status" id="orderStatusSelect" data-prev-status="<?php echo htmlspecialchars($order['order_status']); ?>" onchange="handleAdminOrderStatusChange(this, <?php echo (int)$order['id']; ?>)" style="padding:6px 12px; border:1.5px solid #e4e8f0; border-radius:8px; font-family:'Poppins',sans-serif; font-size:12px; font-weight:600; cursor:pointer; color:#0d1137; background:#f8f9fc;">
                                         <option value="pending" <?php echo $order['order_status']==='pending'?'selected':''; ?>>Pending</option>
+                                        <option value="confirmed" <?php echo $order['order_status']==='confirmed'?'selected':''; ?>>Confirmed</option>
                                         <option value="processing" <?php echo $order['order_status']==='processing'?'selected':''; ?>>Processing</option>
                                         <option value="shipped" <?php echo $order['order_status']==='shipped'?'selected':''; ?>>Shipped</option>
+                                        <option value="in_transit" <?php echo $order['order_status']==='in_transit'?'selected':''; ?>>In Transit</option>
                                         <option value="delivered" <?php echo $order['order_status']==='delivered'?'selected':''; ?>>Delivered</option>
+                                        <option value="completed" <?php echo $order['order_status']==='completed'?'selected':''; ?>>Completed</option>
                                         <option value="cancelled" <?php echo $order['order_status']==='cancelled'?'selected':''; ?>>Cancelled</option>
                                     </select>
                                 </div>
@@ -233,6 +260,31 @@ if ($from === 'whatsapp' || $order['payment_method'] === 'whatsapp') {
                             </div>
                             <?php if (!empty($order['courier_company']) || !empty($order['tracking_id'])): ?>
                             <div class="order-info-row"><span>Courier</span><strong><?php echo htmlspecialchars($order['courier_company'] ?? '—'); ?></strong></div>
+                            <?php
+                            $ridersList = [];
+                            try {
+                                $dbOrd = Database::getInstance();
+                                if ($dbOrd) $ridersList = $dbOrd->query("SELECT id, name, phone FROM delivery_riders WHERE status='active' ORDER BY name ASC")->fetchAll(PDO::FETCH_ASSOC);
+                            } catch (Throwable $e) {}
+                            ?>
+                            <form method="POST" action="<?php echo BASE_URL; ?>admin/order-detail.php?id=<?php echo $order['id']; ?>" style="margin-top:14px;padding-top:12px;border-top:1px dashed #e2e8f0;">
+                                <input type="hidden" name="update_dispatch" value="1">
+                                <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;margin-bottom:10px;cursor:pointer;">
+                                    <input type="checkbox" name="partner_received" value="1" <?php echo !empty($order['partner_received']) ? 'checked' : ''; ?>>
+                                    Partner Shop / Restaurant Received Order
+                                </label>
+                                <div style="display:flex;gap:8px;align-items:center;">
+                                    <select name="rider_id" style="flex:1;padding:6px 10px;border:1.5px solid #e4e8f0;border-radius:8px;font-size:12px;">
+                                        <option value="0">-- Assign Delivery Rider --</option>
+                                        <?php foreach ($ridersList as $rl): ?>
+                                        <option value="<?php echo (int)$rl['id']; ?>" <?php echo ((int)($order['rider_id'] ?? 0) === (int)$rl['id']) ? 'selected' : ''; ?>>
+                                            <?php echo htmlspecialchars($rl['name'] . ' (' . $rl['phone'] . ')'); ?>
+                                        </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                    <button type="submit" style="padding:6px 12px;background:#1E1510;color:#fff;border:0;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;">Save Dispatch</button>
+                                </div>
+                            </form>
                             <div class="order-info-row"><span>Tracking ID</span><strong><?php echo htmlspecialchars($order['tracking_id'] ?? '—'); ?></strong></div>
                             <?php endif; ?>
                         </div>
